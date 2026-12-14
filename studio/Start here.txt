@@ -1,6 +1,13 @@
 CIVILIZATION V ULTIMATE    /    ADMIN STUDIO R6.4.2
 Windows 64-bit    |    Multiplayer test build    |    13 December 2026
 
+TRADE FIX 1   /   MULTIPLAYER TEST
+
+This bundle includes the updated human diplomacy screen in Civilization
+IV Diplomatic Features v11. Select it when building. All 13 bundled mods,
+including Fortress Borders v3, are in the supplied player EXE.
+See Trade Fix 1 - Test Notes.txt before testing a new game.
+
 BUILD A PACK
 
 1. Extract into a new folder, separate from older builds. Open Civ5-Admin-Studio.exe.

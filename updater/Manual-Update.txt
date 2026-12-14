@@ -1,0 +1,52 @@
+CIVILIZATION V ULTIMATE    /    GROWTH & EMPIRE
+TRADE FIX 1    /    MANUAL UPDATE    /    13 MODS
+
+This update is for an existing 13-mod Growth & Empire installation
+with Fortress Borders v2 or v3 and the v92 game core. It includes
+Trade Fix 1 and Fortress Borders v3. Use the same files on both PCs.
+
+The two folders contain game data, mod scripts and art. There is no
+Windows installer, executable, DLL, startup app or setup script here.
+Leave the flagged installer quarantined. If your security software flags
+any files in the new folders or the existing game core, stop and check
+the detection details before proceeding.
+
+INSTALL ON EACH PC
+
+1. Close Civ V. Extract the ZIP to a short, separate folder, such as
+   C:\CivPatch. Keep this guide outside the game directory.
+
+2. In Steam, open Civilization V > Manage > Browse local files.
+   Open Assets > DLC > MP_MODSPACK. You should see Mods, Override,
+   UI, FrontEnd, MPModsPack.Civ5Pkg and CvGameCore_Expansion2.dll.
+   If this pack is missing or you use a different mod selection, stop.
+   The separate Documents MODS folder is for other installations.
+
+3. Create an empty backup folder outside the game, for example
+   Documents\Civ5-before-Trade-Fix-1. Move the two existing folders
+   Mods and Override from MP_MODSPACK to that backup. Keep them together.
+
+4. Copy the two extracted folders Mods and Override into MP_MODSPACK.
+   Avoid merging old and new folders. If Windows offers to merge them,
+   cancel and check step 3. Leave the other game files alone.
+   Check that Mods contains Ultimate - Fortress Borders (v 3) once
+   and has no v2 copy. The ZIP includes 13 mod manifests.
+
+5. When both PCs are updated, start a fresh multiplayer test. Accept
+   Open Borders once, close diplomacy and reopen it on both PCs.
+   Verify that access remains active without a second acceptance.
+   Repeat for a technology, then try a new counteroffer. If the old
+   proposal reappears, note the button and turn before clicking.
+   With game logging enabled, the [C5UTrade1] trace is in Lua.log.
+   The regular Sync Check logs should share this pack identifier
+
+   f19355b774b7ab81b645a754dd408078f185b9786b0f7d600fc183024cec9ee8
+
+ROLLBACK
+
+Close the game. Move the two updated folders outside the game and move
+your two original folders back to MP_MODSPACK. Do this on both PCs
+before returning to a previous campaign. The previous installer has
+no record of this manual update, so use your manual backup to undo it.
+
+SHA256SUMS.txt lists the 881 game files. Keep it outside MP_MODSPACK.

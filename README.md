@@ -1,6 +1,6 @@
 # Civilization V Ultimate — Foundation Edition
 
-*Claim the frontier. Shape an empire.*
+> **Trade Fix 1 experiment** · For the original playtest, switch to [main](https://github.com/Animeleague/Civ5-Ultimate/tree/main). This branch includes the [trade panel test plan](studio/Trade%20Fix%201%20-%20Test%20Notes.txt) and [updater sources and rollback](updater/README.md). Distribution remains on hold.
 
 An unofficial multiplayer expansion for Civilization V on Windows with Gods & Kings and Brave New World. This private repository holds the thirteen gameplay inputs, Admin Studio R6.4.2, player setup, Sync Check, artwork and test fixtures.
 

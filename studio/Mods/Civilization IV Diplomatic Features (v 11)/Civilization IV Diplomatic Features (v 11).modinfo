@@ -48,7 +48,7 @@
     <File md5="19956AABADC67D140EB5FFADA3B9BE86" import="1">LUA/SimpleDiploTrade.xml</File>
     <File md5="D9E1CDE3C9D5AA9C69304CA7396F1F2E" import="1">LUA/TechButtonInclude.lua</File>
     <File md5="D0BA600B5F7239FBFAD235ABB3882A64" import="1">LUA/TopPanel.lua</File>
-    <File md5="D0D497032FF7DB409CB6DA40E7A21FD5" import="1">LUA/TradeLogic.lua</File>
+    <File md5="557A02EDAD0E96AE154961915BF83C74" import="1">LUA/TradeLogic.lua</File>
     <File md5="713EAE72EFC52BCAA3DDAE843F27214F" import="1">LUA/VassalageOverview.lua</File>
     <File md5="30BA62E79F70C9FFDC0236C4ACE9AEC0" import="1">LUA/VassalageOverview.xml</File>
     <File md5="8F9F9F34B3480B8D8CDFCCAA32F801CA" import="0">SQL/Globals.sql</File>

@@ -1,4 +1,4 @@
-ab6e5b7cb0c3dfa05a76f07b84ae4ce321883c40298db4aad296c4c0e1352f79  civilization iv diplomatic features (v 11)/civilization iv diplomatic features (v 11).modinfo
+3db7095a681aad40736e7127f0b9a618a417425ba98fe805150d8a4ddfe91072  civilization iv diplomatic features (v 11)/civilization iv diplomatic features (v 11).modinfo
 01d5fc63dddddca2cff0b9785104cb75d0e9470ea8a92254383554efdd1b0343  civilization iv diplomatic features (v 11)/images/vassal80.dds
 9545b3c93af500f9a270de9b250c66667c4cd9d790509e8da55509171b9b4d50  civilization iv diplomatic features (v 11)/images/vassal80hl.dds
 072ce6a8e2811ccd2e1cf2af5f5f3557fbd28dd5982c3867a0d6d7580fe1b0e8  civilization iv diplomatic features (v 11)/lua/civilopediascreen.lua
@@ -19,7 +19,7 @@ cfe33380b7ee96206441a57d64ff42f72683562c64e1e7604bea52ae87053408  civilization i
 2e250748ffaec9c5e608bd679091efff9fd07dfcd85f8cb76f981c2c8f8a2384  civilization iv diplomatic features (v 11)/lua/simplediplotrade.xml
 6edf59de12e84e129a54896cf897b44d01e509cbf1dab50560911568f557f3d6  civilization iv diplomatic features (v 11)/lua/techbuttoninclude.lua
 1b753993baf75f6bf5d67edbd84defb0b20ff005e6312a1edc46e4e04b5e873c  civilization iv diplomatic features (v 11)/lua/toppanel.lua
-3e9b6fea28c1e775dec75a7a39957c92d2d350b381d66c05a1eaba6dac9f6aad  civilization iv diplomatic features (v 11)/lua/tradelogic.lua
+d436e3c089c8c70065df6d8f15dba065c4ae4786ca5f5bd6657258e2018ebfa8  civilization iv diplomatic features (v 11)/lua/tradelogic.lua
 6d41f7ea16c4de3470502aadb44cca1e45fdc399ee4160415fb39199db18f1a3  civilization iv diplomatic features (v 11)/lua/vassalageoverview.lua
 790b5a116b6b142d4b89c02b5b752610d98615f71c9d0eba0171dcef59a1c19a  civilization iv diplomatic features (v 11)/lua/vassalageoverview.xml
 44400ee3b4c7f36819a797b00197e23710920938062ee7677bc4095511ddd355  civilization iv diplomatic features (v 11)/sql/globals.sql

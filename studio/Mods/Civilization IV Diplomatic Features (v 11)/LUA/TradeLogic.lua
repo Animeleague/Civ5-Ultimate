@@ -265,6 +265,109 @@ end
 ----------------------------------------------------------------
 -- Used by SimpleDiploTrade to display pvp deals
 ----------------------------------------------------------------
+-- C5U Trade 1. This context owns the displayed draft, never the network queue.
+-- Only the player's existing buttons may submit, accept, refuse or withdraw.
+local shownFrom, shownTo, editedReply, dispatching, duplicate, shownKey
+local function traceTrade(phase)
+    print("[C5UTrade1] turn="..Game.GetGameTurn().." us="..g_iUs.." other="..g_iThem..
+        " "..phase.." out="..tostring(UI.ProposedDealExists(g_iUs,g_iThem))..
+        " in="..tostring(UI.ProposedDealExists(g_iThem,g_iUs))..
+        " sentTo="..tostring(UI.HasMadeProposal(g_iUs)).." items="..g_Deal:GetNumItems())
+end
+
+-- Ignore the final turn, which is assigned on acceptance. Include item giver,
+-- amounts, duration and flags. A repeatable gift can be a new, valid offer.
+local function tradeKey()
+    local rows, unique = {},false
+    g_Deal:ResetIterator()
+    for i=1,g_Deal:GetNumItems() do
+        local kind,duration,_,a,b,c,flag,giver = g_Deal:GetNextItem()
+        if kind == nil then return nil end
+        if kind == TradeableItems.TRADE_ITEM_TECHS or kind == TradeableItems.TRADE_ITEM_OPEN_BORDERS
+            or kind == TradeableItems.TRADE_ITEM_ALLOW_EMBASSY or kind == TradeableItems.TRADE_ITEM_RESEARCH_AGREEMENT
+            or kind == TradeableItems.TRADE_ITEM_DEFENSIVE_PACT or kind == TradeableItems.TRADE_ITEM_PEACE_TREATY
+            or kind == TradeableItems.TRADE_ITEM_VASSALAGE then unique=true end
+        rows[i]=table.concat({giver or -1,kind,duration or -1,a or -1,b or -1,c or -1,flag and 1 or 0},":")
+    end
+    table.sort(rows)
+    return table.concat(rows,";"),unique
+end
+
+-- Only inspect current deals when opening the screen, before an editable
+-- draft exists. The game uses a shared scratch deal for both loading calls.
+local function currentMatch(key)
+    for i=UI.GetNumCurrentDeals(g_iUs)-1,0,-1 do
+        UI.LoadCurrentDeal(g_iUs,i)
+        if g_Deal:GetOtherPlayer(g_iUs)==g_iThem and g_Deal:GetStartTurn()==Game.GetGameTurn()
+           and tradeKey()==key then return true end
+    end
+    return false
+end
+
+local function alreadyGranted()
+    g_Deal:ResetIterator()
+    for i=1,g_Deal:GetNumItems() do
+        local kind,_,_,a,_,_,_,giver=g_Deal:GetNextItem()
+        if giver==g_iUs or giver==g_iThem then
+            local from=Players[giver]:GetTeam()
+            local to=Players[giver==g_iUs and g_iThem or g_iUs]:GetTeam()
+            if kind==TradeableItems.TRADE_ITEM_TECHS and Teams[to]:GetTeamTechs():HasTech(a) then return true end
+            if kind==TradeableItems.TRADE_ITEM_OPEN_BORDERS and Teams[from]:IsAllowsOpenBordersToTeam(to) then return true end
+        end
+    end
+    return false
+end
+
+local function readProposal(from,to)
+    if not UI.ProposedDealExists(from,to) then return false end
+    g_Deal:ClearItems()
+    UI.LoadProposedDeal(from,to)
+    if g_Deal:GetNumItems()==0 then traceTrade("empty-load");return false end
+    local key,unique=tradeKey()
+    if key and unique then
+        local granted,has=pcall(alreadyGranted)
+        local ok,match=pcall(currentMatch,key)
+        g_Deal:ClearItems()
+        if not UI.ProposedDealExists(from,to) then return false end
+        UI.LoadProposedDeal(from,to)
+        if g_Deal:GetNumItems()==0 then return false end
+        if ((ok and match) or (granted and has)) and tradeKey()==key then
+            traceTrade("already-active")
+            duplicate=duplicate or {from=from,to=to,key=key}
+            return false
+        end
+        if not ok then traceTrade("lookup-unavailable") end
+    end
+    duplicate=nil
+    shownFrom,shownTo,shownKey=from,to,tradeKey()
+    return true
+end
+
+-- Recheck the exact pending offer before an explicit response. Never
+-- auto-refuse or auto-withdraw a deal when the screen opens or refreshes.
+local function sameOffer()
+    if not shownFrom or not UI.ProposedDealExists(shownFrom,shownTo) then return false end
+    g_Deal:ClearItems()
+    UI.LoadProposedDeal(shownFrom,shownTo)
+    return g_Deal:GetNumItems()>0 and shownKey~=nil and tradeKey()==shownKey
+end
+
+local function liveView()
+    if dispatching or not g_bPVPTrade or g_bTradeReview or ContextPtr:IsHidden() then return false end
+    if Game.GetActivePlayer()==g_iUs and
+       (not shownFrom or UI.ProposedDealExists(shownFrom,shownTo)) then return true end
+    traceTrade("resolved")
+    shownFrom,shownTo,editedReply=nil,nil,false
+    g_bNewDeal=true
+    ContextPtr:SetHide(true)
+    ContextPtr:CallParentShowHideHandler(false)
+    return false
+end
+
+Events.SerialEventGameDataDirty.Add(function()
+    if shownFrom and g_bPVPTrade and not g_bTradeReview then liveView() end
+end)
+
 function OnOpenPlayerDealScreen( iOtherPlayer )
     
     --print( "OpenPlayerDealScreen: " .. iOtherPlayer );
@@ -301,32 +404,26 @@ function OnOpenPlayerDealScreen( iOtherPlayer )
 	    print( "ERROR: OpenPlayerDealScreen called with local player" );
     end
     
-    if( UI.ProposedDealExists( g_iUs, g_iThem ) ) then -- this is our proposal
-    	g_bNewDeal = false;
-        UI.LoadProposedDeal( g_iUs, g_iThem );
-    	DoUpdateButtons();
-        
-    elseif( UI.ProposedDealExists( g_iThem, g_iUs ) ) then -- this is their proposal
-    	g_bNewDeal = false;
-        UI.LoadProposedDeal( g_iThem, g_iUs );
-    	DoUpdateButtons();
-        
-    else
-    	g_bNewDeal = true;
-        g_Deal:ClearItems();
-    	g_Deal:SetFromPlayer( g_iUs );
-    	g_Deal:SetToPlayer( g_iThem );
-    	
-        if( g_pUsTeam:IsAtWar( g_iThemTeam ) ) then
-            g_Deal:AddPeaceTreaty( g_iUs, GameDefines.PEACE_TREATY_LENGTH );
-            g_Deal:AddPeaceTreaty( g_iThem, GameDefines.PEACE_TREATY_LENGTH );
+    g_bPVPTrade,g_bTradeReview = true,false
+    shownFrom,shownTo,editedReply,dispatching,duplicate,shownKey=nil,nil,false,false,nil,nil
+    g_bNewDeal = not (readProposal(g_iUs,g_iThem) or readProposal(g_iThem,g_iUs))
+    if duplicate then
+        shownFrom,shownTo,shownKey=duplicate.from,duplicate.to,duplicate.key
+        g_bNewDeal=false
+        g_Deal:ClearItems()
+        g_Deal:SetFromPlayer(g_iUs)
+        g_Deal:SetToPlayer(g_iThem)
+    elseif g_bNewDeal then
+        g_Deal:ClearItems()
+        g_Deal:SetFromPlayer(g_iUs)
+        g_Deal:SetToPlayer(g_iThem)
+        if g_pUsTeam:IsAtWar(g_iThemTeam) then
+            g_Deal:AddPeaceTreaty(g_iUs,GameDefines.PEACE_TREATY_LENGTH)
+            g_Deal:AddPeaceTreaty(g_iThem,GameDefines.PEACE_TREATY_LENGTH)
         end
-        
-    	DoUpdateButtons();
     end
-
-    g_bPVPTrade = true;
-
+    traceTrade(g_bNewDeal and "draft" or (shownFrom==g_iUs and "sent" or "received"))
+    DoUpdateButtons()
 	ContextPtr:SetHide( false );
     
 	DoClearTable();
@@ -370,6 +467,15 @@ function OnBack( iType )
 
     if( g_bPVPTrade or g_bTradeReview ) then
         
+        if g_bPVPTrade then
+            if dispatching or ContextPtr:IsHidden() then return end
+            if iType==REFUSE_TYPE then
+                if not liveView() or shownFrom~=g_iThem or g_bNewDeal or duplicate then return end
+                if not sameOffer() then OnBack();return end
+            end
+            dispatching=true
+            traceTrade(iType==REFUSE_TYPE and "refuse" or "close")
+        end
         if( iType == CANCEL_TYPE ) then
             g_Deal:ClearItems();
         elseif( iType == REFUSE_TYPE ) then
@@ -596,7 +702,14 @@ function DoUpdateButtons()
 		
         --print( "PVP Updating ProposeButton" );
 	    
-        if( g_bNewDeal ) then
+        if duplicate then
+            Controls.ProposeButton:SetText(shownFrom==g_iUs and "Withdraw duplicate proposal" or "Decline duplicate proposal")
+            Controls.ProposeButton:SetVoid1( 41 )
+            Controls.CancelButton:SetHide(true)
+            Controls.ModifyButton:SetHide(true)
+            Controls.Pockets:SetHide(true)
+            Controls.ModificationBlock:SetHide(false)
+        elseif( g_bNewDeal ) then
             Controls.ProposeButton:SetText( Locale.ConvertTextKey( "TXT_KEY_DIPLO_PROPOSE" ));
             Controls.ProposeButton:SetVoid1( PROPOSE_TYPE );
             Controls.CancelButton:SetHide( true );
@@ -605,7 +718,7 @@ function DoUpdateButtons()
             Controls.Pockets:SetHide( false );
             Controls.ModificationBlock:SetHide( true );
             
-        elseif( UI.HasMadeProposal( g_iUs ) == g_iThem ) then
+        elseif shownFrom == g_iUs and UI.ProposedDealExists(g_iUs,g_iThem) then
             Controls.ProposeButton:SetText( Locale.ConvertTextKey( "TXT_KEY_DIPLO_WITHDRAW" ));
             Controls.ProposeButton:SetVoid1( WITHDRAW_TYPE );
             Controls.CancelButton:SetHide( true );
@@ -614,7 +727,7 @@ function DoUpdateButtons()
             Controls.Pockets:SetHide( true );
             Controls.ModificationBlock:SetHide( false );
             
-        else
+        elseif shownFrom==g_iThem and UI.ProposedDealExists(g_iThem,g_iUs) then
             Controls.ProposeButton:SetVoid1( ACCEPT_TYPE );
             Controls.ProposeButton:SetText( Locale.ConvertTextKey( "TXT_KEY_DIPLO_ACCEPT" ));
             Controls.CancelButton:SetVoid1( REFUSE_TYPE );
@@ -623,7 +736,10 @@ function DoUpdateButtons()
             Controls.ModifyButton:SetHide( false );
             Controls.Pockets:SetHide( true );
             Controls.ModificationBlock:SetHide( false );
-        end     
+        else
+            liveView()
+            return
+        end
         Controls.MainStack:CalculateSize();
         Controls.MainGrid:DoAutoSize();
 
@@ -879,6 +995,9 @@ end
 ----------------------------------------------------------------
 
 function OnModify()
+    if not liveView() or duplicate or shownFrom~=g_iThem or g_bNewDeal then return end
+    if not sameOffer() then OnBack();return end
+    editedReply=true
     g_bNewDeal = true;
     DoUpdateButtons();
 end
@@ -887,6 +1006,16 @@ end
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function OnPropose( iType )
+    if g_bPVPTrade and iType==41 then
+        if not duplicate or not liveView() then return end
+        if not sameOffer() then OnBack();return end
+        dispatching=true
+        traceTrade("dismiss-duplicate")
+        UI.DoFinalizePlayerDeal(shownFrom,shownTo,false)
+        ContextPtr:SetHide(true)
+        ContextPtr:CallParentShowHideHandler(false)
+        return
+    end
 	
 	if (g_Deal:GetNumItems() == 0) then
 		return;
@@ -897,6 +1026,22 @@ function OnPropose( iType )
     -- Trade between humans
     if( g_bPVPTrade ) then
         
+        if not liveView() or duplicate then return end
+        if iType==PROPOSE_TYPE then
+            if not g_bNewDeal or UI.ProposedDealExists(g_iUs,g_iThem)
+              or (not editedReply and UI.ProposedDealExists(g_iThem,g_iUs)) then
+                traceTrade("proposal-changed")
+                OnBack()
+                return
+            end
+        elseif iType==ACCEPT_TYPE then
+            if g_bNewDeal or shownFrom~=g_iThem then return end
+        elseif iType==WITHDRAW_TYPE then
+            if g_bNewDeal or shownFrom~=g_iUs then return end
+        else return end
+        if iType~=PROPOSE_TYPE and not sameOffer() then OnBack();return end
+        dispatching=true
+        traceTrade(iType==ACCEPT_TYPE and "accept" or (iType==WITHDRAW_TYPE and "withdraw" or "propose"))
         if( iType == PROPOSE_TYPE ) then
 			-- Set the from/to players in the deal.  We do this because we might have not done this already.
 			g_Deal:SetFromPlayer(g_iUs);

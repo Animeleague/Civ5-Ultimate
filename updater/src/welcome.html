@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b212c">
+<title>Civ V Ultimate · Trade Fix 1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23092431'/%3E%3Cpath fill='%23f0cd87' d='M2 5H14V7H11L17 21L22 7H19V5H30V7H27L17 29H14L5 7H2Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#041619;--gold:#ffda8b;--muted:#b9cecb;--line:#acbca939;--foil:#cd9c4a;--mint:#92e0bd;--book:Georgia,'Times New Roman',serif;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:#fff5df;color-scheme:dark;background:#031014}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#18484e,#01080c 82%)}
+main{position:relative;display:grid;grid-template-columns:min(49%,80vh) 1fr;width:min(1140px,100%);box-shadow:0 20px 95px #000a;isolation:isolate;background:#031519}
+.art{position:relative;align-self:center;min-width:0;container-type:inline-size}
+.cover{width:100%;height:auto;display:block}
+#edition{position:absolute;display:flex;align-items:center;justify-content:center;top:22.5%;min-height:3.8%;padding:.2em 3%;inset-inline:4%;background:linear-gradient(90deg,#02192100,#031c24 8%,#031b23 92%,#031b2300);font:normal 3.1cqw/1.25 var(--book);text-align:center;color:#ffe5ae;text-shadow:0 2px 4px #000;letter-spacing:.21em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+#edition.long{font-size:2.8cqw;letter-spacing:.1em;background:#041a20f7;border-bottom:1px solid #d9ad6088}
+#edition.standard{clip-path:inset(50%)}
+.panel,dialog{position:relative;isolation:isolate;background:radial-gradient(ellipse at 75% -15%,#15515b70,transparent 62%),linear-gradient(145deg,#092832,#03161c 76%);color:#fff5df}
+.panel{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:clamp(35px,5.3vh,49px) clamp(34px,4.2vw,57px) clamp(34px,5.2vh,46px)}
+.frame{position:absolute;pointer-events:none;inset:6px;border:1px solid #d8ac58;box-shadow:inset 0 0 0 3px #06191b,inset 0 0 0 4px #97703b;z-index:-1}
+.frame svg{position:absolute;height:35px;width:35px;color:#e9bd65;stroke-linecap:square;stroke-linejoin:miter;stroke-width:1.3}
+.frame svg:nth-child(1){top:4px;left:4px}.frame svg:nth-child(2){top:4px;right:4px;transform:scaleX(-1)}.frame svg:nth-child(3){bottom:4px;left:4px;transform:scaleY(-1)}.frame svg:nth-child(4){bottom:4px;right:4px;transform:rotate(180deg)}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+h1,h2,p{margin:0;font-weight:400}
+h1,h2{font-family:var(--book);font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(35px,4.25vw,50px);letter-spacing:-.025em;margin:13px 0 9px;text-shadow:0 2px 6px #0006}
+h2{font-size:32px;margin-bottom:15px}
+p{color:var(--muted);line-height:1.55}
+.over,label,.caps,.build{font:600 11px/1.45 'Segoe UI',Arial,sans-serif;letter-spacing:.155em;text-transform:uppercase;color:var(--gold)}
+.over{display:flex;align-items:center;gap:13px;letter-spacing:.21em}
+.over:after{content:"";height:1px;background:linear-gradient(90deg,#d3ad65bd,#d3ad6526);flex:1}
+.build{order:2;color:#fad18e;letter-spacing:.14em}.build:empty{display:none}
+.wing{height:15px;width:40px;color:#efbd60;margin-right:-3px;stroke-width:1.4}
+.row{display:flex;align-items:center;gap:10px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:transparent;padding:0;transition:filter .15s,background .15s}
+button:hover:not(:disabled){filter:brightness(1.17)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.56;cursor:default}
+#meta{font-size:14px;flex-wrap:wrap;gap:6px 16px}
+#mods,.link{color:var(--gold);border-bottom:1px solid #ecc78888;line-height:1.4;font-size:14px}
+#fields{margin:clamp(16px,3.5vh,32px) 0 clamp(14px,2.5vh,23px)}
+label,.caps{display:block;color:#eecb89}
+.path{margin-top:9px;border:1px solid #a78f5a;background:#010e14ad;display:flex;min-height:44px;align-items:center}
+.path svg{color:#d3b97f;margin-left:12px}
+input{background:none;border:none;width:100%;min-width:0;height:44px;padding:0 10px;font-size:13px;color:#eef2e9;text-overflow:ellipsis}
+input:focus-visible{outline:0}
+.path:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px #e6bb6f}
+#browse{color:var(--gold);padding:0 16px;align-self:stretch;background:linear-gradient(#173d43,#0d2a2e);border-left:1px solid #917b4e;font-size:14px}
+.checkHead{margin:clamp(17px,3.8vh,34px) 0 9px;justify-content:space-between}
+#rescan{font-size:13px;color:#c6d7d7;gap:6px}
+#rescan svg{width:15px;height:15px}
+.check{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);font:normal 18px/1.35 var(--book);padding:clamp(8px,1.52vh,13px) 0}
+.check:last-child{border-bottom:1px solid var(--line)}
+.check svg{color:#e4be73}
+.check output{color:var(--muted);margin-left:auto;font:13px/1.35 'Segoe UI',Arial,sans-serif;display:flex;gap:6px;align-items:center}
+.check .ok,.check .ok svg{color:var(--mint)}.check .bad{color:#ffb396}
+.check output svg{height:17px;width:17px;stroke-width:1.9}
+#notice{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:#c1d1d0;overflow-wrap:anywhere}
+#notice svg{color:#ddbb76}
+#notice.error{color:#ffbc9d}
+#notice.warning{color:#ffe1a4}
+#notice.warning #note:before{content:'Existing pack found';display:block;color:#ffdc95;font-size:14px;font-weight:600;margin-bottom:2px}
+footer{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#actions{padding-top:clamp(16px,3.2vh,25px)}
+#exit,#cancel{color:#dae6e3;margin-right:auto;padding:12px 0;text-decoration:underline;text-decoration-color:#9bb2b359;text-underline-offset:5px}
+.primary,.secondary{position:relative;min-height:49px;font-size:15px;padding:0 22px;font-weight:600}
+.primary{background:linear-gradient(105deg,#c68e40,#f4ce80 24%,#ffe2a0 54%,#d7a34d);color:#1e2118;border:1px solid #ffe4a3;box-shadow:0 4px 16px #0005,inset 0 0 0 3px #edca82,inset 0 0 0 4px #91672e;gap:16px}
+.primary svg{stroke-width:2}
+#go{min-width:177px;font:normal 20px/1.15 var(--book)}
+.secondary{border:1px solid #d4b37491;color:var(--gold)}
+#restore{margin-right:auto}
+dialog{border:none;padding:37px;width:min(475px,95vw);box-shadow:0 24px 90px #000c;max-height:94vh}
+dialog::backdrop{background:#010b13c4;backdrop-filter:blur(4px)}
+dialog footer{margin-top:24px}
+dialog .over{margin-bottom:14px}
+#contents{width:min(918px,95vw);padding:33px 39px 31px}
+#contents[open]{display:flex;flex-direction:column}
+#contents .over{margin-bottom:9px}
+#contents h2{margin:0 0 18px;font-size:35px}
+#list{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;overflow:auto;min-height:0;counter-reset:i;scrollbar-color:#a78f5a #03161c}
+#list li{border-top:1px solid #b89b595e;padding:14px 0 15px;overflow-wrap:anywhere;counter-increment:i}
+#list h3{margin:0 0 5px;color:var(--gold);font:normal 20px/1.2 var(--book)}
+#list h3:before{content:counter(i,decimal-leading-zero);color:#d3ae67;font:600 11px/1.3 'Segoe UI',Arial,sans-serif;letter-spacing:.07em;margin-right:10px;vertical-align:3px}
+#list p{font-size:14px;line-height:1.45;color:#d8e4df}
+#contents footer{border-top:1px solid #b89b595e;padding-top:17px;margin:0;justify-content:space-between}
+#info{font-size:13px}
+#back{min-height:42px}
+@media(max-width:855px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:595px){#contents{padding:29px 25px}#list{grid-template-columns:1fr}#contents h2{font-size:28px}#contents footer{padding-top:10px;gap:8px}#info{display:none}#back{width:100%}}
+#contents:has(li:only-child){width:min(482px,95vw)}
+#list:has(li:only-child){grid-template-columns:1fr}
+.spin{animation:spin 1.4s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-height:640px),(max-width:940px){
+ .check{padding:8px 0;font-size:17px}#fields{margin:18px 0 15px}.checkHead{margin:17px 0 8px}
+ .panel{padding:29px 32px}#actions{padding-top:16px}h1{font-size:36px;margin:10px 0 6px}
+ .primary,.secondary{min-height:45px}#go{min-width:146px}.frame svg{height:26px;width:26px}
+}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr) minmax(424px,53%)}.over{gap:8px;font-size:10px}.build{font-size:10px}}
+@media(max-width:760px){
+ main{display:block;max-width:540px}.art{height:clamp(112px,34vw,170px);overflow:hidden}
+ .art:after{content:"";position:absolute;inset:75% 0 0;background:linear-gradient(transparent,#061d25)}
+ .panel{padding:30px 27px}.check{font-size:16px;gap:7px}.check output{font-size:12px}.over{letter-spacing:.11em}
+ h1{font-size:34px}.primary,.secondary{padding:0 16px}dialog{padding:30px 25px}
+ .wing{width:28px}.checkHead{gap:5px}.caps,label,.build{font-size:10px}.path svg{display:none}#browse{padding:0 10px}
+}
+@media(max-width:375px){.check{font-size:14px}.wing{display:none}.panel{padding:28px 22px}.caps{letter-spacing:.04em}#rescan{font-size:12px}#go{min-width:120px;font-size:17px}}
+.path input{font-size:12.5px;padding-inline:8px}
+.path svg{margin-left:10px}
+#browse{padding-inline:12px}
+#edition:not(.standard){color:#ffe8ac;box-shadow:0 1px 0 #a9844980;top:28.05cqw;min-height:4.5cqw;padding-block:.12em;letter-spacing:.2em}
+#edition.long{letter-spacing:.09em}
+#edition:not(.standard,.long):before,#edition:not(.standard,.long):after{content:"";height:1px;width:8%;background:#caa052;margin-inline:3%;flex-shrink:0}
+@media(max-width:760px){
+ .art{height:36vw;max-height:194px}
+ .art:has(.long){height:42vw;max-height:226px}
+ #edition{z-index:1}
+ #browse{padding-inline:9px}
+}
+#contents{height:min(94vh,630px);width:min(955px,96vw);padding:30px 37px 27px;overflow:hidden}
+#contents .over{margin-bottom:7px}
+#switches{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+#switches h2{margin:0}
+#switches .modes{display:flex;border:1px solid #bc9a59}
+.modes button{padding:7px 16px;color:#eacb88;font-size:14px}
+.modes button[aria-pressed=true]{background:linear-gradient(120deg,#eabc70,#ffe2a1);color:#12272b}
+#list{flex:1;gap:0 24px;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+#list li{padding:0}
+#list li button{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:16px 0}
+#list li button:hover,.indexChoice:hover{background:#ffeabd0b}
+#list .summaryTitle{display:flex;align-items:baseline;gap:9px;margin-bottom:5px;color:var(--gold);font:normal 19px/1.2 var(--book)}
+#list .summaryTitle:before,.indexChoice:before{content:counter(i,decimal-leading-zero);color:#d3ae67;font:600 11px 'Segoe UI',Arial,sans-serif;letter-spacing:.07em}
+#list .summaryTitle:after{content:'›';margin-left:auto;color:#d7b775}
+#list .summaryText{display:block;font-size:14px;line-height:1.4;color:#d8e4df}
+#contents button:focus-visible,#contents article:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+#reader{display:grid;grid-template-columns:31% minmax(0,1fr);flex:1;min-height:0;border-top:1px solid #ab8b48a6}
+#reader nav,#reader article{min-height:0;overflow:auto;scrollbar-color:#ab8b48 #041920;scrollbar-width:thin}
+#reader nav{counter-reset:i;padding:8px 10px 8px 0;border-right:1px solid #b89b595e}
+.indexChoice{counter-increment:i;width:100%;min-height:42px;justify-content:flex-start;gap:10px;text-align:left;padding:8px 9px;font-size:14px;color:#e0ebe9;border-left:2px solid transparent;overflow-wrap:anywhere}
+.indexChoice[aria-current=true]{background:linear-gradient(90deg,#b98c3845,#ccb58009);color:var(--gold);border-color:#ffcb76}
+#reader article{padding:16px 18px 10px 25px;overflow-wrap:anywhere}
+#reader h3{font:normal 27px/1.25 var(--book);color:var(--gold);margin:0 0 10px}
+#reader h4{color:#f0cc84;font:normal 19px/1.25 var(--book);margin:12px 0 4px}
+#reader p{font-size:15px;line-height:1.45;color:#dde8e5;margin:0 0 13px;white-space:pre-line}
+#reader article section{border-top:1px solid var(--line)}
+#pick{display:none;font:inherit;color:var(--gold);background:#0e2a31;padding:8px;min-width:0;width:100%;border:1px solid #af914f}
+#contents footer{padding-top:13px}
+@media(max-width:870px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}#contents{padding:30px}#list .summaryTitle{font-size:18px}}
+@media(max-width:730px){
+ #switches{align-items:flex-start;flex-direction:column;margin-bottom:10px}
+ #switches h2{font-size:28px}#contents{padding:28px 23px 23px;height:min(94vh,770px)}
+ #reader{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);border:none}
+ #pick{display:block}#reader nav{display:none}#reader article{padding:14px 2px}
+ #info{display:none}#list{grid-template-columns:1fr}#back{width:100%}
+ #switches .modes{width:100%}.modes button{flex:auto;padding:8px 3px;font-size:13px}
+}
+#customMaps{border-top:1px solid var(--line);padding-top:11px;gap:8px;flex-wrap:wrap}
+#customMaps label{display:flex;align-items:center;gap:11px;font:normal 17px var(--book);letter-spacing:0;text-transform:none;cursor:pointer;color:#fff1d2}
+#withMaps{appearance:auto;accent-color:#edc26b;width:17px;height:17px;margin:0;padding:0}
+#showMaps{color:var(--gold);font-size:14px}#mapDetails{border:1px solid #b89959}#mapDetails ul{padding:0;list-style:none;overflow-y:auto;max-height:42vh}
+#mapDetails li{padding:8px 0;font:18px var(--book);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#mapDetails p{font-size:14px;line-height:1.5;color:#bdd3d1}#mapDetails button{margin-top:18px;width:100%}
+#recordRow,.syncLine{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#recordRow{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+#recordLabel,#clearLabel,#recordRow button,#chooseFiles label{font:normal 14px/1.4 'Segoe UI',Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--gold)}
+#clearLabel,#recordLabel{display:flex;align-items:center;gap:9px;cursor:pointer;color:#deedec}
+#clearLogs,#record{appearance:auto;width:17px;height:17px;accent-color:var(--gold);padding:0;margin:0}
+#recordRow button{border-bottom:1px solid #bb9f6e}
+#syncDialog{width:min(670px,96vw);border:1px solid #bb9f6e;padding:clamp(20px,3.5vw,36px);overflow:auto}
+#syncDialog section{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#logHelp{margin:6px 0 0;font:13px/1.35 'Segoe UI',Arial,sans-serif;color:#aec6c7}
+#clearLabel:has(:disabled){opacity:.65;cursor:default}
+#quantity:empty{display:none}#quantity{margin-left:-5px}#recordRow{gap:8px}
+#syncDialog .syncLine{margin-top:10px}
+#syncDialog #exportLog{margin-left:12px}
+@media(max-height:730px){#fields{margin:14px 0}.panel{padding-top:24px;padding-bottom:24px}.checkHead{margin:15px 0 7px}#actions{padding-top:14px}}
+#syncDialog h3{font:normal 21px/1.2 var(--book);color:var(--gold);margin:0 0 7px}
+#syncDialog p{font:14px/1.5 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+#syncDialog section button,#syncMsg:not(:empty){margin-top:12px}
+#syncDialog button{min-height:38px;font-size:14px;padding:7px 16px}
+#syncDialog footer{margin-top:16px}
+#syncStatus{flex:1;min-width:175px}
+#chooseFiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(193px,1fr));gap:12px;margin-top:14px}
+#chooseFiles input{display:block;margin-top:4px;padding:7px 4px;height:auto;border:1px solid #a78f5a80}
+#chooseFiles input::file-selector-button{background:#14363e;color:var(--gold);border:0;cursor:pointer;padding:5px 9px}
+#syncDialog #syncMsg{color:#ffda8b}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto;background:#011116;padding:14px;color:#e2efec;line-height:1.55;font-size:13px}
+</style>
+<main>
+<aside class="art"><img class="cover" src="/cover.png" alt="Civilization V Ultimate. Claim the frontier. Shape an empire."><div id="edition">Growth &amp; Empire</div></aside>
+<section class="panel"><div class="frame" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg></div>
+<div class="intro"><div class="over"><svg class="wing" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 2H27L39 14H9 M1 6H25L29 10H5"/></svg>Multiplayer setup <span id="version" class="build">Trade Fix 1</span></div>
+ <h1 id="heading" aria-live="polite">Checking your game…</h1>
+ <div id="meta" class="row"><p id="detail">Looking for Civilization V in Steam.</p><button id="mods" aria-haspopup="dialog" aria-controls="contents" hidden>View features</button></div></div>
+ <div id="fields">
+ <label for="game">Civilization V folder</label>
+ <div class="path"><svg viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v2M3 19l3-9h17l-3 9z"/></svg><input type="text" id="game" placeholder="Select your game folder" readonly spellcheck="false" autocomplete="off"><button id="browse">Browse</button></div>
+ <div class="checkHead row"><span class="caps">Installed game files</span><button id="rescan"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6L21 9M21 3v6h-6"/></svg>Check again</button></div>
+ <div id="checks">
+ <div class="check"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5H2zM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>Civilization V<output></output></div>
+ <div class="check"><svg viewBox="0 0 24 24"><path d="M4 17L2 6l6 5 4-8 4 8 6-5-2 11zM5 21h14"/></svg>Growth &amp; Empire<output></output></div>
+ <div class="check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>Fortress Borders<output></output></div>
+ </div>
+ <div id="recordRow"><span class="caps" id="summary">What’s changing</span></div>
+ <p id="logHelp">Clears accepted offers when you reopen diplomacy and protects outpost territory when a rival settles nearby.</p></div>
+ <div id="notice" role="status"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v7q0 6-8 10-8-4-8-10V5Z M8 12l3 3 5-6"/></svg><span id="note"></span></div>
+ <footer id="actions"><button id="exit">Cancel</button><button id="restore" class="link" hidden>Restore previous setup</button><button class="primary" id="go" disabled><span id="verb">Install</span><svg viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button></footer>
+</section></main>
+<dialog id="contents" aria-labelledby="contentsTitle"><div class="frame" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg></div><div class="over"><svg class="wing" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 2H27L39 14H9 M1 6H25L29 10H5"/></svg>Civilization V Ultimate</div><div id="switches"><h2 id="contentsTitle">Included features</h2>
+<div class="modes" role="group" aria-label="Description length"><button id="brief" aria-pressed="true">Short summaries</button><button id="complete" aria-pressed="false">Full descriptions</button></div></div>
+<ol id="list" aria-label="Gameplay features"></ol>
+<div id="reader" hidden><nav id="index" aria-label="Select a feature"></nav><select id="pick" aria-label="Select a feature"></select><article id="fullText" aria-label="Full description" tabindex="0"></article></div>
+<footer><p id="info">Select a feature to read its full description.</p><button class="secondary" id="back" autofocus>Back to setup</button></footer></dialog>
+<dialog id="question" aria-labelledby="qtitle" aria-describedby="qtext"><div class="frame" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg></div><div class="over"><svg class="wing" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 2H27L39 14H9 M1 6H25L29 10H5"/></svg>Confirm changes</div><h2 id="qtitle"></h2><p id="qtext"></p><footer><button id="cancel">Cancel</button><button class="primary" id="agree">Continue</button></footer></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),key=location.hash.slice(1),tick='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>';
+function note(txt,err=false){$('notice').classList.remove('warning');$('note').textContent=txt;$('notice').classList.toggle('error',err)}
+let state={},selectedFeature=0,busy=false,ended=false;
+function element(tag,content,cls){
+ const el=document.createElement(tag);
+ if(content)el.textContent=content;
+ if(cls)el.className=cls;
+ return el
+}
+function fullFeature(i,focus=false){
+ const f=state.Features[i];
+ if(!f)return;
+ selectedFeature=i;
+ $('pick').value=String(i);
+ const text=$('fullText');
+ text.replaceChildren(element('h3',f.Title));
+ const body=f.Full||'No description was supplied for this feature.';
+ for(const paragraph of body.split(/\n{2,}/)){
+  const lines=paragraph.split('\n');
+  if(lines.length>1 && lines[0].length<65 && !/^[•+-]/.test(lines[0]) && !/[.!?]$/.test(lines[0])){
+   const group=element('section');
+   group.append(element('h4',lines.shift().replace(/:$/,'')),element('p',lines.join('\n')));
+   text.append(group)
+  }else{text.append(element('p',paragraph))}
+ }
+ for(const [idx,button] of Array.from($('index').children).entries())button.setAttribute('aria-current',String(idx===i));
+ text.scrollTop=0;
+ if(focus)text.focus({preventScroll:true})
+}
+function switchView(full,focus=false){
+ $('brief').setAttribute('aria-pressed',String(!full));
+ $('complete').setAttribute('aria-pressed',String(full));
+ $('list').hidden=full;
+ $('reader').hidden=!full;
+ $('info').textContent=full?'Descriptions come from the included files.':'Select a feature to read its full description.';
+ if(full){
+  fullFeature(selectedFeature,focus);
+  $('index').children[selectedFeature]?.scrollIntoView({block:'nearest'})
+ }
+}
+$('mods').onclick=()=>{
+ const list=$('list');
+ selectedFeature=0;
+ list.replaceChildren();$('index').replaceChildren();$('pick').replaceChildren();
+ state.Features.forEach((f,i)=>{
+  const entry=element('li'),summary=element('button'),choice=element('button',f.Title,'indexChoice');
+  summary.append(element('span',f.Title,'summaryTitle'),element('span',f.Short||'No summary supplied.','summaryText'));
+  summary.onclick=()=>{selectedFeature=i;switchView(true,true)};
+  choice.onclick=()=>fullFeature(i);
+  $('index').append(choice);
+  $('pick').add(new Option(f.Title,String(i)));
+  entry.append(summary);list.append(entry)
+ });
+ switchView(false);
+ $('contents').showModal();list.scrollTop=0;
+};
+$('brief').onclick=()=>switchView(false);
+$('complete').onclick=()=>switchView(true);
+$('pick').onchange=()=>fullFeature(Number($('pick').value));
+$('back').onclick=()=>$('contents').close();
+$('browse').onclick=()=>act('pick');$('rescan').onclick=()=>act('check');$('exit').onclick=()=>act('exit');
+async function request(Action){
+ const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Setup':key},body:JSON.stringify({Action,Stamp:state.Stamp||''})});
+ if(!r.ok)throw Error();return r.json()
+}
+function lock(on){
+ busy=on;
+ for(const id of ['exit','browse','rescan','go','restore','mods'])$(id).disabled=on;
+ $('rescan').querySelector('svg').classList.toggle('spin',on)
+}
+function closeScreen(){
+ ended=true;clearInterval(timer);
+ $('heading').textContent='Setup closed';$('detail').textContent='You can close this window.';
+ for(const id of ['fields','notice','actions','mods'])$(id).hidden=true;
+ window.close()
+}
+function render(s){
+ state=s;
+ const done=!!s.Saved,finish=done||s.Current,ready=!!s.Stamp;
+ $('game').value=$('game').title=s.Game||'';
+ $('detail').textContent=s.Features.length+' features · Multiplayer update';
+ $('mods').hidden=false;
+ document.querySelectorAll('output').forEach((el,i)=>{
+  const value=[s.Found?'Found':'',s.Checked?'13 mods':'',s.Label][i];
+  el.className=value?'ok':'';
+  el.innerHTML=value?tick+value:'Unchecked'
+ });
+ $('heading').textContent=done?(s.Current?'Update installed':'Pack restored'):s.Current?'Up to date':ready?'Ready to update':'Check your game';
+ $('verb').textContent=finish?'Finish':'Install update';
+ $('go').disabled=!finish&&!ready;
+ $('restore').hidden=!s.Restore||done||!ready;
+ $('exit').hidden=finish;
+ $('summary').textContent=done?'Verified backup':s.Current?'What’s included':'What’s changing';
+ $('logHelp').textContent=done?s.Saved:'Clears accepted offers when you reopen diplomacy and protects outpost territory when a rival settles nearby.';
+ $('logHelp').style.overflowWrap='anywhere';
+ note(s.Error||(done?'Use the same pack version on both PCs before playing together.':s.Current?'Trade Fix 1 is already installed. Your files are unchanged.':'Setup backs up Mods and Override. Your saves and logging settings stay as they are.'),!!s.Error)
+}
+async function act(a){
+ if(busy||ended)return;
+ lock(true);
+ if(a==='install'||a==='restore'){
+  $('heading').textContent=a==='install'?'Installing update…':'Restoring pack…';
+  note('Keep Civilization V closed while setup verifies the files.')
+ }
+ try{
+  const result=await request(a);
+  if(a==='exit'){closeScreen();return}
+  lock(false);render(result)
+ }catch{
+  lock(true);$('exit').hidden=false;$('exit').disabled=false;$('exit').onclick=closeScreen;
+  $('heading').textContent='Setup disconnected';
+  note('Reopen the updater to check your installed files.',true)
+ }
+}
+$('go').onclick=()=>act(state.Current||state.Saved?'exit':'install');
+$('restore').onclick=()=>{
+ $('qtitle').textContent='Restore previous pack?';
+ $('qtext').textContent='This will replace Trade Fix 1 with the verified backup made before installation. Your current files will also be backed up.';
+ $('agree').textContent='Restore pack';$('question').showModal();$('cancel').focus()
+};
+$('cancel').onclick=()=>$('question').close();
+$('agree').onclick=()=>{$('question').close();act('restore')};
+const timer=setInterval(()=>{if(!busy&&!ended)request('ping').catch(()=>{})},30000);
+act('check')
+</script>
+</html>

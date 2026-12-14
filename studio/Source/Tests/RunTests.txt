@@ -10,3 +10,8 @@ lua RunFrontier.lua "C5UFrontier.lua"
 
 These are simulated events. Test the installed pack in a new game before
 using it for a campaign. See the three test notes in the top directory.
+
+Run these from Source/Tests for normal multiplayer diplomacy.
+
+lua TradePanel.lua "../../Mods/Civilization IV Diplomatic Features (v 11)/LUA/TradeLogic.lua"
+lua TradePanel.lua "../../Mods/Civilization IV Diplomatic Features (v 11)/LUA/TradeLogic.lua" reopen

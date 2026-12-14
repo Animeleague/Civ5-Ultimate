@@ -1,0 +1,55 @@
+CIVILIZATION V ULTIMATE    /    TRADE FIX 1
+
+Use the same new player EXE on both machines with Civ V closed. Keep
+the earlier installer for existing saves. This is a two-player test build.
+The change is confined to the human diplomacy screen in the adapted
+Civilization IV Diplomatic Features v11 mod. It leaves the game core,
+AI deals, the separate Sell Unit screen and the logging helper unchanged.
+
+A completed trade should leave a clean table on reopening. The trade
+screen follows the direction of the pending offer. It rechecks the terms
+before accepting or rejecting. A changed offer must be opened again.
+The panel closes if the relevant proposal goes away during negotiation.
+
+If Civ V still lists an already granted technology or Open Borders, or
+returns an exact match for a newly active non-repeatable agreement, the
+test build clears the displayed items and blocks a second acceptance.
+It offers Withdraw duplicate proposal or Decline duplicate proposal
+for that pending entry. Closing the window makes no such request.
+Use the button only after checking that the original transfer completed.
+It sends the normal refusal or withdrawal for the pending proposal.
+A repeatable offer such as a gold gift can legitimately use the same
+terms twice. Equal amounts alone do not trigger the duplicate check.
+
+LIVE TEST
+
+1. Start a fresh Modern game on both PCs. Establish prerequisites for
+   Open Borders. Have one player send a one-way offer. Accept once.
+2. Confirm access and close diplomacy. Reopen from both sides immediately,
+   then again after ending the turn. Check an empty negotiation table,
+   no counteroffer button and no pending icon. The active agreement should
+   remain in Current Deals until expiry.
+3. Reverse roles for a technology trade. Verify the recipient knows the
+   technology and the old offer no longer appears after reopening.
+4. Make a fresh proposal with different terms. Modify it as a real
+   counteroffer. Check the other player sees the new terms and can accept.
+5. Test refusing, withdrawing and reopening while the other player has
+   the offer on screen. Check a gold offer can be made again deliberately.
+
+IF A DUPLICATE BUTTON OR AN OLD OFFER APPEARS
+
+Pause before clicking. Note the player, turn, button label and whether
+the item actually transferred. On both PCs copy the lines containing
+[C5UTrade1] from Documents / My Games / Sid Meier's Civilization 5 /
+Logs / Lua.log before restarting the game. This trace uses Civ V logging.
+The .c5sync.txt recorder excludes these local UI lines. Preserve those
+session files separately if the two games disagree. Avoid sharing raw
+logs publicly as they can include unrelated private information.
+
+VERIFICATION
+
+The Lua 5.1 tests run the bundled TradeLogic.lua with simulated UI and
+deal data. The replay test supplies a previously accepted proposal to
+both the earlier and patched screens. It verifies the response to this
+condition. Only a live test can show whether that condition caused the
+original symptom or if the engine still has another proposal pending.
