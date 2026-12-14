@@ -36,7 +36,7 @@ XML and SQL in an in-memory SQLite database. It has no game runtime.
 Only the Windows player runs the selected setup flow on the target PC.
 
 
-R6.4.2 embeds recorder.stub in the player, then player.stub in Admin Studio.
+R6.4.3 embeds recorder.stub in the player, then player.stub in Admin Studio.
 Rebuild in this order. To include the recorder sign-in regression test on
 Linux, run these commands from Source.
 

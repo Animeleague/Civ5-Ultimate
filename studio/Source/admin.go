@@ -30,15 +30,20 @@ func publishNamed(dest string, stub, archive []byte, x *inputs, ops []change, na
 	return publishMaps(dest, stub, archive, x, ops, name, nil)
 }
 func publishMaps(dest string, stub, archive []byte, x *inputs, ops []change, name string, maps tree) string {
+	// Reject an older embedded installer if Studio was rebuilt without refreshing player.stub.
+	require(bytes.Contains(stub, []byte(`data-pack-scan="assets-v1"`)), "Rebuild player.stub with the Assets pack check before building Admin Studio.")
 	name = editionName(name)
 	label := kind(archive)
 	t := unpack(archive, label)
+	originalStub := stub
 	if !x.loggingOff {
 		stub = append(bytes.Clone(stub), testFlag...)
 	}
 	setup := withMaps(installer(stub, archive, name), maps)
-	info := map[string]any{"release": "Studio-R6.4.2", "profile": label, "inputs": x.mods, "updates": ops, "pack_sha256": digest(t), "archive_sha256": hash(archive), "setup_sha256": hash(setup), "files": len(t), "base_included": x.base != nil}
+	info := map[string]any{"release": "Studio-R6.4.3", "profile": label, "inputs": x.mods, "updates": ops, "pack_sha256": digest(t), "archive_sha256": hash(archive), "setup_sha256": hash(setup), "files": len(t), "base_included": x.base != nil}
 	info["dlc_name"] = name
+	info["pack_scan"] = "assets-v1"
+	info["player_stub_sha256"] = hash(originalStub)
 	info["sync_check"] = len(t[observerPath]) > 0
 	info["logging_preselected"] = !x.loggingOff
 	if label == offline {
@@ -82,6 +87,7 @@ func publishMaps(dest string, stub, archive []byte, x *inputs, ops []change, nam
 	save(filepath.Join(admin, "Files.sha256"), []byte(sums.String()))
 	save(filepath.Join(tmp, "Civ5-Pack-Setup.exe"), setup)
 	delivery, embeddedMaps := splitMaps(get(filepath.Join(tmp, "Civ5-Pack-Setup.exe"), 160<<20))
+	require(bytes.HasPrefix(delivery, originalStub), "Player installer changed during packaging")
 	require(testPreset(delivery, archive) == !x.loggingOff, "Logging preset verification failed")
 	require(digest(maps) == digest(embeddedMaps), "Map packaging failed")
 	require(bytes.Equal(embedded(delivery), archive) && installerName(delivery, archive) == name && bytes.Equal(get(filepath.Join(admin, pack+".zip"), 96<<20), archive), "Output verification failed")

@@ -44,31 +44,61 @@ func allowedFolder(n string) bool {
 	return filepath.IsLocal(n) && filepath.Base(n) == n && n != "." && !strings.ContainsAny(n, "\\/:") && !strings.HasPrefix(name, "expansion") && !strings.HasPrefix(name, "dlc_") && name != "ui_bc1" && !strings.EqualFold(n, pack)
 }
 
-// Only move sibling directories identified by the MPMPM descriptor and GUID.
-// A second package in the same folder makes the owner ambiguous.
+// Old receipts use a single DLC sibling name. New entries use an Assets-relative
+// location prefixed by "Assets/" so identical folder names cannot collide.
+func copyLocation(key string) string {
+	if allowedFolder(key) {
+		return "Assets/DLC/" + key
+	}
+	parts := strings.Split(key, "/")
+	require(len(parts) >= 2 && parts[0] == "Assets" && strings.EqualFold(parts[len(parts)-1], pack), "Invalid pack location")
+	for _, part := range parts[1:] {
+		require(filepath.IsLocal(part) && part != "." && !strings.ContainsAny(part, "\\:") && strings.TrimRight(part, " .") == part, "Invalid pack path")
+	}
+	require(!strings.EqualFold(parts[1], "DLC") || (len(parts) > 3 && allowedFolder(parts[2])), "Protected DLC path")
+	return key
+}
+
 func extraPacks(game string) map[string]string {
-	dlc := filepath.Join(game, "Assets", "DLC")
-	entries, e := os.ReadDir(dlc)
-	check(e)
+	assets := filepath.Join(game, "Assets")
+	expectDir(assets)
 	found := map[string]string{}
-	for _, entry := range entries {
-		name := entry.Name()
-		if !entry.IsDir() || !allowedFolder(name) {
-			continue
+	check(filepath.WalkDir(assets, func(root string, entry os.DirEntry, err error) error {
+		if err != nil {
+			return err
 		}
-		root := filepath.Join(dlc, name)
-		p := filepath.Join(root, descriptor)
-		if !exists(p) {
-			continue
+		if !entry.IsDir() || root == assets {
+			return nil
 		}
 		expectDir(root)
-		if !recognised(get(p, 1<<20)) {
-			continue
+		rel, err := filepath.Rel(assets, root)
+		check(err)
+		rel = filepath.ToSlash(rel)
+		if strings.EqualFold(rel, "DLC/"+pack) {
+			return filepath.SkipDir
+		}
+		name := entry.Name()
+		sibling := strings.EqualFold(filepath.Dir(rel), "DLC") && allowedFolder(name)
+		if !sibling && !strings.EqualFold(name, pack) {
+			return nil
+		}
+		p := filepath.Join(root, descriptor)
+		if !exists(p) || !recognised(get(p, 1<<20)) {
+			require(sibling, "Unrecognised MP_MODSPACK at %s. Review this folder before installing.", root)
+			return nil
+		}
+		key := "Assets/" + rel
+		if sibling {
+			key = name
+		} else {
+			copyLocation(key)
+			expectDir(filepath.Join(root, "Mods"))
 		}
 		t := readTree(root)
 		ensureSingle(t)
-		found[name] = digest(t)
-	}
+		found[key] = digest(t)
+		return filepath.SkipDir
+	}))
 	return found
 }
 func ensureSingle(t tree) {
@@ -96,8 +126,20 @@ func withCopies(game, dir string, copies map[string]string, restore bool, fn fun
 			directory(archive)
 		}
 		for n, h := range copies {
-			require(allowedFolder(n), "Invalid backup name")
-			src, dst := filepath.Join(game, "Assets", "DLC", n), filepath.Join(archive, n)
+			location := copyLocation(n)
+			src := filepath.Join(game, filepath.FromSlash(location))
+			dst := filepath.Join(archive, n)
+			if strings.Contains(n, "/") {
+				// Check every ancestor again, including when replaying a receipt.
+				parent := game
+				for _, part := range strings.Split(location, "/") {
+					parent = filepath.Join(parent, part)
+					if parent != src {
+						expectDir(parent)
+					}
+				}
+				dst = filepath.Join(dir, "legacy-"+hash([]byte(n)))
+			}
 			if restore {
 				src, dst = dst, src
 			}

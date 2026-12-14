@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-pack-scan="assets-v1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b212c">
@@ -72,6 +72,7 @@ footer{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wr
 #restore{margin-right:auto}
 dialog{border:none;padding:37px;width:min(475px,95vw);box-shadow:0 24px 90px #000c;max-height:94vh}
 dialog::backdrop{background:#010b13c4;backdrop-filter:blur(4px)}
+#qtext{white-space:pre-line;overflow-wrap:anywhere}
 dialog footer{margin-top:24px}
 dialog .over{margin-bottom:14px}
 #contents{width:min(918px,95vw);padding:33px 39px 31px}
@@ -281,7 +282,7 @@ function render(s,action){
  else if(s.Match){$('heading').textContent=action==='install'?'Installation complete':'Pack verified';note(s.SyncNote||(s.Repair?'Apply settings to restart automatic logging.':s.LogDefault&&!s.SyncOn?'Your pack is already installed. Apply settings once to start saving multiplayer logs.':'All '+s.Count+' DLC files match. Start Civilization V and choose Multiplayer.'))}
  else{
   $('heading').textContent=s.OnlyMaps?'Add custom maps':'Ready to install';
-  note(s.OnlyMaps?'Your DLC already matches. Only the missing maps will be installed.':s.Backups?'Setup will back up '+(s.Backups===1?'your current pack':s.Backups+' packs')+' before installing. Your saved games will stay in place.':'For multiplayer, everyone needs the same version of this expansion.');
+  note(s.ExtraPaths?.length?'Extra multiplayer pack found. Review the folders before installing.':s.OnlyMaps?'Your DLC already matches. Only the missing maps will be installed.':s.Backups?'Setup will back up '+(s.Backups===1?'your current pack':s.Backups+' packs')+' before installing. Your saved games will stay in place.':'For multiplayer, everyone needs the same version of this expansion.');
   $('notice').classList.toggle('warning',!!s.Backups);
  }
 }
@@ -386,6 +387,13 @@ function confirmAction(a){
  const text='Permanently delete all '+count+' saved Sync Check '+(count===1?'recording':'recordings')+' on this PC? Game saves, reports and Civ V’s own logs will stay in place.';
  $('qtitle').textContent=restore?(state.Prior?'Restore previous setup?':'Remove this pack?'):'Replace existing pack?';
  $('qtext').textContent=restore?'The installed pack will move to Civ5PackBackups.'+(state.Prior?' Your previous files will return to the game.':' The game will run without this pack.'):'Setup will move '+(state.Backups===1?'your existing pack':state.Backups+' existing packs')+' to Civ5PackBackups before installing this one. Other DLC and saved games will stay in place.';
+ if(restore && state.ExtraPaths?.length){
+  $('qtext').textContent+='\n\nThis will bring back extra multiplayer packs and may cause conflicts.\n'+state.ExtraPaths.join('\n');
+ }
+ if(replace && state.ExtraPaths?.length){
+  $('qtitle').textContent='Back up extra multiplayer packs?';
+  $('qtext').textContent+='\n\nExtra folders to move\n'+state.ExtraPaths.join('\n')+'\n\nRestoring this setup will also return these folders.';
+ }
  if(purge){
  $('qtitle').textContent=replace?'Replace pack and delete logs?':'Delete old logs?';
  $('qtext').textContent=(replace?$('qtext').textContent+' ':'')+text;

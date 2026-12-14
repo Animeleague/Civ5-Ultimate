@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	gomaps "maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -171,6 +172,9 @@ func deploy(game string, t tree, label string, restore, yes bool) {
 	deployMaps(game, t, label, restore, yes, nil)
 }
 func deployMaps(game string, t tree, label string, restore, yes bool, maps tree) {
+	deployReviewed(game, t, label, restore, yes, maps, nil)
+}
+func deployReviewed(game string, t tree, label string, restore, yes bool, maps tree, reviewed map[string]string) {
 	require(!playing(), "Close Civilization V before installing or restoring.")
 	if !restore {
 		checkExpansions(game)
@@ -192,6 +196,7 @@ func deployMaps(game string, t tree, label string, restore, yes bool, maps tree)
 	var copies map[string]string
 	if !restore {
 		copies = extraPacks(game)
+		require(reviewed == nil || gomaps.Equal(copies, reviewed), "Extra packs changed. Check the folder again.")
 	}
 	if !restore && digest(t) == before && len(copies) == 0 {
 		installMaps(maps, func() {})

@@ -1,5 +1,5 @@
-CIVILIZATION V ULTIMATE    /    ADMIN STUDIO R6.4.2
-Windows 64-bit    |    Multiplayer test build    |    13 December 2026
+CIVILIZATION V ULTIMATE    /    ADMIN STUDIO R6.4.3
+Windows 64-bit    |    Multiplayer test build    |    14 December 2026
 
 BUILD A PACK
 
@@ -9,6 +9,15 @@ BUILD A PACK
 3. Give each player the same Civ5-Pack-Setup.exe from the new Builds folder.
    Keep the Admin folder with its build manifest, checksums and sources.
    The player EXE contains the pack and any selected maps.
+
+OLDER MULTIPLAYER PACKS
+
+Use this version of Studio to regenerate older player EXEs. Each new
+installer checks for MP_MODSPACK folders under Assets, including Maps,
+even if the main pack already matches. Review the paths and choose
+Back up and install or Cancel. Backups go under Civ5PackBackups outside
+Assets. Restore also brings back the extra packs and can reintroduce
+a conflict. An unrecognised MP_MODSPACK requires manual review.
 
 SYNC CHECK   /   MULTIPLAYER
 

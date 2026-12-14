@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/http"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -36,6 +37,8 @@ type welcomeScreen struct {
 	once                                 sync.Once
 }
 type status struct {
+	ExtraPaths                                        []string
+	reviewed                                          map[string]string
 	loggingOff                                        bool
 	LogDefault, Repair                                bool
 	OldLogs                                           int
@@ -125,6 +128,15 @@ func (s *welcomeScreen) inspect(p string) (v status) {
 		v.Backups++
 	}
 	copies := extraPacks(g)
+	v.reviewed = copies
+	paths := copies
+	if old == expected && len(copies) == 0 && rec.After == expected {
+		paths = rec.Copies
+	}
+	for key := range paths {
+		v.ExtraPaths = append(v.ExtraPaths, copyLocation(key))
+	}
+	slices.Sort(v.ExtraPaths)
 	v.Backups += len(copies)
 	var missing tree
 	if !s.skipMaps {
@@ -210,7 +222,7 @@ func (s *welcomeScreen) handle(a action) (v status) {
 		if s.skipMaps {
 			maps = nil
 		}
-		deployMaps(v.Game, s.prepared, s.Label, false, true, maps)
+		deployReviewed(v.Game, s.prepared, s.Label, false, true, maps, v.reviewed)
 		v = s.inspect(v.Game)
 		if v.Match {
 			v.applyLogs(recordSync, a.DeleteStamp, a.Action == "install")
