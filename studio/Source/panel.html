@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civilization V Ultimate · DLC builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23153547' d='M20 0 38 10V30L20 40 2 30V10Z'/%3E%3Cpath fill='none' stroke='%23f8cd80' stroke-width='4' d='M11 11 20 30 29 11'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--gold:#ffda8b;--muted:#b9cecb;--line:#acbca93d;--foil:#b89450;--mint:#92e0bd;--book:Georgia,'Times New Roman',serif;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:#fff5df;color-scheme:dark;background:#031014}
+body{margin:0;min-height:100vh;display:grid;align-items:center;justify-items:center;padding:clamp(6px,2vh,26px) clamp(5px,2vw,34px);background:radial-gradient(ellipse at 45% 20%,#113a42,#020b0e 78%)}
+main,dialog{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% -15%,#15515b70,transparent 62%),linear-gradient(145deg,#092832,#03161c 76%);color:#fff5df;box-shadow:0 18px 42px #0006}
+main{width:min(100%,1160px);min-width:0;padding:30px 41px 32px}
+.frame{position:absolute;pointer-events:none;inset:6px;border:1px solid #d8ac58;box-shadow:inset 0 0 0 3px #06191b,inset 0 0 0 4px #97703b;z-index:-1}
+.frame svg{position:absolute;height:35px;width:35px;color:#e9bd65;stroke-linecap:square;stroke-linejoin:miter;stroke-width:1.3}
+.frame svg:nth-child(1){top:4px;left:4px}.frame svg:nth-child(2){top:4px;right:4px;transform:scaleX(-1)}.frame svg:nth-child(3){bottom:4px;left:4px;transform:scaleY(-1)}.frame svg:nth-child(4){bottom:4px;right:4px;transform:rotate(180deg)}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+
+header,.over,.row,button,.actions,.path,.mod,.mod label,.status,.flex,footer,.meta{display:flex;align-items:center;gap:10px}
+.row,header,footer{justify-content:space-between}
+header{border-bottom:1px solid #b394576b;padding-bottom:17px;margin-bottom:21px}
+.over,.caps,.field{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:600}
+.wing{width:39px;height:15px;stroke-width:1.4}
+h1,h2,p{margin:0}h1,h2,.primary,#editionPreview{font:normal 36px/1.13 var(--book)}
+h1{margin-top:7px}h2{font-size:25px}
+button,input{background:none;border:0;color:inherit;font:inherit;min-width:0}
+button{cursor:pointer;justify-content:center;font-size:14px;color:var(--gold);padding:4px 0;gap:7px}
+button:disabled{cursor:default;opacity:.52}button:enabled:hover{color:#ffefc6;filter:brightness(1.15)}
+button:focus-visible,input:focus-visible,#list:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.outline{border:1px solid #b5965f9e;padding:9px 15px}
+.actions{gap:21px}.grid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:clamp(18px,2.7vw,36px)}
+#left,#right{display:flex;flex-direction:column;min-width:0}
+#right{border-left:1px solid #b3945755;padding-left:clamp(18px,2.7vw,36px)}
+#count{font-size:14px;color:var(--mint)}
+.path{border:1px solid #a68b53;background:#021419c9;gap:0;height:41px}
+.path>svg{margin-left:11px;color:var(--gold);width:18px}
+.path:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px #e6bb6f}
+.path input{width:100%;height:100%;padding:0 10px;font-size:14px;color:#f8f5e8;outline:0}
+.path input:not(:focus){text-overflow:ellipsis}#game,#input,#out{font-size:12.5px}
+.path input::placeholder{color:#b5c8c8}
+.path button{border-left:1px solid #a68b53;background:linear-gradient(#173d43,#0d2a2e);padding:0 13px;height:100%;flex-shrink:0}
+#left>.path{margin:14px 0 10px}.tools{min-height:34px;margin-bottom:5px}.tools button{font-size:13px}.tools svg{width:16px}
+#all{margin-left:auto}
+#list{flex:1;min-height:0;overflow:auto;max-height:clamp(236px,calc(100vh - 360px),460px);scrollbar-width:thin;scrollbar-color:#bc995d #021419;border-block:1px solid var(--line)}
+.mod{gap:0;min-height:clamp(36px,5.1vh,47px);padding:0 4px 0 8px}
+.mod+.mod{border-top:1px solid var(--line)}
+.mod label{flex:1;align-self:stretch;min-width:0;cursor:pointer;padding:7px 0;gap:13px;overflow-wrap:anywhere}
+.mod label div{min-width:0}
+.dllBadge{color:var(--gold);font-weight:700;font-size:12px;white-space:nowrap;letter-spacing:.045em}
+#dllWarning,#dllInfo,#modWarning{font-size:13px;line-height:1.5;color:var(--gold);margin:8px 0;overflow-wrap:anywhere}
+#dllWarning{border-left:3px solid var(--gold);background:#ffc9510b;padding:7px 10px}
+#dllWarning.conflict{color:#ffbeae;border-color:#ff8e78;background:#401f1b}
+.mod.conflict .dllBadge{color:#ff9887}
+.mod input{margin:0;appearance:none;width:17px;height:17px;flex:none;border:1px solid #b79759;background:#001413;cursor:pointer}
+.mod input:checked{background:linear-gradient(125deg,#ffeab1,#d8a64f);border-color:#ffdb87}
+.mod input:checked:after{content:'';display:block;width:5px;height:10px;border:solid #18251f;border-width:0 2px 2px 0;margin:0 auto;transform:rotate(43deg)}
+.mod:has(:checked){background:linear-gradient(90deg,#99803826,transparent);color:#ffe4a7}
+.mod:has(input:disabled) label,.mod input:disabled{cursor:default}
+.mod:has(input:enabled):hover{background:#d9ae531c}
+.mod small{display:block;color:#ffbd96;font:13px/1.4 'Segoe UI',Arial,sans-serif}
+.mod .ver{margin-left:auto;white-space:nowrap;font:13px 'Segoe UI',Arial,sans-serif;color:var(--muted)}
+.mod button{padding:6px;color:#99bab9;margin-left:11px}.mod button svg{width:17px}
+#mode{color:var(--gold);font-size:13px}
+.banner{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:end;min-height:clamp(112px,17vh,159px);padding:20px 19px 15px;width:100%;text-align:left;border:1px solid #c8a368ad;background:linear-gradient(90deg,#021417c9,#061c2140 67%,transparent),linear-gradient(0deg,#011517ed,transparent 80%),url(/cover.png) 50% 48% / 107% auto;gap:5px;text-shadow:0 2px 6px #000}
+#editionPreview{color:#fff3d5;font-size:28px;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+.banner .expand{position:absolute;top:9px;right:9px;background:#021719cc;border:1px solid #ab9561;display:flex;padding:6px}
+#right .row,.field{margin:15px 0 7px}.row .field{margin:0}
+#length{font-size:12px}.optional{letter-spacing:0;color:var(--muted);text-transform:none;font-size:13px;font-weight:400}
+#state{margin-top:auto;padding:19px 0 10px;color:var(--mint);font-size:14px}
+#state:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+#state.idle{color:var(--muted)}.hint{margin-top:10px}
+.primary{background:linear-gradient(105deg,#c68e40,#f4ce80 24%,#ffe2a0 54%,#d7a34d);color:#1e2118;border:1px solid #ffe4a3;box-shadow:0 4px 16px #0005,inset 0 0 0 3px #edca82,inset 0 0 0 4px #91672e;gap:16px;font-size:21px;min-height:49px;padding:9px}
+.primary:enabled:hover{color:#231708}#clear{margin-top:12px}
+#guide,#result,.errorbox{border:1px solid #b89f63;padding:12px;font-size:14px;margin-bottom:12px;overflow-wrap:anywhere;background:#ffc9510c}
+.errorbox{color:#ffccb2;background:#401f1b}#result{margin:0;border-color:#74ae99}#result.warn{border-color:#dab272}
+#result small,#result code{display:block;margin-top:6px}#result{margin-top:12px}#result .buttons{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+#result .buttons button{font-size:13px;flex:1;white-space:nowrap;padding:8px}
+#file{text-decoration:underline;text-underline-offset:3px;text-align:left;overflow-wrap:anywhere}
+#feedback{font-size:13px;color:var(--mint)}#feedback:not(:empty){margin:6px 0}
+#folderText{width:100%;padding:6px 8px;border:1px solid #a68b53;background:#021419c9;font-size:12.5px}
+#result summary{cursor:pointer}#result code{font-size:12px}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid #b394576b;flex-wrap:wrap;font-size:12px}
+footer svg{width:15px}
+dialog{border:1px solid var(--foil);width:min(94vw,600px);padding:26px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#010a0ddd;backdrop-filter:blur(4px)}
+dialog h2{color:var(--gold);overflow-wrap:anywhere}dialog p,dialog li{margin-top:13px}dialog ol{padding-left:18px}dialog .row{margin-bottom:12px}
+#description{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;max-height:52vh;overflow:auto;padding-right:10px}
+#shortText{color:#fee2a7}#boxArt{padding:0;width:min(90vw,62vh);overflow:hidden;border:none}
+.art{position:relative;container-type:inline-size}.art img{display:block;width:100%}
+#edition{position:absolute;display:flex;align-items:center;justify-content:center;top:22.5%;min-height:3.8%;padding:.2em 3%;inset-inline:4%;background:linear-gradient(90deg,#02192100,#031c24 8%,#031b23 92%,#031b2300);font:normal 3.1cqw/1.25 var(--book);text-align:center;color:#ffe5ae;text-shadow:0 2px 4px #000;letter-spacing:.21em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+#edition.long{font-size:2.8cqw;letter-spacing:.1em;background:#041a20f7;border-bottom:1px solid #d9ad6088}
+#edition.standard{clip-path:inset(50%)}
+#edition:not(.standard){color:#ffe8ac;box-shadow:0 1px 0 #a9844980;top:28.05cqw;min-height:4.5cqw;padding-block:.12em;letter-spacing:.2em}
+#edition.long{letter-spacing:.09em}
+#edition:not(.standard,.long):before,#edition:not(.standard,.long):after{content:"";height:1px;width:8%;background:#caa052;margin-inline:3%;flex-shrink:0}
+#boxArt button{padding:10px;width:100%}
+#quitPage{text-align:center}
+@media(max-height:800px) and (min-width:881px){
+main{padding:24px 36px 23px}header{padding-bottom:11px;margin-bottom:15px}h1{font-size:31px;margin-top:4px}
+h2{font-size:23px}.banner{min-height:108px}.mod{font-size:14px;min-height:36px}.mod label{padding:5px 0}
+#list{max-height:clamp(216px,calc(100vh - 328px),380px)}
+#right .row,.field{margin:11px 0 5px}.row .field{margin:0}
+#state{padding:12px 0 7px}.path{height:37px}.primary{min-height:44px;font-size:19px}.hint{margin-top:7px}
+footer{margin-top:14px;padding-top:10px}
+}
+@media(max-width:880px){
+main{padding:30px}header{flex-wrap:wrap}.grid{grid-template-columns:minmax(0,1fr);gap:20px}#right{border:0;padding:0}.actions{gap:15px}
+#list{flex:auto;max-height:340px}#right .banner{min-height:145px}
+}
+@media(max-width:580px){
+main{padding:26px 20px}h1{font-size:30px}h2{font-size:21px}.over,.caps,.field{font-size:10px;letter-spacing:.09em}.wing{width:28px}
+.actions{width:100%;justify-content:space-between}.outline{padding:5px 9px}.tools{flex-wrap:wrap}.tools button{font-size:12px}.tools,#all{gap:5px;margin-left:0;padding-left:0;border:none}
+.mod{font-size:14px;padding:0}.mod label{gap:8px}.mod button{margin-left:4px}.row{flex-wrap:wrap}.path input{font-size:13px}.path button{padding:0 8px;font-size:13px}.banner{padding:14px}#editionPreview{font-size:24px}dialog{padding:16px}
+}
+#mapPanel{width:min(650px,94vw)}#mapPanel .row{margin:12px 0}#mapPanel .row:first-child{margin-top:0}
+#mapList{max-height:42vh;overflow:auto;scrollbar-color:var(--foil) #06181d}
+#mapPanel .primary{font-size:17px;min-height:40px;padding:8px 23px}
+#mapSummary,#mapCount{color:var(--mint);font-size:13px}#mapError{color:#ffbc94;overflow-wrap:anywhere}
+#mapRow{margin-top:7px;border-bottom:1px solid var(--line);padding:4px 0 10px}
+#mapList .caps{margin:11px 0 5px;overflow-wrap:anywhere}
+#mapList .ver{white-space:normal}
+#mapList .mod{min-height:37px}
+.syncPref,.syncPref label{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;color:var(--gold);font:13px 'Segoe UI',Arial,sans-serif;margin:0;letter-spacing:0;text-transform:none}
+.syncPref{margin:11px 0}.syncPref label{cursor:pointer;color:inherit}.syncPref input{width:16px;height:16px;appearance:auto;accent-color:#e9c780;margin:0}
+</style>
+<main>
+<div class="frame" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg></div>
+<header><div><div class="over"><svg class="wing" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 2H27L39 14H9 M1 6H25L29 10H5"/></svg> Civilization V Ultimate</div><h1>Multiplayer DLC builder</h1></div>
+<div class="actions"><button id="help"><i data-icon="info"></i>Build guide</button><button class="outline" id="quit"><i data-icon="power"></i>Exit panel</button></div></header>
+<div class="errorbox" role="alert" id="error" hidden></div>
+<div class="grid"><section id="left">
+<div class="row"><h2>Available mods</h2><span id="count" aria-live="polite"></span></div>
+<div class="path"><i data-icon="folder"></i><input aria-label="Mod downloads folder" id="input" placeholder="Choose a mod folder" spellcheck="false"><button data-browse="input">Browse</button></div>
+<div class="flex tools"><button id="scan"><i data-icon="refresh"></i>Rescan</button><button id="all">Select all</button></div>
+<div id="dllWarning" role="status" hidden></div><div id="modWarning" role="alert" hidden></div><div id="list" tabindex="0" aria-label="Available mods"></div>
+<div class="row" id="mapRow"><button id="maps"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Custom maps</button><span id="mapSummary">None selected</span></div>
+</section>
+<section id="right">
+<button class="banner" id="preview" title="Preview the player cover" aria-label="Preview the player cover"><span class="caps">Player installer</span><span id="editionPreview"></span><span class="expand"><i data-icon="zoom"></i></span></button>
+<div class="row"><label class="field" for="dlcName">DLC name <span class="optional">(optional)</span></label><span id="length"></span></div>
+<div class="path"><input id="dlcName" maxlength="48" placeholder="Automatic" autocomplete="off"></div>
+<div class="row"><span class="field" id="route">Offline build</span><button id="switchMode">Use live export</button></div>
+<p class="muted" id="origin">Build from your selection without launching Civ V.</p>
+<label hidden class="field" for="game" id="gameLabel">Civilization V folder</label>
+<div class="path" id="gamePath" hidden><i data-icon="folder"></i><input id="game" spellcheck="false" placeholder="Choose your game folder"><button data-browse="game" aria-label="Browse for game folder">Browse</button></div>
+<label class="field" for="out">Save builds to</label>
+<div class="path"><i data-icon="folder"></i><input id="out" spellcheck="false" placeholder="Choose an output folder"><button data-browse="out" aria-label="Browse for output folder">Browse</button></div>
+<div class="syncPref"><span>Sync Check included</span><label><input id="loggingDefault" type="checkbox" checked>Logging on by default</label></div>
+<div id="state" class="flex" role="status"></div>
+<div id="guide" hidden></div>
+<button class="primary" id="build" disabled><span>Build EXE</span><i data-icon="arrow"></i></button>
+<p class="hint" id="note">Only use trusted mods. Build checks verify file integrity and do not scan for malware.</p>
+<button id="clear" hidden>Remove temporary mod</button>
+<div id="result" hidden><div class="caps" id="lastTitle"></div><button id="file" title="Show installer in File Explorer">Civ5-Pack-Setup.exe</button><small><span id="summary"></span></small><div class="buttons"><button id="open" class="outline"><i data-icon="folder"></i>Open build folder</button><button class="outline" id="copy">Copy folder path</button></div>
+<div id="feedback" role="status"></div><input hidden readonly aria-label="Build folder path" id="folderText"><details><summary>File details</summary><code id="location"></code><p>SHA-256</p><code id="sha"></code></details></div>
+</section></div>
+<footer><div class="flex"><i data-icon="lock"></i>Local build &nbsp;·&nbsp; No Workshop connection required</div><span>Windows 64-bit &nbsp; / &nbsp; Studio R6.4.2</span></footer></main>
+<div id="quitPage" hidden><h1>Panel closed</h1><p>You can close this tab.</p></div>
+<dialog id="mapPanel" aria-labelledby="mapHeading">
+<div class="row"><h2 id="mapHeading">Custom maps</h2><button data-close>Cancel ×</button></div>
+<div class="path"><i data-icon="folder"></i><input id="mapSource" aria-label="Map source" spellcheck="false" placeholder="Folder or ZIP path"><button id="mapBrowse">Browse</button></div>
+<div class="row"><button id="mapScan">Rescan</button><span id="mapCount"></span><button id="mapAll">Select all</button></div>
+<div id="mapError" role="alert"></div><div id="mapList"></div>
+<p class="muted">Choose a folder of .Civ5Map files or map ZIPs. Six Corners includes both required scripts. Maps go into the same player EXE and are checked separately from the DLC.</p>
+<div class="row"><button id="mapNone">Exclude maps</button><button class="primary" id="mapSave">Apply selection</button></div>
+</dialog>
+<dialog id="boxArt" aria-label="Player cover preview"><div class="art"><img src="/cover.png" alt="Civilization V Ultimate"><div id="edition"></div></div><button data-close>Close preview</button></dialog>
+<dialog id="info" aria-labelledby="modName"><div class="row"><div class="over" id="modVersion"></div><button data-close>Close ×</button></div><h2 id="modName"></h2><p id="dllInfo" hidden></p><p id="shortText"></p><p id="description" tabindex="0"></p></dialog>
+<dialog id="instructions" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Build guide</h2><button data-close>Close ×</button></div>
+<p><b>Logging on by default</b> preselects Save multiplayer logs for new players. Untick it to make recording opt-in. Every EXE includes Sync Check and respects each player’s saved choice.</p><p><b>Offline build</b> is the default. Select mods, optionally add maps or a name, then click <b>Build EXE</b>. You can change the next selection immediately. Click the last installer name to open the build folder and test Civ5-Pack-Setup.exe before sharing it. Keep the Admin folder for your records.</p>
+<p class="muted">The offline compiler applies the selected mods to a local game database. For game-generated values, choose Use live export.</p>
+<p><b>[DLL]</b> means the mod declares a DLL. Open its info button for details. Two game DLLs cannot be combined. Unsupported mods stay visible and cannot be selected.</p><h3>Optional live export</h3><ol><li>Close Civ V and move any existing MP_MODSPACK outside Assets. Logging is enabled automatically for the export. Use Exit panel afterwards to restore it.</li>
+<li>Choose a folder of extracted mods, .civ5mod, .zip or .7z files. Select the mods to include. Use the information buttons to read their descriptions.</li>
+<li>Check the DLC name and folders. Click the cover to preview the title, then choose <b>Prepare game export</b>.</li>
+<li>Keep this panel open. In Civ V, enable only the named temporary mod under MODS. Start a new single-player game. Once the export finishes, exit to the desktop.</li>
+<li>Choose <b>Build EXE</b>. Test the installer before sharing it. Remove the temporary mod when finished.</li></ol>
+<p class="muted">Add gameplay XML, SQL, Lua, assets and one BNW game DLL. Database scripts run on a temporary in-memory copy. Test the result in game. Only use mods you trust. Unsupported actions are listed beside the mod. Players need Gods &amp; Kings and Brave New World.</p></dialog>
+<script>
+const $=id=>document.getElementById(id), key=location.hash.slice(1);
+$('help').onclick=()=>$('instructions').showModal();
+$('preview').onclick=()=>$('boxArt').showModal();
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+const icons={zoom:'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6',arrow:'M3 12H21M13 4l8 8-8 8',folder:'M2 6v13h20V7H11L9 4H2v2M2 10h20',power:'M12 2v10M7 5a9 9 0 1 0 10 0',refresh:'M20 10a8.5 8.5 0 1 0-1 7M20 4v6h-6',box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',more:'M5 12h1m5 0h1m5 0h1',info:'M12 22a10 10 0 1 1 .001 0M12 11v6M12 7v.1',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3'};
+for(const a of document.querySelectorAll('[data-icon]'))a.outerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[a.dataset.icon]+'"/></svg>';
+let latest=null;let live=false,elapsed=0;let temporaryLog=false,mapRoot="",mapIDs=[],mapRows=[],loadingMaps=false;let mods=[],rev='',busy=false,active='',completed=null;
+const available=()=>mods.filter(m=>!m.Issue),sel=()=>mods.filter(m=>m.box.checked),set=(i,v)=>$(i).textContent=v;
+async function api(Action,signal){
+ const r=await fetch('/api',{signal,method:'POST',headers:{'Content-Type':'application/json','X-Panel':key},body:JSON.stringify({Action,Expected:Action==='open'?latest?.path:undefined,Input:$('input').value,Out:$('out').value,Game:$('game').value,Revision:rev,MapRoot:Action==="maps"?$("mapSource").value:mapRoot,MapIDs:mapIDs,DLCName:$('dlcName').value,LoggingDefault:$('loggingDefault').checked,Selected:sel().map(m=>m.ID)})});
+ if(!r.ok)throw Error('Reopen the panel from the admin EXE.');
+ const v=await r.json();if(v.error)throw Error(v.error);return v;
+}
+function mapStatus(){
+ const n=mapRows.filter(r=>r.box.checked).length;
+ set('mapCount',loadingMaps?'Scanning…':n+' of '+mapRows.length+' selected');
+ set('mapAll',n&&n===mapRows.length?'Clear selection':'Select all');
+ for(const id of ['mapSource','mapScan','mapBrowse','mapNone','mapSave','mapAll'])$(id).disabled=loadingMaps;
+ $('mapAll').disabled=$('mapSave').disabled=loadingMaps||!mapRows.length;
+}
+async function mapScan(browse=false){
+ if(loadingMaps)return;
+ loadingMaps=true;mapStatus();set('mapError','');
+ try{
+  if(browse){const v=await api('browse');if(!v.path)return;$('mapSource').value=v.path}
+  mapRows=[];$('mapList').replaceChildren();
+  const data=await api('maps');let prev='';const groups=new Set(data.maps.map(m=>m.Pack));
+  for(const r of data.maps){
+   if(prev!==r.Pack){
+    const title=document.createElement('div');title.className='caps';title.textContent=r.Pack;
+    if(groups.size>1){
+     title.classList.add('row');
+     const choose=document.createElement('button');choose.textContent='Toggle pack';
+     choose.onclick=()=>{const group=mapRows.filter(m=>m.Pack===r.Pack),on=group.some(m=>!m.box.checked);for(const m of group)m.box.checked=on;mapStatus()};
+     title.append(choose)
+    }
+    $('mapList').append(title);prev=r.Pack;
+   }
+   const row=document.createElement('div');row.className='mod';
+   const line=document.createElement('label'),kind=document.createElement('span');kind.className='ver';kind.textContent=r.Script?'Script + helper':'Fixed map';
+   r.box=document.createElement('input');r.box.type='checkbox';r.box.checked=mapIDs.includes(r.ID);r.box.onchange=mapStatus;
+   line.append(r.box,document.createTextNode(r.Title),kind);row.append(line);$('mapList').append(row);mapRows.push(r)
+  }
+ }catch(e){set('mapError',e.message)}finally{loadingMaps=false;mapStatus();render()}
+}
+$('mapSource').oninput=()=>{mapRows=[];$('mapList').replaceChildren();mapStatus()};
+$('mapSource').onkeydown=e=>{if(e.key==='Enter')mapScan()};
+$('mapBrowse').onclick=()=>mapScan(true);$('mapScan').onclick=()=>mapScan();
+$('maps').onclick=()=>{$('mapSource').value=mapRoot;$('mapPanel').showModal();mapScan()};
+$('mapAll').onclick=()=>{const on=mapRows.some(r=>!r.box.checked);for(const r of mapRows)r.box.checked=on;mapStatus()};
+$('mapSave').onclick=()=>{mapIDs=mapRows.filter(r=>r.box.checked).map(r=>r.ID);mapRoot=$('mapSource').value;$('mapPanel').close();render()};
+$('mapNone').onclick=()=>{mapIDs=[];$('mapPanel').close();render()};
+function preview(){
+ const name=$('dlcName').value.trim();
+ const automatic='Multiplayer pack';
+ const title=name||automatic;
+ set('editionPreview',title);set('edition',title);
+ $('edition').className=title.length>23?'long':'';
+ $('dlcName').placeholder='Automatic · '+automatic;
+ set('length',$('dlcName').value.length+' / 48')
+}
+function selectionKey(){
+ return JSON.stringify([live,$('loggingDefault').checked,rev,sel().map(m=>m.ID),mapRoot,mapIDs,...['dlcName','out','input','game'].map(id=>$(id).value)]);
+}
+$('dlcName').oninput=render;$('loggingDefault').onchange=render;
+function renderDLLs(list){
+ const candidates=mods.filter(m=>m.GameDLL),chosen=list.filter(m=>m.GameDLL);
+ const conflict=chosen.length>1;
+ const warn=$('dllWarning');
+ warn.hidden=candidates.length<2;
+ warn.classList.toggle('conflict',conflict);
+ const names=(conflict?chosen:candidates).map(m=>m.Name).join(' · ');
+ warn.textContent=conflict?'DLL conflict — '+names+'. Untick all but one before building.':
+  candidates.length>1?'Competing game DLLs — '+names+'. Only one can be included. '+(chosen.length?'Selected — '+chosen[0].Name+'.':'None selected.'):'';
+ for(const m of candidates)m.box.closest('.mod').classList.toggle('conflict',conflict&&m.box.checked);
+ return conflict;
+}
+function render(){
+ if(completed && latest && latest.key!==selectionKey())completed=null;
+ const locked=busy||!!active,needGame=live&&!$('game').value.trim();
+ $('switchMode').disabled=locked;
+ $('gameLabel').hidden=$('gamePath').hidden=!live;
+ $('origin').hidden=live;
+ set('route',live?'Live export':'Offline build');
+ set('switchMode',live?'Use offline build':'Use live export');
+ set('note',live?'Creates a temporary mod and enables logging if needed. Keep this panel open during export.':'Only use trusted mods. Build checks verify file integrity and do not scan for malware.');
+ for(const id of ['game','out','input'])$(id).title=$(id).value;
+ const list=sel(),n=list.length;
+ const used=new Map();
+ let issue='';
+ for(const m of list)for(const k of m.Claims||[]){
+   if(used.has(k))issue='Conflict on '+k+' between '+used.get(k)+' and '+m.Name+'. Untick one to continue.';
+   used.set(k,m.Name)
+ }
+ for(const m of list)for(const id of m.Needs||[])if(!list.some(x=>x.ID===id))issue=m.Name+' requires '+(mods.find(x=>x.ID===id)?.Name||id)+'.';
+ set('modWarning',issue);$('modWarning').hidden=!issue;
+ const conflict=renderDLLs(list)||!!issue;
+ set('count',n+' of '+mods.length+' selected');set('all',n&&n===available().length?'Clear selection':available().length<mods.length?'Select supported':'Select all');
+
+ for(const m of mods)m.box.disabled=locked||!!m.Issue;
+ for(const a of document.querySelectorAll('[data-browse],.path input,#scan,#all'))a.disabled=locked;
+ $('all').disabled=locked||!available().length;
+ $('state').classList.toggle('idle',!n||needGame||!$('out').value.trim());
+ $('maps').disabled=locked||loadingMaps;
+ set('mapSummary',mapIDs.length?mapIDs.length+' selected':'None selected');
+ preview();$('loggingDefault').disabled=$('dlcName').disabled=busy||!!(active&&completed);
+ $('build').disabled=busy||conflict||!n||needGame||!$('out').value.trim()||!!(active&&completed);
+ $('build').hidden=!!(active&&completed);
+ $('build').querySelector('span').textContent=active?'Build EXE':live?'Prepare game export':busy?'Working…':'Build EXE';
+ $('clear').hidden=!active;$('guide').hidden=!active||!!completed;$('note').hidden=!!active||!!latest;
+ $('clear').disabled=$('quit').disabled=$('file').disabled=$('open').disabled=busy;
+ set('guide','In Civ V, enable only “'+active+'” in MODS. Start a new single-player game. Wait for the export to finish, then exit to desktop.'+(temporaryLog?' Logging enabled temporarily. Use Exit panel to restore it.':''));
+ set('state',busy?'Working…':conflict?'Resolve the conflict above':completed?'Build checked in '+elapsed+' s':active?'Waiting for your game export':!n?'Select mods to begin':needGame?'Choose your Civ V folder':!$('out').value.trim()?'Choose an output folder':(live?'Ready to prepare ':'Ready to build ')+n+(n===1?' mod':' mods'));
+ $('result').hidden=!latest;
+ if(!$('list').querySelector('.mod')){
+  $('list').textContent=busy?'Scanning…':!rev?'Choose a mod folder and click Rescan.':'No mods found. Choose another folder and click Rescan.';
+  $('list').classList.add('muted');
+ }else $('list').classList.remove('muted');
+}
+async function task(f){
+ if(busy)return;
+ $('error').hidden=true;busy=true;render();
+ try{await f()}catch(e){set('error',e.message);$('error').hidden=false;$('error').scrollIntoView({block:'nearest'})}
+ finally{busy=false;render()}
+}
+async function scan(){
+ mods=[];rev='';completed=null;$('list').replaceChildren();
+ const r=await api('scan');mods=r.mods;rev=r.revision;$('list').replaceChildren();
+ for(const m of mods){
+  const row=document.createElement('div');row.className='mod';
+  const label=document.createElement('label');
+  m.box=document.createElement('input');m.box.type='checkbox';m.box.onchange=render;
+  const title=document.createElement('div');title.textContent=m.Name;row.title=m.ID;
+  const dllNames=m.DLLs?.join(', ')||'SetDllPath';
+  const dllText=m.GameDLL?'Game DLL — '+dllNames+'. Only one game DLL mod can be included.':m.DLLs?.length?'Library — '+dllNames:'';
+  if(dllText){
+   const badge=document.createElement('span');badge.className='dllBadge';badge.textContent='[DLL]';badge.title=dllText;
+   title.prepend(badge,' ');row.title=dllText;
+  }
+  if(m.Issue){const desc=document.createElement('small');desc.textContent=m.Issue;title.append(desc)}
+  const info=document.createElement('button');
+  info.setAttribute('aria-label','About '+m.Name);
+  info.title=m.Feature.Short||'View mod details';
+  info.innerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.info+'"/></svg>';
+  info.onclick=()=>{
+   const f=m.Feature;set('dllInfo',dllText);$('dllInfo').hidden=!dllText;
+   set('modName',f.Title||m.Name);set('modVersion','Version '+m.Version);
+   set('shortText',f.Short);
+   $('shortText').hidden=!f.Short||!f.Full||f.Full.startsWith(f.Short);
+   set('description',f.Full||f.Short||'No description supplied.');
+   $('info').showModal();$('description').scrollTop=0;
+  };
+  const v=document.createElement('span');v.className='ver';v.textContent='v'+m.Version;
+  label.append(m.box,title,v);row.append(label,info);$('list').append(row);
+ }
+}
+$('scan').onclick=()=>task(scan);
+$('all').onclick=()=>{const on=sel().length!==available().length;for(const m of available())m.box.checked=on;render()};
+$('input').oninput=()=>{mods=[];rev='';$('list').replaceChildren();render()};
+$('input').onkeydown=e=>{if(e.key==='Enter')task(scan)};
+$('out').oninput=$('game').oninput=render;
+for(const a of document.querySelectorAll('[data-browse]'))a.onclick=()=>task(async()=>{
+ const v=await api('browse');if(v.path){$(a.dataset.browse).value=v.path;if(a.dataset.browse==='input')await scan()}
+});
+$('switchMode').onclick=()=>{live=!live;$('error').hidden=true;render()};
+$('build').onclick=()=>task(async()=>{
+ if(live&&!active){const r=await api('prepare');active=r.name;temporaryLog=r.temporaryLog;return}
+ const start=performance.now();const v=await api(live?'build':'offline');elapsed=((performance.now()-start)/1000).toFixed(1);completed=true;
+ $('dlcName').value=v.edition||'';latest={key:selectionKey(),path:v.path,folder:v.path.slice(0,Math.max(v.path.lastIndexOf('/'),v.path.lastIndexOf('\\')))};
+ $('result').querySelector('details').open=false;set('feedback','');$('folderText').hidden=true;$('folderText').value=latest.folder;
+ set('lastTitle','Last build · '+sel().length+(sel().length===1?' mod':' mods')+' · '+elapsed+' s');
+ $('file').title='Show '+v.path+' in File Explorer';
+ set('summary',v.files+' DLC files · '+(v.maps?.length?v.maps.length+' custom maps. ':'')+(v.size/1048576).toFixed(1)+' MB installer. Test before sharing.');
+ set('location',v.path);set('sha',v.sha);
+});
+function showFolder(message){
+ set('feedback',message);
+ $('folderText').hidden=false;$('folderText').focus();$('folderText').select();
+}
+async function revealBuild(){
+ const target=latest;
+ set('feedback','Opening File Explorer…');
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+ try{
+  await api('open',ctrl.signal);
+  if(latest===target) set('feedback','Explorer requested. If it stays hidden, copy the folder path and paste it into Win + R.');
+ }catch(e){
+  if(latest===target)showFolder('Could not open Explorer. Copy this path and paste it into Win + R.');
+ }finally{clearTimeout(timer)}
+}
+$('open').onclick=$('file').onclick=revealBuild;
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(latest.folder);set('feedback','Path copied. Press Win + R, paste and press Enter.')}
+ catch(e){showFolder('Press Ctrl + C to copy, then paste into Win + R.')}
+};
+$('clear').onclick=()=>task(async()=>{if(active)await api('clear');active='';completed=null});
+const timer=setInterval(()=>api('ping').catch(()=>{set('error','Connection lost. Reopen the admin EXE.');$('error').hidden=false}),30000);
+$('quit').onclick=()=>task(async()=>{if(active)await api('clear');await api('quit');clearInterval(timer);document.querySelector('main').hidden=document.querySelector('header').hidden=true;$('quitPage').hidden=false});
+task(async()=>{const r=await api('hello');mapRoot=r.mapRoot;mapIDs=r.mapIDs||[];for(const f of ['input','out','game'])$(f).value=r[f];if(r.name){active=r.name;live=true;}temporaryLog=r.temporaryLog;if(r.edition)$('dlcName').value=r.edition;await scan();if(active)for(const m of mods)m.box.checked=r.selected.includes(m.ID)});
+</script>
+</html>

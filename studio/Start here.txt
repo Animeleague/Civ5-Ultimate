@@ -1,0 +1,171 @@
+CIVILIZATION V ULTIMATE    /    ADMIN STUDIO R6.4.2
+Windows 64-bit    |    Multiplayer test build    |    13 December 2026
+
+BUILD A PACK
+
+1. Extract into a new folder, separate from older builds. Open Civ5-Admin-Studio.exe.
+2. Tick any compatible combination. Choose Select all for the 13 bundled mods.
+   You can add maps and name the pack. Choose Build EXE.
+3. Give each player the same Civ5-Pack-Setup.exe from the new Builds folder.
+   Keep the Admin folder with its build manifest, checksums and sources.
+   The player EXE contains the pack and any selected maps.
+
+SYNC CHECK   /   MULTIPLAYER
+
+Before Build EXE, set Logging on by default. The box starts ticked.
+Untick it to make recording opt-in for new players. Either choice keeps
+Sync Check in the installer and leaves the gameplay files unchanged.
+A player's saved choice takes priority over the installer default.
+
+  Save multiplayer logs    Uses the admin default until you choose.
+  Delete old logs          Always unticked until you select it.
+
+Close Civ V, install the same EXE on each PC and close setup. If this pack
+already matches, choose Apply settings once. Launch Civ V normally.
+When logging is on, setup opens the saved logs folder in File Explorer
+after installation. Enabling logging later also opens it. The folder
+may be empty until you start a multiplayer game. You can close it.
+
+You can delete the downloaded EXE after installation, though keeping it
+makes changing your settings or comparing logs easier.
+
+With recording on, setup enables game logging and starts Civ V Sync Check,
+a small local app in your Windows Startup folder. It starts again at
+sign-in. No separate recorder button is needed. The app reads Lua.log and
+saves only recognised diagnostics. Each multiplayer load, including a
+reload, starts a new dated .c5sync.txt file in the following folder.
+
+  Documents / My Games / Sid Meier's Civilization 5 / Sync Check
+
+The app sends nothing over the network. If Documents syncs to the cloud,
+your existing sync settings still apply. Logs may reveal hidden units
+and gold. Share them privately.
+
+To change your settings, close Civ V and reopen the same player EXE.
+
+  To stop future recordings, untick Save multiplayer logs and choose
+  Apply settings. This stops and removes the recorder and keeps your
+  existing copies. If setup enabled Civ V logging, it restores the
+  previous setting. Logging that was already enabled stays enabled.
+
+  To clear all previous automatic recordings, tick Delete old logs.
+  Check the count and confirm. This is permanent. Clearing recordings
+  leaves future logging as selected. The cleanup leaves game saves,
+  Civ V's own logs, comparison reports and other files alone. To keep
+  particular recordings, move them out of the folder first.
+
+  To see your files, choose Sync Check > Open saved logs. For a desync,
+  note the turn and last action. Before reloading, collect the matching
+  file from both PCs. Choose Player A and Player B, then Compare logs
+  and Save report. Export current log can recover diagnostics from the
+  current Lua.log if game logging was enabled and the file still exists.
+
+A matching sample cannot rule out an unrecorded desync. The first
+observed difference may be later than the cause. A crash or rapid
+restart may lose the last buffered lines. The app checks roughly once
+per second. If Windows blocks the helper or you see a warning, close
+Civ V and use Apply settings to retry. No past turns can be recreated.
+
+ARMS TRADING   /   TEST 1
+
+Select all 13 for Arms Trading, Fortress Borders v3 and Forced March
+Test 3. The player build turns on the v92 command event when Arms Trading
+is selected. Untick Arms Trading to build the 12-mod selection.
+
+For the first sale, move a Scout onto another human player's territory.
+Select Sell Unit above the unit panel and offer it for 100 gold. The buyer
+selects an idle unit of their own and chooses Review Offer, then Accept.
+Check the Scout stays on its tile and both balances agree on both PCs.
+Read Arms Trading - Test Notes.txt for restrictions and further checks.
+
+FORTRESS BORDERS   /   V3
+
+Leave the Fortress Borders ZIP in Mods intact. Untick both Arms Trading
+and Fortress Borders for the 11-mod selection including Forced March v3.
+The same DLL - Various Mod Components v92 powers all three selections.
+
+Start a new game. After Mathematics, take a Worker to open neutral land
+at least four tiles from every city. Look for the gold watchtower with
+a red pennant for Build Frontier Outpost. Station a land combat unit
+there. Rivals may settle two hexes away without removing the outpost
+or its territory. See Fortress Borders - Test Notes.txt for the test.
+
+FORCED MARCH   /   TEST 3
+
+Forced March is already in Mods. Leave its ZIP intact. In a fresh private
+game select a land combat unit with 21 HP or more before moving or attacking.
+Press Ctrl+Shift+M once. Wait for the 20 HP deduction before moving. A
+full-health Scout with two moves should have 80 HP and four moves. Check
+both PCs agree, then end the turn and check for a resync.
+
+The online command is experimental. See Forced March - Test Notes.txt
+for details. Untick Ultimate - Forced March to leave Forced March out.
+
+CITY EXPANSION
+
+Borders expand automatically. UI - City Expansion is excluded. Keep
+Extended City Radius and DLL - Various Mod Components selected for the
+extra working rings.
+
+For a minimal diplomacy and radius test select just these three entries
+
+  [DLL] DLL - Various Mod Components v92
+        Civilization IV Diplomatic Features v11
+        Extended City Radius v1
+
+The v11 entry includes the CivIV Features switch. The standalone v11 DLL
+has been removed from that copy. Keep only one game core selected. The
+city radius and diplomacy mods can also be used separately with v92.
+The included set keeps selectable Starting Gold 2.5, default 500 on capital
+founding in any era. The bonus is added to the normal starting treasury.
+This build leaves Units - Population out. Your previous build stays separate.
+
+ADD YOUR OWN MODS
+
+Drop extracted .modinfo folders or individual .civ5mod, .zip or .7z downloads
+in Mods and click Rescan. Keep one version per mod ID. A missing declared
+file or a damaged download can stop a scan. The panel starts empty on
+purpose. Selecting a mod never silently selects its dependencies.
+
+There is no required author, catalogue entry or mod count. The compiler
+handles gameplay XML, many SQLite changes, Lua add-ins, common game assets
+and one 32-bit BNW core. Unsupported actions, conflicting edits or missing
+dependencies can still stop a build. The offline database uses a profile
+derived from the 2023 pack. Mods relying on custom runtime behaviour,
+audio, unsupported entry points or complex UI replacements may need work.
+Use trusted sources. The unsigned builds check file integrity, not safety.
+
+TEST WITH TWO PCS
+
+Close Civ V and use the same installer on both machines. Gods & Kings and
+Brave New World are required. Match other DLC used by the chosen mods.
+Start a NEW online game. Check both clients can trade maps at Military
+Science and technologies at Scientific Theory with trading enabled.
+Check the vassalage options. On a city with suitable owned tiles, assign
+a citizen at distance four after Civil Service and five after Railroad.
+The radius mod changes working range. It does not give cities free land.
+Check for a resync after ending turns and reloading a save. With Starting
+Gold selected, verify both capitals receive the chosen grant only once.
+
+To go back, close Civ V and use Restore in that same player installer.
+A previous custom DLC may be restored. An active pack affects solo games.
+
+SOURCES AND COMPATIBILITY
+
+William Howard, DLL - Various Mod Components v92
+https://www.picknmixmods.com/mods/d1b6328c-ff44-4b0d-aad7-c657f83610cd/mod.html
+William Howard, Diplomacy - CivIV Features v2 (switch included in v11)
+https://www.picknmixmods.com/mods/e293a791-74a1-45f5-beda-7921692ecbfe/mod.html
+Putmalk, Civilization IV Diplomatic Features v11.0.0009
+https://steamcommunity.com/sharedfiles/filedetails/?id=141452526
+
+The enabler targets v11.0.0008. This adapted .0009 copy uses the v92 core,
+declares its dependency and repairs two malformed Polish text entries.
+Extended City Radius is a separate technology-based rules mod written
+for this pack.
+
+R6.1 includes only the target database languages in the shared text file.
+Extra translations remain in the mod sources. Rebuild older R6 packs.
+
+R6.2 removes XML indentation around imported labels before rebuilding the
+text database. Rebuild R6.1 packs to apply this fix across the interface.

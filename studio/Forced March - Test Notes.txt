@@ -1,0 +1,56 @@
+CIVILIZATION V ULTIMATE   /   FORCED MARCH   /   TEST 3
+Brave New World   |   13 December 2026
+
+Remove the previous Forced March ZIP or folder from the admin Mods
+folder. Keep this ZIP intact in its place. Rescan, tick Ultimate - Forced
+March v3 alongside your working selection and build the EXE. Give every
+player that same EXE. Start a new test game. The add-on includes no DLL,
+starting gold, diplomacy changes or edits to the builder.
+
+Select a military land unit on land. Hover over the yellow chevrons
+for Forced March or press Ctrl+Shift+M. It costs 20 HP immediately, doubles
+movement for that turn, and still allows an attack. Use once per turn
+before moving or attacking, with 21 HP or more. The normal maximum may
+still appear in the movement display. Civilian, embarked, cargo, sea and
+air units cannot march. The AI has no new orders.
+
+STOPPING EARLY
+
+The game can treat a unit with its normal movement still available as
+resting. Test 3 records the HP immediately after spending 20. At the
+start of the owner's next turn, it removes any HP above that mark once.
+You may see a green heal before the correction. If HP is already below
+the mark, it stays there. This also limits other healing, including
+promotions or pillaging, above that mark during the same window.
+It does not cancel healing of later damage below that mark. Normal
+resting on the following turn works as usual.
+
+QUICK TEST FOR TWO PLAYERS
+
+1. Use a fresh private game. Activate on a full-health two-move Scout
+   on friendly land. Wait for 80 HP and four moves. Move two ordinary
+   tiles without roads. Try the shortcut again. No repeat should occur.
+2. Leave the remaining two movement points unused and end the turn
+   without moving further. Avoid enemies and healing bonuses. The Scout
+   should begin its next turn with 80 HP and the normal two moves.
+3. Rest in friendly territory for one full turn without using Forced
+   March. Check it returns to 100 HP. Repeat with the joining player's
+   own unit. Also try saving and reloading mid-march.
+4. With logging enabled compare [C5UFM3] Applied lines in Lua.log on
+   both PCs. Owner/unit and turn should match. Internal movement for a
+   two-move Scout is typically 120 to 240. The log is under
+   Documents/My Games/Sid Meier's Civilization 5/Logs.
+
+TEST LIMITS
+
+Windows UI and live multiplayer remain unverified. In network games
+this test sends a temporary C5FMV3 name via the game's rename command.
+Each client restores the original name and applies the order. This has
+no all-player acknowledgement. Wait for the HP change and pause briefly
+before moving, ending the turn or saving. Stop and compare logs if a
+code stays in the name, a client misses a change or the game resyncs.
+Names up to 63 bytes are supported for multiplayer tests. The march record
+uses per-game storage keyed by owner, unit ID and creation turn. Test 3
+leaves unit script data alone. A new game is needed for this test.
+Do not mix Test 2 and Test 3 in a session. If the order fails, compare
+the [C5UFM3] lines in both Lua logs before gaining or spending movement.

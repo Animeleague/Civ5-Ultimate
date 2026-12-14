@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="04715aa1-b0db-4a9e-852a-daa19c602841" version="1">
+ <Properties><Name>Extended City Radius</Name>
+ <Authors>Civ V Ultimate</Authors>
+ <Description>City working distance starts at three tiles. Civil Service adds one ring and Railroad adds another. Requires the city working features of DLL - Various Mod Components. No extra tiles are granted.</Description>
+ <AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="999" title="DLL - Various Mod Components" /></Dependencies>
+ <Files><File import="0" md5="BE005BBD57617239C46E51CA07769AD8">ExtendedCityRadius.xml</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>ExtendedCityRadius.xml</UpdateDatabase></OnModActivated></Actions>
+</Mod>

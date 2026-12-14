@@ -1,0 +1,85 @@
+CIVILIZATION V ULTIMATE    /    FORTRESS BORDERS    /    V3
+
+RIVAL SETTLEMENT
+
+An owned outpost protects its centre and all six adjacent hexes against
+rival city founding, including unclaimed gaps. A rival city may settle
+two hexes away if Civ V allows it. The outpost and its existing claims
+stay with their owner. This also applies during the five-turn grace period.
+
+Your own cities keep the previous rule. A new city within three hexes
+closes your outpost. Four hexes away, it releases only your outpost
+claims within three hexes of the city. Building a new outpost still
+requires four or more hexes of clearance from all cities.
+
+INSTALL
+
+Both players should close Civ V and install the same v3 player EXE.
+Use a fresh match. Keep the earlier installer for existing saves.
+Admin Studio already includes v3 in this bundle. For an older Studio,
+move the v2 ZIP out of Mods before adding Civ5-Fortress-Borders-v3.zip.
+Rescan, select Fortress Borders and DLL - Various Mod Components v92,
+then build. Use one game core.
+
+QUICK TWO-PC TEST
+
+1. Choose a new Modern game. Build and garrison a Frontier Outpost
+   in open ground far from cities. Compare the borders on both PCs.
+2. The rival should find a legal city site two hexes from the centre.
+   Settle there. Verify every existing outpost claim remains, including
+   the tile between the city and outpost. Check again after ending the
+   turn and after a save and reload.
+3. Check an adjacent site is blocked even if it was never claimed.
+4. Capture the outpost in wartime. Its existing claims should transfer
+   once. Any land already assigned to a city must stay with the city.
+
+The gold watchtower with the red pennant identifies Build Frontier Outpost
+and the Civilopedia entry. The ordinary Fort keeps its own button. The
+3D model, construction cost and garrison rules are unchanged.
+
+FIRST TEST
+1. Install the same new player pack on both PCs. Start a fresh private
+   multiplayer game. A Medieval start gives quick access to Mathematics.
+2. Send a human player's Worker to an empty, unimproved plains or grass
+   tile at least four hexes from every city, including city-states. Pick
+   somewhere with unclaimed neighbours. Leave resources next to the site.
+3. Choose the red pennant for Build Frontier Outpost. The ordinary Fort
+   does not claim land. Bring a land combat unit, such as a Scout.
+4. Compare ownership on both screens and check improvement maintenance.
+   In a test war, remove the garrison and move the opponent's military
+   unit onto the centre. Both players should see ownership change at once.
+5. Leave only a civilian there. Save after two owner turns, reload on both
+   PCs, and play three more. The claims should become neutral. Enter the
+   centre with a land combat unit to reclaim it. Watch for a resync.
+
+RULES
+Mathematics unlocks the worker action. Construction takes 15 worker turns
+on Standard speed with an Ancient start, 100 work rate and no bonuses.
+The v92 engine gives twice the normal work on the first action. Other
+speeds, later starting eras and worker bonuses can change the duration.
+The Worker survives. The base upkeep of 5 Gold per turn uses Civ V's
+improvement maintenance, so civilisation modifiers can apply.
+
+Each outpost provides +35% defence and claims its own tile plus up to six
+neutral neighbours, including water. Existing borders, ruins, camps and
+the three tiles around every city are protected. See the settlement rules above.
+Land already assigned to a city stays with that city.
+
+Only human players may build. AI civilisations and city-states can capture.
+The centre cannot be pillaged. No additional city, population, policy cost
+or unhappiness is created. Station your own land combat unit on the centre
+at your turn check. Civilian, cargo, embarked and passing units do not count.
+After five consecutive missed checks, remaining claims revert to neutral.
+An abandoned outpost stays on the map. During war a land combat unit taking
+the centre captures the surviving outpost claims and their improvements.
+
+DESIGN AND TEST STATUS
+Original Lua and XML inspired by preffect's Fortress Borders and Serp's
+Fortress Borders Mod Overhaul! Outposts v7. The 3D map model uses the
+installed Fort. The button and portrait use original icon artwork.
+https://forums.civfanatics.com/resources/fortress-borders-mod-overhaul-outposts.23986/
+https://github.com/whoward69/DLL-VMC/tree/PNM_DLL_v.92
+
+The event tests simulate Civ V in Lua 5.1. Check the new artwork at your
+normal UI scale and verify ownership on each PC before a long campaign.
+Keep previous saves with the matching pack.

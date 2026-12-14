@@ -1,0 +1,53 @@
+CIVILIZATION V ULTIMATE    /    ARMS TRADING    /    TEST 1
+Brave New World on Windows, with DLL - Various Mod Components v92
+
+For Admin Studio R6.4.2, keep the Arms Trading ZIP intact in Mods, select
+it and the v92 DLL, and build. If using the 13-mod EXE, simply install
+that same file on both PCs. Start a new game. Use matching content.
+
+SELL A UNIT
+
+1. Move a land or naval combat unit onto a tile owned by another human
+   civilisation at peace with you. Use open borders or a teammate.
+   Wait for movement to finish. The tile owner is the buyer.
+2. Select the unit and click Sell Unit just above the unit panel.
+   Check the buyer and edit the gold price. It starts at your capital's
+   purchase cost. If no price is available, enter one. The range is 1
+   to 99,999. The seller keeps the full amount. Free gifts still work.
+3. Leave the unit there. One offer can be open per seller. View Offer
+   lets you withdraw. It expires as your next turn begins.
+
+BUY A UNIT
+
+1. Select one of your own idle units and choose Review Offer above the
+   unit panel. You can use any idle non-trade unit to send the reply.
+   That unit stays yours. If several offers arrive, resolve one at a time.
+2. Check the unit type, HP, location, price and treasury. Accept or decline.
+   Esc closes the panel without declining. A purchase uses the normal gift
+   transfer on the same tile. The buyer needs no training technology.
+   The purchased unit ends its move. Normal resource penalties can apply.
+3. Confirm the transfer and both balances before issuing further orders.
+
+LIMITS AND TESTS
+
+Both players must be human. Normal gift restrictions apply. No civilians,
+air units, cargo, loaded transports, embarked units or units using Forced
+March that turn. Movement to a different tile, an HP change, war or loss of
+the tile can invalidate an offer. Decline or withdraw a stale offer.
+A failed gift confirmation does not take payment. The game has no general
+transaction rollback if an engine error occurs after a unit changes hands.
+
+Test with a 100-gold Scout sale and no other spending. Compare the
+immediate balances on both screens. The seller should gain 100, the buyer
+lose 100, and exactly one Scout should remain, on its original tile.
+Repeat the other way. Decline one offer, withdraw another, test too little
+gold, save and reload an open offer, then end the turn and check for resyncs.
+Test both players' Forced March independently. Check ordinary Wake and Gift.
+
+This is a first test build. VMC's CanDoCommand event intercepts a tagged
+unit order. The interface checks the event before it sends anything.
+Only the received order can change the game. No unit name carries a trade.
+The simulation tests do not establish that a live Civ V session runs the
+event on all clients. If you see a timeout, a different balance or a resync,
+pause and compare [C5UArms1] in both Lua.log files if logging is enabled.
+Look under Documents/My Games/Sid Meier's Civilization 5/Logs.

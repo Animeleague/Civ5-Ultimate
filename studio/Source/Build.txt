@@ -1,0 +1,45 @@
+Developer build · Go 1.27.5 · Windows amd64
+
+Build from this directory. Compiler dependencies are recorded in go.mod and
+go.sum. The player has no third-party dependencies. Use the Go module cache
+or access the module proxy when rebuilding the developer binaries.
+
+From Windows Command Prompt
+
+set GOOS=windows
+set GOARCH=amd64
+set CGO_ENABLED=0
+go build -buildvcs=false -trimpath -ldflags="-H windowsgui -s -w -buildid=" -o recorder.stub syncagent.go syncpaths.go syncpaths_windows.go host_windows.go recorder.go synccompare.go
+go build -buildvcs=false -tags player -trimpath -ldflags="-H windowsgui -s -w -buildid=" -o player.stub .
+go build -buildvcs=false -trimpath -ldflags="-H windowsgui -s -w -buildid=" -o ..\Civ5-Admin-Studio.exe .
+
+The builder embeds player.stub. Deliver the generated setup, never the bare
+stub. The setup has a SHA-256 footer to detect damage. The footer cannot
+authenticate the publisher. Compare the EXE with the administrator's copy
+of the release SHA-256 before distribution.
+
+Tests on Linux
+go test -count=1 .
+go test -count=1 -tags player .
+
+Optional regression tests use the pre-upgrade data. Set CIV5_MODS to an
+external nine-mod R5 folder with Diplomacy v10, Units - Population and
+the v2.4 Starting Gold script. Set CIV5_REFERENCE to the archived 2023
+MP_MODSPACK ZIP. These fixtures are used for testing only.
+
+R6 accepts BNW game cores declared through the manifest. Both sides check
+the PE format and the package integrity. The checks do not verify game ABI
+compatibility. The offline database is derived from the MPMPM export.
+catalog.json and offline.zip retain cached table changes. An unmatched
+source goes through the regular compiler. database.go processes additional
+XML and SQL in an in-memory SQLite database. It has no game runtime.
+Only the Windows player runs the selected setup flow on the target PC.
+
+
+R6.4.2 embeds recorder.stub in the player, then player.stub in Admin Studio.
+Rebuild in this order. To include the recorder sign-in regression test on
+Linux, run these commands from Source.
+
+export TEST_HELPER="$(mktemp -d)/recorder"
+go build -o "$TEST_HELPER" syncagent.go syncpaths.go syncpaths_linux.go host_linux.go recorder.go synccompare.go
+go test -count=1 -tags player .

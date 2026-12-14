@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="cca8be32-dce6-4dec-ba4f-87b80a7e52f1" version="1">
+  <Properties>
+    <Name>Ultimate - Arms Trading</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Sell individual units to other human civilisations for gold.</Teaser>
+    <Description>Deliver a land or naval combat unit to a friendly human player's territory. Select Sell Unit and set your price. Start with your capital's purchase cost, or ask a premium for technology the buyer has yet to unlock.[NEWLINE][NEWLINE]The buyer can accept or decline. On acceptance, the unit stays on its tile and ends its move. The seller receives the agreed gold with no transfer fee. Each seller may have one open offer. It expires at the start of their next turn.[NEWLINE][NEWLINE]Multiplayer and hotseat test 1. Requires DLL - Various Mod Components v92.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="B58A7C94EE1A108594A513157A782C38">C5UArms.lua</File>
+    <File import="1" md5="91BCFEFB574DE5E18A51A5229825FF14">C5UArms.xml</File>
+    <File import="0" md5="8396C0C7BD6C84D599614C6C7786F5FD">C5UOrders.sql</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UOrders.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UArms.lua"><Name>Arms Trading</Name><Description>Offer and purchase units</Description></EntryPoint></EntryPoints>
+</Mod>

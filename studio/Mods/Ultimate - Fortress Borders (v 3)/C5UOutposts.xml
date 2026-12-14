@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <CustomModOptions>
+    <Update>
+      <Where Name="EVENTS_PLOT" />
+      <Set Value="1" />
+    </Update>
+    <Update>
+      <Where Name="EVENTS_CITY_FOUNDING" />
+      <Set Value="1" />
+    </Update>
+  </CustomModOptions>
+  <Improvements>
+    <Row>
+      <Type>IMPROVEMENT_C5U_OUTPOST</Type>
+      <Description>TXT_KEY_C5U_OUTPOST</Description>
+      <Civilopedia>TXT_KEY_C5U_OUTPOST_PEDIA</Civilopedia>
+      <ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+      <Permanent>true</Permanent>
+      <DestroyedWhenPillaged>false</DestroyedWhenPillaged>
+      <OutsideBorders>true</OutsideBorders>
+      <NoTwoAdjacent>true</NoTwoAdjacent>
+      <DefenseModifier>35</DefenseModifier>
+      <GoldMaintenance>5</GoldMaintenance>
+      <PortraitIndex>0</PortraitIndex>
+      <IconAtlas>C5U_FRONTIER_WATCHTOWER</IconAtlas>
+    </Row>
+  </Improvements>
+  <Improvement_ValidTerrains>
+    <Row>
+      <ImprovementType>IMPROVEMENT_C5U_OUTPOST</ImprovementType>
+      <TerrainType>TERRAIN_GRASS</TerrainType>
+    </Row>
+    <Row>
+      <ImprovementType>IMPROVEMENT_C5U_OUTPOST</ImprovementType>
+      <TerrainType>TERRAIN_PLAINS</TerrainType>
+    </Row>
+    <Row>
+      <ImprovementType>IMPROVEMENT_C5U_OUTPOST</ImprovementType>
+      <TerrainType>TERRAIN_DESERT</TerrainType>
+    </Row>
+    <Row>
+      <ImprovementType>IMPROVEMENT_C5U_OUTPOST</ImprovementType>
+      <TerrainType>TERRAIN_TUNDRA</TerrainType>
+    </Row>
+    <Row>
+      <ImprovementType>IMPROVEMENT_C5U_OUTPOST</ImprovementType>
+      <TerrainType>TERRAIN_SNOW</TerrainType>
+    </Row>
+  </Improvement_ValidTerrains>
+  <Builds>
+    <Row>
+      <Type>BUILD_C5U_OUTPOST</Type>
+      <PrereqTech>TECH_MATHEMATICS</PrereqTech>
+      <Time>1600</Time>
+      <Kill>false</Kill>
+      <ImprovementType>IMPROVEMENT_C5U_OUTPOST</ImprovementType>
+      <Description>TXT_KEY_C5U_BUILD_OUTPOST</Description>
+      <Help>TXT_KEY_C5U_BUILD_OUTPOST_HELP</Help>
+      <Recommendation>TXT_KEY_C5U_BUILD_OUTPOST_REC</Recommendation>
+      <EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+      <OrderPriority>2</OrderPriority>
+      <IconIndex>0</IconIndex>
+      <IconAtlas>C5U_FRONTIER_WATCHTOWER</IconAtlas>
+    </Row>
+  </Builds>
+  <Unit_Builds>
+    <Row>
+      <UnitType>UNIT_WORKER</UnitType>
+      <BuildType>BUILD_C5U_OUTPOST</BuildType>
+    </Row>
+  </Unit_Builds>
+  <Language_en_US>
+    <Row Tag="TXT_KEY_C5U_OUTPOST">
+      <Text>Frontier Outpost</Text>
+    </Row>
+    <Row Tag="TXT_KEY_C5U_BUILD_OUTPOST">
+      <Text>Build Frontier Outpost</Text>
+    </Row>
+    <Row Tag="TXT_KEY_C5U_BUILD_OUTPOST_REC">
+      <Text>Secure distant resources or a frontier pass with a military presence.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_C5U_BUILD_OUTPOST_HELP">
+      <Text>Claim this tile and up to six neutral neighbours at least 4 tiles from every city. +35% [ICON_STRENGTH] Defence. Costs 5 [ICON_GOLD] per turn.[NEWLINE]Keep a land combat unit here. After five turns without a garrison you lose the land. Enemy occupation captures it immediately. Rival cities may settle two tiles away without removing your claims.</Text>
+    </Row>
+    <Row Tag="TXT_KEY_C5U_OUTPOST_PEDIA">
+      <Text>After Mathematics, send a Worker to clear, unimproved neutral land at least four tiles from every city. Leave resources beside the outpost to improve them. Allow 15 turns for a normal Worker on Standard speed from an Ancient start. The Worker survives.[NEWLINE][NEWLINE]The outpost claims up to six neutral neighbours outside the city buffer. It provides +35% Defence for 5 Gold per turn before modifiers. It cannot be pillaged and counts as an improvement, with no population or city penalties.[NEWLINE][NEWLINE]Keep one of your land combat units on the centre. After five consecutive owner turns without a garrison the territory becomes neutral. A new garrison can reclaim the vacant outpost. In wartime an enemy land combat unit entering the centre captures its remaining claims. Surrounding improvements survive. Rivals cannot settle on an active outpost or its six adjacent tiles. A rival city two or more tiles away leaves its claims intact. Your own city still closes your outpost within three tiles.</Text>
+    </Row>
+  </Language_en_US>
+  <IconTextureAtlases>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>32</IconSize>
+      <Filename>C5UOutpostIcon32.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>45</IconSize>
+      <Filename>C5UOutpostIcon45.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>48</IconSize>
+      <Filename>C5UOutpostIcon48.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>64</IconSize>
+      <Filename>C5UOutpostIcon64.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>80</IconSize>
+      <Filename>C5UOutpostIcon80.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>128</IconSize>
+      <Filename>C5UOutpostIcon128.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+    <Row>
+      <Atlas>C5U_FRONTIER_WATCHTOWER</Atlas>
+      <IconSize>256</IconSize>
+      <Filename>C5UOutpostIcon256.dds</Filename>
+      <IconsPerRow>1</IconsPerRow>
+      <IconsPerColumn>1</IconsPerColumn>
+    </Row>
+  </IconTextureAtlases>
+</GameData>

@@ -1,0 +1,357 @@
+ab6e5b7cb0c3dfa05a76f07b84ae4ce321883c40298db4aad296c4c0e1352f79  civilization iv diplomatic features (v 11)/civilization iv diplomatic features (v 11).modinfo
+01d5fc63dddddca2cff0b9785104cb75d0e9470ea8a92254383554efdd1b0343  civilization iv diplomatic features (v 11)/images/vassal80.dds
+9545b3c93af500f9a270de9b250c66667c4cd9d790509e8da55509171b9b4d50  civilization iv diplomatic features (v 11)/images/vassal80hl.dds
+072ce6a8e2811ccd2e1cf2af5f5f3557fbd28dd5982c3867a0d6d7580fe1b0e8  civilization iv diplomatic features (v 11)/lua/civilopediascreen.lua
+f4fed0887897ad12d3f4671c31181ed12a262cf7374892735e78a28a0d7ee3e0  civilization iv diplomatic features (v 11)/lua/civilopediascreen.xml
+23d6e17e6c40485e0bbb03a688ef9738f31227c1515e46149c7140df5b95a7db  civilization iv diplomatic features (v 11)/lua/declarewarpopup.lua
+df3e8d08a8a9447e110ea678d85c07d92ac411c451170254bc9127cad96e1110  civilization iv diplomatic features (v 11)/lua/declarewarpopup.xml
+c43a5a61bef21fabf19de3d2addc76d64187d46303ff784dcaa738b5f3888d95  civilization iv diplomatic features (v 11)/lua/diplocorner.lua
+af75cfb86aa7531413cf0c19242de1c3278552cb838d95faaa123600ebe02308  civilization iv diplomatic features (v 11)/lua/diplocorner.xml
+c467f14beb72bbdd1cdb86588ddcd87bc9264b6a813bb7bb51a392948fe9a19d  civilization iv diplomatic features (v 11)/lua/diplocurrentdeals.xml
+74a268c024dfcc217cad85fc87415707eb3c3d3e283bf329ec9fb83a37eb34de  civilization iv diplomatic features (v 11)/lua/diploglobalrelationships.lua
+19fd74b6720ba70bac092483825a33c8ffdbad6a68b5f0c504815acb1062ccea  civilization iv diplomatic features (v 11)/lua/diploglobalrelationships.xml
+7e7651b03abb7b959fb1cd34e6b37a68d27f955c1cb46d6be11d2d11e40bd380  civilization iv diplomatic features (v 11)/lua/diplolist.lua
+cfe33380b7ee96206441a57d64ff42f72683562c64e1e7604bea52ae87053408  civilization iv diplomatic features (v 11)/lua/diplotrade.xml
+587d3130fe86fe79dd0574cc214f887ecf32bd5196b3441d2f3384f3d0aa969b  civilization iv diplomatic features (v 11)/lua/discussiondialog.lua
+81cae1a1d47c383bcfe3660c483cf3b937e8c1ebda6de7d2aaf3ff8438805289  civilization iv diplomatic features (v 11)/lua/discussiondialog.xml
+4aedf8b4e2dac11182df34d2328e0d0e6643913bc2edb1bf7ae9b320480a302d  civilization iv diplomatic features (v 11)/lua/leaderheadroot.lua
+84296a24f881a62be33eb91a831bcdad53120db2ed1afc5d10347350e9cca2c7  civilization iv diplomatic features (v 11)/lua/leaderheadroot.xml
+2e250748ffaec9c5e608bd679091efff9fd07dfcd85f8cb76f981c2c8f8a2384  civilization iv diplomatic features (v 11)/lua/simplediplotrade.xml
+6edf59de12e84e129a54896cf897b44d01e509cbf1dab50560911568f557f3d6  civilization iv diplomatic features (v 11)/lua/techbuttoninclude.lua
+1b753993baf75f6bf5d67edbd84defb0b20ff005e6312a1edc46e4e04b5e873c  civilization iv diplomatic features (v 11)/lua/toppanel.lua
+3e9b6fea28c1e775dec75a7a39957c92d2d350b381d66c05a1eaba6dac9f6aad  civilization iv diplomatic features (v 11)/lua/tradelogic.lua
+6d41f7ea16c4de3470502aadb44cca1e45fdc399ee4160415fb39199db18f1a3  civilization iv diplomatic features (v 11)/lua/vassalageoverview.lua
+790b5a116b6b142d4b89c02b5b752610d98615f71c9d0eba0171dcef59a1c19a  civilization iv diplomatic features (v 11)/lua/vassalageoverview.xml
+44400ee3b4c7f36819a797b00197e23710920938062ee7677bc4095511ddd355  civilization iv diplomatic features (v 11)/sql/globals.sql
+a438c4ca1b44491b6ce460728d55748269037dbf2b5fab5ef4d13897276090c2  civilization iv diplomatic features (v 11)/sql/newcolumns.sql
+d800b638d2dee36f7c1a789afb1e1b9273946d58c7db286c1c2c773b106247d8  civilization iv diplomatic features (v 11)/xml/diplomacycivivfeatures.xml
+d60b274f330290715da260608cc847ee0f1323b0b185286ec158b929655dd33a  civilization iv diplomatic features (v 11)/xml/gameplay/c4dfconcepts.xml
+a9d8aa6c135e01df990333804efe0b6b40d74eb600457d9df2095e569f5112e7  civilization iv diplomatic features (v 11)/xml/gameplay/c4dfdiplomacyresponses.xml
+a06a82354f479a73c0312706f8e28d0b4f909a4788b31f9219f16422d53687b4  civilization iv diplomatic features (v 11)/xml/gameplay/c4dfgameoptions.xml
+983d66114c91e6db3f2a04230f8a47c34ffdc8be8891c43ce11a00e0cc494c53  civilization iv diplomatic features (v 11)/xml/gameplay/c4dfresolutions.xml
+ca2c63c5fcf6d6fd65713ea8545bc598863863b06ae2f1a14ffbf3278379b09e  civilization iv diplomatic features (v 11)/xml/text/en_us/en_us_text_civilopediac4df.xml
+30b204f550564cbee645c6fcd6b053eef7ea81230fd76f3030b361ead67e9f82  civilization iv diplomatic features (v 11)/xml/text/en_us/en_us_text_generic_diplomacyc4df.xml
+6809fae3f41d2995ae02580323d9de4b22316a600a4e3d5ea38f8e4598aa141d  civilization iv diplomatic features (v 11)/xml/text/en_us/en_us_text_uic4df.xml
+2bb478c5646584c3ece3e8caf1c489ab84e505456af2fd2904492774b7daa15d  civilization iv diplomatic features (v 11)/xml/text/pl_pl/pl_pl_text_civilopediac4df.xml
+925145c3adf65ae9289c20118f8af7bafdb6c969443df0379fb8dc5138ee906e  civilization iv diplomatic features (v 11)/xml/text/pl_pl/pl_pl_text_generic_diplomacyc4df.xml
+97d298e5970da331999ca4d60b09faf6dc8b4dd2e2ebc16212af0acd9e6f0853  civilization iv diplomatic features (v 11)/xml/text/pl_pl/pl_pl_text_uic4df.xml
+261a685836433698ec30034d2ad6daab9451c2dabf190b3999170e56ae9cac41  civilization iv diplomatic features (v 11)/xml/text/zn_cn/zh_cn_text_civilopediac4df.xml
+1d88bd800eae4ebb3be63651ecb9e58379e5e95dc9b811f7d031310d4bb92a51  civilization iv diplomatic features (v 11)/xml/text/zn_cn/zh_cn_text_generic_diplomacyc4df.xml
+948d52f5d1ea8c418ed57b0ab2c4d147c455d2e548437b86318562b9f0109068  civilization iv diplomatic features (v 11)/xml/text/zn_cn/zh_cn_text_uic4df.xml
+772c8d1a63bc00e1d906f7c45615761b3d19a2a2afcf059b56bb67195b7545db  civilization iv diplomatic features (v 11)/xml/text/zn_hant_hk/zh_hant_hk_text_civilopediac4df.xml
+bff6fe66e4090bfdbd6691311c744c5b46537a6f241286a2ab3b92b5ff2fa537  civilization iv diplomatic features (v 11)/xml/text/zn_hant_hk/zh_hant_hk_text_generic_diplomacyc4df.xml
+d0cb1b2a76f13213da56b662ff5c91432674bc82207ece78fb5205c08ad27b4d  civilization iv diplomatic features (v 11)/xml/text/zn_hant_hk/zh_hant_hk_text_uic4df.xml
+6de018fe5a09f554688409f41c0cd31d23cb38a87013da8d2ac4a5c33f533d46  convenient start (v 2)/convenient start (v 2).modinfo
+c6a4c1c14d349419d2fdc3ffbab5e01445b892c489ce0ccfcd6a37d334697425  convenient start (v 2)/convenientstart.lua
+17bb7cc9399ca30ff1bb3fc37d2a53a3aebe26f113283c2205da12e93688dbc3  convenient start (v 2)/convenientstart.sql
+cf33d5f94ca68548130539ea0fd673fdd3ed148256647cc4893c7f5e823b7a1b  convenient start (v 2)/convenientstart.xml
+203a84df5092b20ef8085419e7cc6208b8bead8670ccf487829a55aa29e5aada  dll - various mod components (v 92)/art/yieldatlas_128_goldenage.dds
+0edd8e7ab6b3fcf88f5a0613e469aca224c5c430ba91ddf557c27999a6066622  dll - various mod components (v 92)/art/yieldatlas_128_tourism.dds
+d1e750db5e916dbec9a02796696c1af66032c3214ac3f3e53ed9f5b28aa8111e  dll - various mod components (v 92)/custommodoptions.xml
+b55eab9136b1f7b9f09c8a0959da27792c112b1d221ee8d6dd5769c92e89fa47  dll - various mod components (v 92)/db/_text/alltext_de_de.xml
+a8416b82034ae5bb2c7f464d4ab9389762039c7e0341fb399a33d30a1fb3a84b  dll - various mod components (v 92)/db/_text/alltext_en_us.xml
+9e3e6ba2602b88d25e927017da5313a89f5fea69f620263842335f148075d9df  dll - various mod components (v 92)/db/_text/alltext_ja_jp.xml
+4202d0c565de90f0ca7bab9c67f013b7623a674e484e2996528d5e9b9e3d3a0c  dll - various mod components (v 92)/db/_text/alltext_ru_ru.xml
+bfa2dc1ec0bb6915a2ca2b605a2b18053b10abf9d9f449e94bd2cca260995cbd  dll - various mod components (v 92)/db/_text/alltext_zh_cn.xml
+2baf39ef4b1885454d44042dd90045d4ca6ea199cbb1f1ef06997ee2f3db7d78  dll - various mod components (v 92)/db/_text/alltext_zh_hant_hk.xml
+5900cfc116653b3437efeb33dc80f45911762c2976ecf25f9f18f6b143a3d07f  dll - various mod components (v 92)/db/api/achievements.xml
+674e18ba2159710270d96ba42a515b941c43e60760bc8e3eec5a82c2e747e0dd  dll - various mod components (v 92)/db/api/espionage.xml
+12a838ff7dc0bc57e6669ac83e3a95ed74b0773b5c98a015e0188505d3c8246f  dll - various mod components (v 92)/db/api/extensions.sql
+82f59d248c66caa32c38a1f7c20823dd5c16d0258869c123d2f0cb2430c6d22c  dll - various mod components (v 92)/db/api/plotbaseddamage.sql
+2023747ba4840f0a281ed4a3bf91d80df9bcb7078187b75f9f276d694337acd0  dll - various mod components (v 92)/db/api/plotyields.xml
+c350de8b734a2606e3ade86f92f077b6a1c6e016525111cb5d6cf88f62b0a1ef  dll - various mod components (v 92)/db/api/religion.xml
+58ad0811ba9befcd063162eb6c8e13ff2ad129b62545e842eeebaffc4ec92e8a  dll - various mod components (v 92)/db/api/unifiedyields.sql
+28c91a6654aac4a86e31d25b3c1615ec90ae5d908c453dcad6e753891d3b8e16  dll - various mod components (v 92)/db/api/unifiedyields.xml
+61e3a7f1cfe96d2ddd497324a868c885a56e2ed10bf54d73d07bf3f3670fd3b9  dll - various mod components (v 92)/db/api/unifiedyieldsgoldenage.xml
+b0006bfdbe29eb4fc6babbb76d29fb78dcd624335e18a890eeac90019fac3ee0  dll - various mod components (v 92)/db/api/unifiedyieldstourism.xml
+eda7331fd98413daba885fdba9a8f0342f495f078c57dbfbd9d0264c17d0d51b  dll - various mod components (v 92)/db/bugfix/dummypolicies.sql
+51cd680af66a83830b879a2b0727d37f4fc4695118436432e4a262299ef2503d  dll - various mod components (v 92)/db/bugfix/featureremoval.sql
+4f19c27269aaa7e21c9963e39a969f57026f61dc66869cfefa2c0151d7b3753f  dll - various mod components (v 92)/db/bugfix/goodyhutmessages.xml
+d2659b2a68ea5221ac20f4c26a828970d38af5519923a817fde39c554d597727  dll - various mod components (v 92)/db/bugfix/spynames.xml
+f743be997642ac216b09d635b62293d35830a5282e7ee658108b21cc0a65fc59  dll - various mod components (v 92)/db/bugfix/unitclassnotunit.sql
+7ef7c9933f4949d035a16d5e0012a87409b1aa0fed977b34a14c29c2120ed7c6  dll - various mod components (v 92)/db/bugfix/unitclassnotunit.xml
+031aae97a7158a8afb9ea6fcb012b59c17a0d3506ce391ee73d175126d1761f9  dll - various mod components (v 92)/db/config/aiinxml.sql
+f13db0a9dcbf64820772f002d501434c80935961954cee475f188eed91a07122  dll - various mod components (v 92)/db/config/gameinxml.xml
+1ba95b54fcadbe1dbba30a52704b36bc1ef15f89c41933ab2d176b7b6f91021b  dll - various mod components (v 92)/db/custommodtables.xml
+e394fea56b17002309ac73bc969320b46933a60401fefd26e6bc6a8247e0c12b  dll - various mod components (v 92)/db/diplomacy/stfu.sql
+8c3e2dedc94875ab228e4d1eb83a131c13adce035deaa4f0cf8f02aeaa0ee252  dll - various mod components (v 92)/db/diplomacy/stfu.xml
+e058d3b047fd0dce2fd94e4bfc8d6950a0486b0a12ec6af2c5832f6c9bbd167f  dll - various mod components (v 92)/db/events/battleroles.xml
+68b6474c0ead6bc2129cb4b60419bcc2306471a0bfe7e15e8ba6f6a6ee75bba0  dll - various mod components (v 92)/db/events/canmoveinto.sql
+90d8a4380510f7e1ff3139c5e47ad94577f48d48c623a0110994a5ea20dcc446  dll - various mod components (v 92)/db/events/citybombard.sql
+3fab15d74ccb153c415c019e17c53c433485c113b8df4e810ee7f4330f7b9b5b  dll - various mod components (v 92)/db/events/diplomodifiers.xml
+f2eab59070fe6d3d408a73864aff7620c91cadc6da0bd04874ec472fbc279750  dll - various mod components (v 92)/db/events/quests.xml
+7b1548f281e9da3468c1fa651cb5a9ba8c3072cbc25cb9eeccf449c29d0bd064  dll - various mod components (v 92)/db/global/alpinepasses.sql
+303e74664bb06e6567d8cc1a5d841f6c219053eb3a097cf192f3e12956854522  dll - various mod components (v 92)/db/global/cannotembark.sql
+309534e56adb72e22c98d3586e99fec3d4d04438e9f6a2fe36deee20a49c2e98  dll - various mod components (v 92)/db/global/cityautomatonworkers.sql
+94eb3f124a206260bcbc89f1a72d4505c3b5d0fddb576b13712a57f1fe972a54  dll - various mod components (v 92)/db/global/cityworking.sql
+7ebede3de50adea8504bd4f430101414ad29ae3eef37093a753a534988c3d467  dll - various mod components (v 92)/db/global/excludefromgifts.sql
+b7cad05bd82a66010fba5c392ecf43df62c387e4d355160d32fd6000b7f1af9d  dll - various mod components (v 92)/db/global/greatworkyieldtypes.sql
+d78ef5d91d17c98857f8b08d30f78c0ab00950cae716d9ebc2a48bf688b3f371  dll - various mod components (v 92)/db/global/moveafterupgrade.sql
+1c8db682e97f94f3e21d627a4a9507743c39a1f48236c2ed092072670689d0c8  dll - various mod components (v 92)/db/global/nofollowup.sql
+0b9efc607f37dbc398191c6a3bb90f2b89bb0c3431c8cd72f78d32a03e8de03c  dll - various mod components (v 92)/db/global/passableforts.sql
+0daeec8a293cd20d34cedb44e1caa042c439a71ed0c60f3e7ea344577a6b80fe  dll - various mod components (v 92)/db/global/promotionclasses.sql
+374d89ba7095d58b275fde6e93ce720d08eefe26c394b735c72f0b303ea6d7f9  dll - various mod components (v 92)/db/global/relocation.sql
+82a4d45e0a8721a8ec1b59300f1dc5b8391d521dd2b347fc5eaff92182468fc0  dll - various mod components (v 92)/db/global/separategreatadmiral.sql
+271200849a5ed3f84df9ccc241deec21d8c64f99bbbf6d9d1ba9626cacfda068  dll - various mod components (v 92)/db/global/stackingrules.sql
+36fe72fefd31f04ff28dcc6351b2f75057e4ea9333a571670ea3a6e04fde8d87  dll - various mod components (v 92)/db/promotions/aurachange.sql
+3e92624dc65558d7a6953eee5c2c8f042dddeea6ee943035cec4ac90cb1ef001  dll - various mod components (v 92)/db/promotions/crossice.sql
+1cc830894d1db61fb9416881e4e192ffa05f375397b4df2b8a1972fe3e91cd02  dll - various mod components (v 92)/db/promotions/crossmountains.sql
+4e2f3109cc2cb080ee8fe14f53ec378750b288d9e700f313c54e0c4b9c11add6  dll - various mod components (v 92)/db/promotions/crossoceans.sql
+b94e6a5115e5e8a7a31ea8bd5854261d320429d3999a80c4fe7ef9111fdbf644  dll - various mod components (v 92)/db/promotions/deepwaterembarkation.sql
+e5c47e53bfb84584c7e33eb757d370819a7cb710f7650bd0617e698660ad5fd2  dll - various mod components (v 92)/db/promotions/ggfrombarbarians.sql
+ee81ba702839f576ca9c56694949d871a073c36e1d23cb3ecbb0bf051eb9d7d0  dll - various mod components (v 92)/db/promotions/halfmove.sql
+ca32dfe1e1d04cb172543f48552caa6a771d9b87fb90b4764c238dd0b9da9bde  dll - various mod components (v 92)/db/promotions/improvementbonus.sql
+743cecac6ab6db8f4ce5c0ef3142d47f1c2613fbf0b4d84040eabc0ce1de2558  dll - various mod components (v 92)/db/promotions/unitnaming.xml
+1e7575868c9c247aa423f12c6f8241533b037e83e849afcee394b42f097fcb7b  dll - various mod components (v 92)/db/promotions/variablerecon.sql
+30967484c7e5643551a992c4cce4c7324dda5d7011b24737f83c04bbfebb570f  dll - various mod components (v 92)/db/promotions/variablerecon.xml
+e3afb192e2b5465b887de9460d585fd1717ddfd0cfa0bcc61c07ae2712a480bc  dll - various mod components (v 92)/db/religion/conversionmodifiers.sql
+5553b90134162b0164005685aa2c047a6722ec525a7136423fc4ce0c440d6d91  dll - various mod components (v 92)/db/religion/localreligions.sql
+a4cf62521980c73e680251a90e3789726fa541facb2e87b7e2bf187e2848d2ee  dll - various mod components (v 92)/db/religion/plotyields.xml
+4443d8e71e9eb55d8386637496c8a2484dad0e064553ea78d00c45b53493e71b  dll - various mod components (v 92)/db/religion/policybranchfaithgp.xml
+ce459eb972ecde6e62f515a12f0aecf647cf6ca408113534e6d5d57bd7020ba3  dll - various mod components (v 92)/db/trade/routescaling.sql
+a4f1f00d0e35d1c115407a642833cd5ab42f86c798411e21611bdd067129c3ad  dll - various mod components (v 92)/db/traits/anybelief.sql
+919705b59a0b823cf8359e92529a953393815735de7d69b8eefa9a0524c2bc00  dll - various mod components (v 92)/db/traits/crossesice.sql
+4710a4ef4faa8c62b4db8dfad66a9bba730dddf1d351c520b6b94194882a712f  dll - various mod components (v 92)/db/traits/extrasupply.sql
+f69ed0fcc43b11f754a1ce4e45c8919a6a4c22016169b31336024d119662b918  dll - various mod components (v 92)/db/traits/ggfrombarbarians.sql
+8efd10533be138e0c71e5ba4ce4311d4a6b6b6621e8a04d494629a76f6536b1f  dll - various mod components (v 92)/db/traits/otherprereqs.sql
+a899e398cc14cf709b4b8d5ff2033ffe9231c3718736b62e077d3b0e09051988  dll - various mod components (v 92)/db/traits/traderoutebonuses.sql
+ae62a73ee39cb4a56346dcd2d8eddfbd74f5396bd329bf2d5da4670fadf596ef  dll - various mod components (v 92)/db/ui/cityexpansion.sql
+71a0d462b2f0bb17d1481d4b078b9df6e647190b60a17c26d2d0f13c16f3d924  dll - various mod components (v 92)/db/units/maxhp.sql
+36680f357d26b04cddc396798af2538c8eec1afb8fd15bdc2de8d18f0a9361a6  dll - various mod components (v 92)/db/units/nosupply.sql
+70d9fecd0a76e7e28cd020f53c5b7fe9a7f61bd34ad505e06bc32dfcf31acb4a  dll - various mod components (v 92)/dll - various mod components (v 92).modinfo
+90d679e5f6ee05b19fe55123745f27f950e4ca4e9ebf74903bfb141bdb830060  dll - various mod components (v 92)/dll/cvgamecore_expansion2.dll
+1006a382096d92ddcbb9e337703f00e5e483d3e759e7c8187f97b198bcb683d4  dll - various mod components (v 92)/lua/stfu.lua
+4bdde9b00436b2dc10ec7ba7ceea623adc2f5a47d60fff704552332f49bf9c85  dll - various mod components (v 92)/ui/ingame/yieldiconmanager.lua
+322a4a0435f0bece252ee91c72a28f05d47f4dc35d939a1392dd27b4e412b312  dll - various mod components (v 92)/ui/ingame/yieldiconmanager.xml
+b63ac81c378c56fce31875cadaaddc69a0d08ee797b049ee7f0b55352cb1ef9c  extended city radius (v 1)/extended city radius (v 1).modinfo
+bd60fc5a59f3d197b8a1813efa10d6ecb73e6e43feb4d2652c0e70a29f44d7a3  extended city radius (v 1)/extendedcityradius.xml
+f041a26e1180a1a2a41c1809fcb0c6508ec4694fa1ca997f847e709b4f503ab5  more luxuries (v 155)/art/font icon atlas/fonticons_newluxuries.dds
+2aa3c6283524a16448ae6f786bdc17da0e50660d85415991813535685148b33d  more luxuries (v 155)/art/font icon atlas/fonticons_newluxuries.ggxml
+dd4896a6700445e95588b45313e7c885b5108c87d2b136e9860d879acb1040f6  more luxuries (v 155)/art/icon atlas/newluxuries_resourceatlas256.dds
+eb4e63512318f9c889f70a932ec1e6b0ddecc02cd008089e465822b8bb733819  more luxuries (v 155)/art/icon atlas/newluxuries_resourceatlas45.dds
+4b4ea056b145fabb544adcb9c9ad64475d12f794fe25220aeaf14f34bd9ca153  more luxuries (v 155)/art/icon atlas/newluxuries_resourceatlas64.dds
+3d4a790754c7b5befdbe349ccfb79bf4854d89415fe6b2c531bd5c9ce5b37950  more luxuries (v 155)/art/icon atlas/newluxuries_resourceatlas80.dds
+ad4e3abe16f8923827a10f3e1e417ead34bded6f2515760fa572e1527f372705  more luxuries (v 155)/art/luxury amber/amber.fxsxml
+cf0b0dbdb34c5297ab8532c74f4ca392a6961bbd9637815fa8c44b1cf112a663  more luxuries (v 155)/art/luxury amber/amber.gr2
+032894f19d22c3722c306f8db21f0c16594ca4daa4c0c08f65de7fa68045e71f  more luxuries (v 155)/art/luxury amber/amber_diff.dds
+7d9db055f11927bd2ce32f8648ec1ea4bec7b0a455b8104468b7b32bfb1bfe41  more luxuries (v 155)/art/luxury amber/amber_mine_decal_d.dds
+e7414378777859450e938afe39be360e278616e3318ef8d974f069288f9d36da  more luxuries (v 155)/art/luxury amber/amber_rubble_diff.dds
+70f237fedae00a5ba49306adc51577b1ba29dfaf99734d26b9c07d6949169763  more luxuries (v 155)/art/luxury amber/hb_ind_mine_amber.fxsxml
+eb89d608116913f04143b521cc376d93d974f841f2dc88ca72831bd9e0d7259b  more luxuries (v 155)/art/luxury amber/hb_ind_mine_amber.gr2
+57c22db0780da0c5855f0c4f8c23c66c3383e6713afbf54b62466c23ce610f6e  more luxuries (v 155)/art/luxury amber/hb_med_mine_amber.fxsxml
+30fc4bb083eaceecec0fa43afb79277f136d06352bf8369ac49e9769e3e625fe  more luxuries (v 155)/art/luxury amber/hb_med_mine_amber.gr2
+b4237d89de5011938cfe08d1ca2a03b40e73efe8d9f39503161f193ee734a43f  more luxuries (v 155)/art/luxury amber/ind_mine_amber.fxsxml
+a13820a7aa5afac2161630a3b0256be821199e62d01b4c33402352097b24779e  more luxuries (v 155)/art/luxury amber/ind_mine_amber.gr2
+faedc60ccd6a8180139a0f582de9e0c98191ba54755bd178f636018618c4b8c3  more luxuries (v 155)/art/luxury amber/med_mine_amber.fxsxml
+edd184569cc2b591d545b327afeae6713c0097261d3008811c4a03a5acfdb7c5  more luxuries (v 155)/art/luxury amber/med_mine_amber.gr2
+05a257cd58e02b0a7f6b20806191b08c8e805d08175b21b19952f1779bf98200  more luxuries (v 155)/art/luxury amber/pl_amber_mine_decal_d.dds
+a5cdecdb691b5b792fbdb0f8b3446de621eefb142c18aff715be53ae84bb0482  more luxuries (v 155)/art/luxury amber/pl_ind_mine_amber.fxsxml
+117cfb6b3cf4edbb77b552768397315d2c8b6c226044ae90c253f10a65c88697  more luxuries (v 155)/art/luxury amber/pl_ind_mine_amber.gr2
+6df6956cd1448103b70b4333c3af9aea8d273e4b45f565a02f90ce6014f26333  more luxuries (v 155)/art/luxury amber/pl_med_mine_amber.fxsxml
+348d0c3ac3f74e88f2161754a1cd6b0b337a481cd3f27505258c15db92c94099  more luxuries (v 155)/art/luxury amber/pl_med_mine_amber.gr2
+07456f9ec76b51cb7916f643f79685e072d1cd324e2fa887f62ad3ce45b2d691  more luxuries (v 155)/art/luxury amber/sv_amber.dds
+0f28383f10e7a9b5792ab165685ab06ff277e936516b13ee9f90cff5a49f030d  more luxuries (v 155)/art/luxury coffee/coffee_diff.dds
+f07b5c207f938e5723d3735b58a24b7c13022cb53ad7e1dbb909658c0f8af49e  more luxuries (v 155)/art/luxury coffee/coffee_vineyard_diff.dds
+4819e6fce2e98011218d005750b6ba5e3758ea738d2273dc5ebabc2f9f12cc39  more luxuries (v 155)/art/luxury coffee/hb_plantation_ind_coffee.fxsxml
+c4b6688fdf74a3ec3c652119fb39d56eb819fea87f2a4fdf1f6099f190e51d6a  more luxuries (v 155)/art/luxury coffee/hb_plantation_ind_coffee.gr2
+b130802f72c1e80b687953521a0eb84d3a363e33c21df507f3907ae16b83fb1e  more luxuries (v 155)/art/luxury coffee/hb_plantation_mid_coffee.fxsxml
+4e3fb245d7b8f7ed34359c7ef1943f7580f718d3d0adce2826ad3e723ee14caa  more luxuries (v 155)/art/luxury coffee/hb_plantation_mid_coffee.gr2
+76ced4f4a84fc43bf2d82ef25ab14cfb444ddf2c573ad85eb302b4657c9a418f  more luxuries (v 155)/art/luxury coffee/pl_coffee_diff.dds
+a0d2838933419aa98a4f58d409075e7a89151fd365976a14601b0158e992e69a  more luxuries (v 155)/art/luxury coffee/pl_plantation_ind_coffee.fxsxml
+293e97f626f3622021799e7f683e0f3ce1886b89dfd869360710295016713f7e  more luxuries (v 155)/art/luxury coffee/pl_plantation_ind_coffee.gr2
+78ffac4c6bac0c222befcc7d0ee96e1f636f8327d09e0f5a3c8f37eb6637076f  more luxuries (v 155)/art/luxury coffee/pl_plantation_mid_coffee.fxsxml
+b15f01aa60f8b2c7bf7f70a9b63c71c3b3110a999120b6c44a47268086cdf5b2  more luxuries (v 155)/art/luxury coffee/pl_plantation_mid_coffee.gr2
+8d1b683b8f88a504fd83137ce6ececd2cb7e78771078a7655375251f87c5e433  more luxuries (v 155)/art/luxury coffee/plantation_ind_coffee.fxsxml
+4bb6b3d8d9760a1e0b5bc90cd7bbe774038305e56732683953c920b2eeec2e1b  more luxuries (v 155)/art/luxury coffee/plantation_ind_coffee.gr2
+20f87087afba88c1acc6beeaa87a566fb80cf5ac7f838070bc93384624b6c5f3  more luxuries (v 155)/art/luxury coffee/plantation_mid_coffee.fxsxml
+0ed6d76404138337bf6a513ca5b41a55b2cd041fb077f255fb1bc4a8892218ac  more luxuries (v 155)/art/luxury coffee/plantation_mid_coffee.gr2
+e4476f081869a5700dd7cae0ed27df90f89c12afe575b4fa505af573d0fb295f  more luxuries (v 155)/art/luxury coffee/resource_coffee.fxsxml
+52100930660041b5eb24423c11eac745a441dd2797545a6ae975714abeb8466e  more luxuries (v 155)/art/luxury coffee/resource_coffee.gr2
+92dba2cf1b422af41210d0d3e9846898d83bdf9aad8bcf543165350566e085d7  more luxuries (v 155)/art/luxury coffee/sv_coffee.dds
+c9cee71bbe10b90f0444996c0433941d82ed7408eb70ef7128e6df79e1794636  more luxuries (v 155)/art/luxury coral/coral.fxsxml
+734178c9c6ab283d2cbaad8629df3d6b5c3f4b20ef61cc405cb8b5cea6cf4519  more luxuries (v 155)/art/luxury coral/coral.gr2
+76baad1b3ea37498d3e0ee329500e597cc24db09c1a1864728e114cfde0b58c2  more luxuries (v 155)/art/luxury coral/coral_built.gr2
+17f06e11854b4d02abf06f0c4979708a2398de356b3acb5016a0172918c782e2  more luxuries (v 155)/art/luxury coral/coral_diff.dds
+ccd06d9a7e53bfc275c6961f1bfcd5c63c2991fd4a58e7629f885f167560e450  more luxuries (v 155)/art/luxury coral/coral_industrial.fxsxml
+b7acaf8c0453f079b972a266ae172ca63a7c94b2f850aa6a787ec2ed24db9eb6  more luxuries (v 155)/art/luxury coral/coral_industrial.gr2
+637f049e8129330a8e6d666e9dd098980c9fc21fb6b2c91909a7b3d00d9593b9  more luxuries (v 155)/art/luxury coral/coral_industrial_built.gr2
+cea3d65c8cfbafad0e6c7c8da58b24c888b3cecba5de247496a189215eef5902  more luxuries (v 155)/art/luxury coral/coral_sref.dds
+b27d5f4218ec2fcb10415ecc0497c5b7644f50d6c50d271a9f85222c82972ea2  more luxuries (v 155)/art/luxury coral/decal_coralreef_d.dds
+2679cd7f88473a0d265556ba195317a9db86a194ba928f729a1f62f8b431f0bb  more luxuries (v 155)/art/luxury coral/decal_coralreef_h.dds
+7c5f0fd3a3256666c9e14bc34f47c72f261f63547dc3ae8e2a4d80e3fb328312  more luxuries (v 155)/art/luxury coral/decal_coralreef_s.dds
+e01e8ac5fccd70f48a66039617566c6125438fc98a74088d11d16147a9b7bded  more luxuries (v 155)/art/luxury coral/sv_coral.dds
+c0e11259ec7717da911a52d9bd885da759c1da492accd666f4a5d403b4e8b225  more luxuries (v 155)/art/luxury jade/hb_ind_mine_jade.fxsxml
+b8e0f8426b2390a25941b5fd16eaa5fb0c9cf01651e0650fa7266e8152d3a5e8  more luxuries (v 155)/art/luxury jade/hb_ind_mine_jade.gr2
+817387e6f368b7c7a9d8c49b40ef3d6cacd6dcc6a2153579de8a80b238bbd836  more luxuries (v 155)/art/luxury jade/hb_med_mine_jade.fxsxml
+f07465d54b8b1732a1eb625dccceb5917433dbab919c80c533af48faee55da35  more luxuries (v 155)/art/luxury jade/hb_med_mine_jade.gr2
+c2924832c51391ca00e31aa19f2fa2f0e8d961789d39d402e049bfc24873f84d  more luxuries (v 155)/art/luxury jade/ind_mine_jade.fxsxml
+cf720e509bc52758e117d8094715a7d22ce75c7c4f0d0b19f08b7359d83c3a84  more luxuries (v 155)/art/luxury jade/ind_mine_jade.gr2
+91ca2b2181edba7bbaa9a6f3c3e141f4b0e5bba63a17c7505c00ec785a8aa6bb  more luxuries (v 155)/art/luxury jade/jade.fxsxml
+757e890ffa8610c04c46870601f4a7b79ae0b7c08bfc14042d82130725b57080  more luxuries (v 155)/art/luxury jade/jade.gr2
+05b9a9ace71e7fa55007f18a0b44657b539e8f817a71fddafd678d4f7201ef8a  more luxuries (v 155)/art/luxury jade/jade_diff.dds
+9687f89f16a7f1d858d1f057411c39f3e02e6a41331bb5d239012206b83f1219  more luxuries (v 155)/art/luxury jade/jade_mine_decal_d.dds
+a9225e60d127278658f21af48b18562067127e5ff94bcef9cdbb027607108ea8  more luxuries (v 155)/art/luxury jade/jade_rubble_diff.dds
+3b2b96b50b1807578591b4bd896cb6b8acb57145bc0ee614a1a5754792cc22f3  more luxuries (v 155)/art/luxury jade/med_mine_jade.fxsxml
+1bc25ed03cbab4fe2d95e8e01ab2c575d3d497ee7cd04494816af04b37f37991  more luxuries (v 155)/art/luxury jade/med_mine_jade.gr2
+408f523d2e2128a4d44f15a7539d8aa1daf29cb3b87ac718353d3e7ea41bfc9f  more luxuries (v 155)/art/luxury jade/pl_ind_mine_jade.fxsxml
+408b8ba6e2d97d717d77d6dbaaabd9920f3f2e39f76f18417a30aa44c48e9d3d  more luxuries (v 155)/art/luxury jade/pl_ind_mine_jade.gr2
+05ca2f0fb4483bba0f954fcd52044626bba43aff71e503ec14015496a7967c3b  more luxuries (v 155)/art/luxury jade/pl_jade_mine_decal_d.dds
+67997a34fd65a1e12af0bb0bb5a363fc3f6e61b8982b97bcb2ac9819c99e1d05  more luxuries (v 155)/art/luxury jade/pl_med_mine_jade.fxsxml
+fae0f8d81b6f43ef79fe2ece1d1db699c5a5167941a71827e7d80650ec6f25de  more luxuries (v 155)/art/luxury jade/pl_med_mine_jade.gr2
+f4a4dfcdbe363b576a1baf8bc9d2a74ce16c0ad9c25a2e3253af0911fbca30f2  more luxuries (v 155)/art/luxury jade/sv_jade.dds
+5f571f13d4c42b5a4474723e51878647c5244a5a1bbfaadf21b5f1cb715db623  more luxuries (v 155)/art/luxury lapis lazuli/hb_ind_mine_lapis.fxsxml
+b2b6af39b1aa61936f44b8f849d53d3f65d895211dc8f805402a412f6e71faab  more luxuries (v 155)/art/luxury lapis lazuli/hb_ind_mine_lapis.gr2
+9dbfe26db1c1b14e75e786dcc56ffc8193febdd9ff6200396039dfe1486b3401  more luxuries (v 155)/art/luxury lapis lazuli/hb_med_mine_lapis.fxsxml
+af2379e7b73416c3582dcf9fb01626e4e13f3f8f50d06990b7e43fc4330fb42d  more luxuries (v 155)/art/luxury lapis lazuli/hb_med_mine_lapis.gr2
+4bb7afb2e8fff1ec97b369f600ac2b1471dd33b56ebb01617b7de847426f5b94  more luxuries (v 155)/art/luxury lapis lazuli/ind_mine_lapis.fxsxml
+8a56514f69e7a1601429f7d634e7544144f43a5fd1b1d5b1d23d3f536327d73e  more luxuries (v 155)/art/luxury lapis lazuli/ind_mine_lapis.gr2
+8c9ed0f9d06d447146b46b9a65b1a06f115b0add8e0cbbb4b053f0bebb7201bf  more luxuries (v 155)/art/luxury lapis lazuli/lapis.fxsxml
+4f7bee08af25c959c58ca54f29cef6c84ec39b3d724889e3e5fcdf8ab0d9c997  more luxuries (v 155)/art/luxury lapis lazuli/lapis.gr2
+a5d9d8aea4f0ccf03bd77a618998b4869e638e82c3855069262f1d11967d1dff  more luxuries (v 155)/art/luxury lapis lazuli/lapis_decal_diff.dds
+f7345e04f92c666393e4442c4f94edce92ae1a765c3554067cc8266f27b25a0f  more luxuries (v 155)/art/luxury lapis lazuli/lapis_ore_diff.dds
+498a9cf54ec57d282389542ad2e46df6f300f867cc7b7cc491deb4007755645a  more luxuries (v 155)/art/luxury lapis lazuli/lapis_ore_sref.dds
+0046e929293a3ccc951721b0811f976fce974b8bd59719dd0249834fa7b405cb  more luxuries (v 155)/art/luxury lapis lazuli/lapis_rubble_diff.dds
+f35dcedd906687832588039a6cee0e57c4e7d34780a192e81841ba0defc1b40e  more luxuries (v 155)/art/luxury lapis lazuli/med_mine_lapis.fxsxml
+cc053cd64432ad7aeae8cce5cdb8bf28933d8dc4c272430145450ca97339dd3c  more luxuries (v 155)/art/luxury lapis lazuli/med_mine_lapis.gr2
+7a42ab5ea8a49ca1c885fbb12f27d6ed59a11aa236256b316b2c01a0ecfb9c1c  more luxuries (v 155)/art/luxury lapis lazuli/mine_lapis_decal_d.dds
+fc203a9efc032cd48a1e208c6d1e7e3a57c534b8364c5d88cdc7cad8931e17df  more luxuries (v 155)/art/luxury lapis lazuli/pl_ind_mine_lapis.fxsxml
+6951f5c4b8f7edce51b771e3c089063b35e21161b7bf3ce1d91db75762bb2c2f  more luxuries (v 155)/art/luxury lapis lazuli/pl_ind_mine_lapis.gr2
+ce18aa277377feaf98d5458a6e5c6888875afe3f6f49dd7749b2ff8fe3037566  more luxuries (v 155)/art/luxury lapis lazuli/pl_med_mine_lapis.fxsxml
+3b5a6fdb38b0688f02ad43a33ad08550571b85dd2161fe74245b855325a0c593  more luxuries (v 155)/art/luxury lapis lazuli/pl_med_mine_lapis.gr2
+18f3f020df8d7eb33d1d3aac4f125f83511373d192e76b65845d1f1af3cd4362  more luxuries (v 155)/art/luxury lapis lazuli/pl_mine_lapis_decal_d.dds
+0946e4a75fb57a9fa6df77f770be4cd57fad463cf6790c5582dff18da1e103fe  more luxuries (v 155)/art/luxury lapis lazuli/sv_lapis.dds
+e98ed53ded6333e844a2cd7c3e31a6b6df0ffa796a9c04cf29e0f1b80147e66b  more luxuries (v 155)/art/luxury olives/olive.fxsxml
+e4f3cf50a3d3517a8eb6f7b86d2a6bf61a22def63f87c01dc7faaaa40f1e02cc  more luxuries (v 155)/art/luxury olives/olive.gr2
+c2bf48a389f22b1984a81e7a3b4bb3fd5b9fd893685ae9aa55c2d88be971b113  more luxuries (v 155)/art/luxury olives/olive_trees_diff.dds
+6bba82cae97c2d0386397cdad6dd0bdd4b4ee866466b6d7baed5acdce0e9f7a1  more luxuries (v 155)/art/luxury olives/olive_trees_sref.dds
+8d47187c91b2da51b09c0bfb3963693af2d068c5776c25710692db5603cd753a  more luxuries (v 155)/art/luxury olives/pil_olive_trees_diff.dds
+f30981939be30e057e27078042d9785dbebd7e3793c29f1b88ec9b06e620b739  more luxuries (v 155)/art/luxury olives/plantation_ind_olive.fxsxml
+cc321fd85ff346447f4b29a7b046616c740a2d7508d551e01c8007eb7eac35c7  more luxuries (v 155)/art/luxury olives/plantation_ind_olive.gr2
+e47f211beb73a7af809e51dc88ce92f232c95ff7ff8220e3436d1c57eb9284da  more luxuries (v 155)/art/luxury olives/plantation_ind_olive_hb.fxsxml
+97397400c63231991aec7522c8a176f885cafa572b79c86c1cae7bcf96b6a7eb  more luxuries (v 155)/art/luxury olives/plantation_ind_olive_hb.gr2
+ea986b84a95b002fb3b74ca29c27d10cf0a504b4ad0893b8dfc6d9d0515cacca  more luxuries (v 155)/art/luxury olives/plantation_ind_olive_pil.fxsxml
+981f4d97dc8b1a2750b3a3400fbb52aad48a9b09d06812d6dc95d152fe4f521b  more luxuries (v 155)/art/luxury olives/plantation_ind_olive_pil.gr2
+11f3102f77b3ef589e0d264fef5826222eab52f3fbdafd5fba32f9b99c01c076  more luxuries (v 155)/art/luxury olives/plantation_mid_olive.fxsxml
+fec09ac8d958bbada54df0699d63cafdae9f506c02e58b77fe17537edba34cb0  more luxuries (v 155)/art/luxury olives/plantation_mid_olive.gr2
+d4dc9e7295d1e7828835623eb581cfb2d9c570326b3808d13ed3e7432cc9d2e1  more luxuries (v 155)/art/luxury olives/plantation_mid_olive_hb.fxsxml
+d9930eea67fce8b4d97d29a54f67cc9345464c1696923f55b9fd57713f020a3d  more luxuries (v 155)/art/luxury olives/plantation_mid_olive_hb.gr2
+f8d2e9d3ba18b9335a6aa6ae8c7578629622c6b453ee6d8f11bc40ccb06716f2  more luxuries (v 155)/art/luxury olives/plantation_mid_olive_pil.fxsxml
+09794565b8170064bfcdeb0d39e15cf8f121ba043fa8bbae86aa583fe871175e  more luxuries (v 155)/art/luxury olives/plantation_mid_olive_pil.gr2
+f10930f7f376cf356361d145a65cad89a70c686d2939aec59c11f810e7df7264  more luxuries (v 155)/art/luxury olives/sv_olive.dds
+8a4708ead31ab1d7b19e0f87ecfcf91568b38aef6405279c85ee7825e0e98dff  more luxuries (v 155)/art/luxury perfume/hb_plantation_ind_perfume.fxsxml
+444b03775f2229f9b3520ec9bf42521fceec585138a38c104878ba44aed57965  more luxuries (v 155)/art/luxury perfume/hb_plantation_ind_perfume.gr2
+a26b41aaa3693846ed0498021575bcb20b517452ec05e7fcc884038ba607f096  more luxuries (v 155)/art/luxury perfume/hb_plantation_mid_perfume.fxsxml
+0a5b8e55aec2a99d2c58e2cf65a2704622c1b073aa479ce5075a5b6a599de2ba  more luxuries (v 155)/art/luxury perfume/hb_plantation_mid_perfume.gr2
+bbc83093d101a79493a18c023aee5c18c8613a793297f21f997f65a8c02a8986  more luxuries (v 155)/art/luxury perfume/perfume_diff.dds
+9b252c5dd8cc68bb19e750e543cfe508e77a6a4fda044d897b027295ad034640  more luxuries (v 155)/art/luxury perfume/pl_perfume_diff.dds
+7263d77f8d1ba94c70338477ac8c0ec7d2ffbb31a727c425412793795c6eea45  more luxuries (v 155)/art/luxury perfume/pl_plantation_ind_perfume.fxsxml
+777ef4946fce7570c56c0888f51f1179360411059018110c0f6f5bbb05f1eca5  more luxuries (v 155)/art/luxury perfume/pl_plantation_ind_perfume.gr2
+6a6cb7f1984d2d52fb12c9e904659fc67957a87b9bb0c064733c93caced7f7fb  more luxuries (v 155)/art/luxury perfume/pl_plantation_mid_perfume.fxsxml
+c5ba407d4c056d1a29888c62c9f1747476f91831216de3bf523f7a837f2fc20c  more luxuries (v 155)/art/luxury perfume/pl_plantation_mid_perfume.gr2
+620079f260b369f5645b9a456452b79572fac5e8f1ea9e6659bf896c42eb1932  more luxuries (v 155)/art/luxury perfume/plantation_ind_perfume.fxsxml
+880d6b797f5f8fa541da21e89297ea57759dfdded008ade9e2454465496081b7  more luxuries (v 155)/art/luxury perfume/plantation_ind_perfume.gr2
+69e7de5b9d64d28f67dc4ece923d2faaa8805bb1ecab9a740ca3a8095351b3ac  more luxuries (v 155)/art/luxury perfume/plantation_mid_perfume.fxsxml
+40a588b18df0f2f99df82a6985969a146103647d2fcde0bce8bae3368d4ebd3c  more luxuries (v 155)/art/luxury perfume/plantation_mid_perfume.gr2
+649b3c066df648cc66c3150f34f17a4553dfb77ee2c423988d70d3cd468fc660  more luxuries (v 155)/art/luxury perfume/resource_perfume.fxsxml
+f2241fad04a9385312ed257e019e0198652565d6a0183dddd88c79bd3f00627f  more luxuries (v 155)/art/luxury perfume/resource_perfume.gr2
+824366733b6acb25b15dfea92455c74b9d42236aeb6138aac2df5fb518b75e14  more luxuries (v 155)/art/luxury perfume/sv_perfume.dds
+3ff6c338df91539cc8b13489c799cab48522961a0de823a2e036be2e115b7793  more luxuries (v 155)/art/luxury tea/hb_plantation_ind_tea.fxsxml
+3589c3b4e6767c7944f58aa3fbdba6b4e301f2baa482c96cd1d36dd8a3a406de  more luxuries (v 155)/art/luxury tea/hb_plantation_ind_tea.gr2
+f91f2eda315d1d3ab0f807a42bd3cdf045fe3076edec7b9b28b000a4a5a28bb6  more luxuries (v 155)/art/luxury tea/hb_plantation_mid_tea.fxsxml
+a9a16bd8222b0e4598cfa9924db7b8f7d9d9e1cfd6584920d61417606dd06154  more luxuries (v 155)/art/luxury tea/hb_plantation_mid_tea.gr2
+05af29f00086db230d297464e53efc2b3c6d916df333475dc61e8d8d917a0c24  more luxuries (v 155)/art/luxury tea/pl_plantation_ind_tea.fxsxml
+c01cbd260dc9a0c18b2f8b6a9dc0e2f1a3e4fe455770924eb52ff0cfcfb58470  more luxuries (v 155)/art/luxury tea/pl_plantation_ind_tea.gr2
+a7c0c9a1a41c2295b914a8cb9545458e6e5376e2ba6c23ea94795ccf484023f9  more luxuries (v 155)/art/luxury tea/pl_plantation_mid_tea.fxsxml
+0ad86cc811dbd82c23a8880d7d88e0331e6e34940b39656bd736c9dc2982fe33  more luxuries (v 155)/art/luxury tea/pl_plantation_mid_tea.gr2
+54fb67ee610885782036b7c3c8d1b44a1d4deea98f3cc8c8f56a556d56adca30  more luxuries (v 155)/art/luxury tea/pl_tea_diff.dds
+78ed6973e5db484c11645a099cd9c8f8fee43b3429d73cdba2a7fb9b0c206792  more luxuries (v 155)/art/luxury tea/plantation_ind_tea.fxsxml
+ac7520d7c1612071bc17151683f34e6660e063570682eef2b31de1ebc82f9958  more luxuries (v 155)/art/luxury tea/plantation_ind_tea.gr2
+c48d90d8c8b9589c52ba0d72606e2a981af67acb4e95def42180cce8700b5615  more luxuries (v 155)/art/luxury tea/plantation_mid_tea.fxsxml
+66fcf55c615325fcdb020c969eabbf9bbd6b67bc988fd5a38eb53cb7c87bc6da  more luxuries (v 155)/art/luxury tea/plantation_mid_tea.gr2
+02e2145d923651d5944b68cdf59b3eec9dba2c3331ae23cf5f644620fe63fbfc  more luxuries (v 155)/art/luxury tea/resource_tea.fxsxml
+fd9ef185351977b3e612d68f0c9ab6096e717e37d1abcb8254349b7e0f5a12ea  more luxuries (v 155)/art/luxury tea/resource_tea.gr2
+b11b69742c1383b1bb877b74f57c5d4a413389e6f867b0bbc8e0f40d4c7eebed  more luxuries (v 155)/art/luxury tea/sv_tea.dds
+fbfbd04b1bc2efac192aa2bfde3ca7f5206dc867848c5987b17f236e1bf714da  more luxuries (v 155)/art/luxury tea/tea_diff.dds
+3c9d9b51bb3e3e5d19f7d8a989fa96290072f8d43be7e9cebcc1f32a30dab0fe  more luxuries (v 155)/art/luxury tobacco/hb_plantation_ind_tobacco.fxsxml
+3f84c19a94c88594aa5607a4716476917b796e1f651b91017a3251b5e0e004f6  more luxuries (v 155)/art/luxury tobacco/hb_plantation_ind_tobacco.gr2
+2c71fbdeb0508a0149b7abd75ae19f02bcb296fa1164ae127d4495c5dab22ac2  more luxuries (v 155)/art/luxury tobacco/hb_plantation_mid_tobacco.fxsxml
+307898fba0a3a3eb431ebf85a3099bc0e140c67c34cf556c755b2837294fc24c  more luxuries (v 155)/art/luxury tobacco/hb_plantation_mid_tobacco.gr2
+71443fb3ae604055039389ae691a600dbe9d71001a1a6016d990059cf68fb857  more luxuries (v 155)/art/luxury tobacco/pl_plantation_ind_tobacco.fxsxml
+c3805872b922776c633452408214740a4214465dc41948b8230dac6eb880b3fb  more luxuries (v 155)/art/luxury tobacco/pl_plantation_ind_tobacco.gr2
+5638c2ecd6a84e4a11200ea1ce106b6ad3a7731bff58f7c7f567b1204605a060  more luxuries (v 155)/art/luxury tobacco/pl_plantation_mid_tobacco.fxsxml
+f902492a7aa6b4f717d39c27e3ab4a7a9ff4ef308797828f9071a346d0af0187  more luxuries (v 155)/art/luxury tobacco/pl_plantation_mid_tobacco.gr2
+50f0d2c875e1fcae4f89443beb433d4e3103c6ace931c59d4d747577b583e526  more luxuries (v 155)/art/luxury tobacco/pl_tobacco_diff.dds
+9326e35c8561048774fc6f0e770f0d20800f18e5c96af9425ec6e33a17d64ccf  more luxuries (v 155)/art/luxury tobacco/plantation_ind_tobacco.fxsxml
+a540c2667daffc8e733f107a0fa9c6ba253b9a14dacf54c0cde289ecc3926a3f  more luxuries (v 155)/art/luxury tobacco/plantation_ind_tobacco.gr2
+295d25ad81b90f20241852e499a5e443f953c4918cb0073e8b6b5d6ffa0f41a6  more luxuries (v 155)/art/luxury tobacco/plantation_mid_tobacco.fxsxml
+5470f2f4663243bc65f74627b1eddefb27accdf1590b14efd537f68639cee1b5  more luxuries (v 155)/art/luxury tobacco/plantation_mid_tobacco.gr2
+d8fbb5ac99bb25be3c49e70b5c0d7ddc66a8be5f578ff304a67f0f38804a95b6  more luxuries (v 155)/art/luxury tobacco/resource_tobacco.fxsxml
+6ccaad9ed181efe08a731b3e4ed5aac7554fbec929aee26ae0c6078ab63d925e  more luxuries (v 155)/art/luxury tobacco/resource_tobacco.gr2
+7d2dd64b2c9045e09e464bfb533691a6f348104f22e05d6174064ed62b7153f4  more luxuries (v 155)/art/luxury tobacco/sv_tobacco.dds
+7b3918d0bb423a9b675f8e8cea32c6f57ecf2203d701c5770b41398520207811  more luxuries (v 155)/art/luxury tobacco/tobacco_diff.dds
+8b35f32e37fe4203a570824687e731507ccb25e909390405323587b6d2ec6d37  more luxuries (v 155)/art/luxury tobacco/tobacco_sref.dds
+a4e83b9e62903071e91b8d7963a285be7db9a91047ffd3332dea66ea019ce3f2  more luxuries (v 155)/art/update sugar/hb_plantation_ind_sugar_alt.fxsxml
+d82c03c94983382d66ef4d186fb8650e2e0a48f74595d37a8f17d5b8f93f3c70  more luxuries (v 155)/art/update sugar/hb_plantation_ind_sugar_alt.gr2
+54d299d85aa3a4ff480532308d5756c5be4d7454fbb258ebe7b2511cac6aab9b  more luxuries (v 155)/art/update sugar/hb_plantation_mid_sugar_alt.fxsxml
+9532bdac0b5965b51594f431c953c013a5ee5cae4df5c876dd830c3c7e07b9c9  more luxuries (v 155)/art/update sugar/hb_plantation_mid_sugar_alt.gr2
+ab625d65decb342d9e22da9995f11c323c2370714d6affb7dfded10ef2700219  more luxuries (v 155)/art/update sugar/pl_plantation_ind_sugar_alt.fxsxml
+c5b4f47f7ed1737cdbd68bf33353a0845e7cd5bc335e91e1b3f4b591834e01cd  more luxuries (v 155)/art/update sugar/pl_plantation_ind_sugar_alt.gr2
+3b27ee8f72f73e269ba2e192432e31420925c14a2fbbf84e209d9237c49774d6  more luxuries (v 155)/art/update sugar/pl_plantation_mid_sugar_alt.fxsxml
+4b588ddff6c3d30efbe03d909a012865d92af7977aee959c086e076b6522bc8f  more luxuries (v 155)/art/update sugar/pl_plantation_mid_sugar_alt.gr2
+a25545081716bff8510b6259d1c4dea53129743f26212112e6e6ebbb43ec5395  more luxuries (v 155)/art/update sugar/plantation_ind_sugar_alt.fxsxml
+cdea475ee22b6a2fe6b86d7002484a75845e73fa83640d7001699cc65a077c54  more luxuries (v 155)/art/update sugar/plantation_ind_sugar_alt.gr2
+448de40483344d775b7d38117a7e590cc96392553455e84e1ce15988b4117f96  more luxuries (v 155)/art/update sugar/plantation_mid_sugar_alt.fxsxml
+4a54057db603d8a5eb49fbef4828b5a5d3ad189ce81c53dc911260362bbf7836  more luxuries (v 155)/art/update sugar/plantation_mid_sugar_alt.gr2
+008793b92949f33c2a5e6ab9de279db47ce2ffafb1d0a532c7cc1efbe654c8af  more luxuries (v 155)/art/update sugar/resource_sugar_alt.fxsxml
+8d7211e78691f44b7622c1214a2f8a3c2d493ecd655a11742b6e9054a8f5cf05  more luxuries (v 155)/art/update sugar/resource_sugar_alt.gr2
+32a660d0ccc20ac6ae51622cad54ca1c55dae3718edbad81a8766e4c30ac8f09  more luxuries (v 155)/art/update sugar/sugar_alt_diff.dds
+952e0825b3b9caf0bdb164328b2c96cc933d318b7c8f1236afbf3a9b986ead1f  more luxuries (v 155)/lua/assignstartingplots.lua
+6a16d953204de7ca971175a2333d5ef39914fc52ad4d44d33accac77678b5b02  more luxuries (v 155)/lua/maps/terra.lua
+ee26e65c4c16e58998f676dc1a55c99129161f33910863fb4c2a56e9983f89cd  more luxuries (v 155)/more luxuries (v 155).modinfo
+352c9720ed8744781fae41e8c9164cc21318ad9ce30ceb5712a09100c034fb41  more luxuries (v 155)/xml/newluxuries_art_icons.xml
+86114e5025e0f36cb9788ff78476715df982c30119027e21bbd7adc01674a835  more luxuries (v 155)/xml/newluxuries_art_terrain.xml
+8d8888dce5256d0e64db058faf974b50a1950a9cf59c4326c8e2e9281d75edce  more luxuries (v 155)/xml/newluxuries_resources.xml
+f3b566f4f67b92e8c98acd29a758ee19ee2f3528b4aedf74c637ba69bedfba28  more luxuries (v 155)/xml/newluxuries_text.xml
+16715fe7df9351e4005b111ff155de872f73724d80dc234635ee87085fa59360  strategic buildings pack (v 2)/art/mod_atlas_128.dds
+27c27d8fa49fe2abb0fc0fa250536240657a627ba9e694596109b44b9ec277d1  strategic buildings pack (v 2)/art/mod_atlas_256.dds
+91ca8d3f90af5a6b6968f28b06b6a880f80eb45170cd46fd109eae6ceaca312b  strategic buildings pack (v 2)/art/mod_atlas_45.dds
+e48d211f815d774bc61ca863fbdbdec1318897b0941a658d9652fead330a8237  strategic buildings pack (v 2)/art/mod_atlas_64.dds
+266f2ff1d5d4cdf701c71d01410839cb258785dfa6334fb733be898b827414bd  strategic buildings pack (v 2)/art/mod_atlas_80.dds
+39de0b2e428090d2eb8e60c4eeb17a3db4442d1bb2c320830776e3f352de0981  strategic buildings pack (v 2)/strategic buildings pack (v 2).modinfo
+d405ddf8da42c53b3472082438d584a4435d9d9f3c7bb0d5065d0d4d83d14658  strategic buildings pack (v 2)/xml/racing course.xml
+5d5c6eb27751397152f98d47ceca1052d805d7d8b20eae51b015c5515db7d0a3  strategic buildings pack (v 2)/xml/school of equestrian art.xml
+d922ca546f16341744f0b3ac219953889d2188337fa6e4e3b9a21e78361dc721  strategic buildings pack (v 2)/xml/steel mill.xml
+fee0e73a89057e4a5d859f1c12af0a9cfb800d6243066419212502be0317c20e  strategic buildings pack (v 2)/xml/strategic_iconatlases.xml
+7daf3e28eea0a1280e9db2cfbc295cbbc2ccf8b4c6267961848f5d57063f5865  ultimate - arms trading (v 1)/c5uarms.lua
+fa587453e7ce4cb2a5e992c1d1aa41a796ad8e5e4a88ea511c5a5a91c3df3eaf  ultimate - arms trading (v 1)/c5uarms.xml
+ce9be4ec37d7b0c4fa9a612a159bf71b759aa7cdbe8e44269fe5c1fdadffa421  ultimate - arms trading (v 1)/c5uorders.sql
+25868eea88c02d92a9ffdadc260835c09db676398803d6b8cb6cd6e192629dff  ultimate - arms trading (v 1)/ultimate - arms trading (v 1).modinfo
+be8823d6f5b6103a3d190b2ff3e4ddbf190798386a0abf49fa497e8578503c75  ultimate - forced march (v 3)/c5uforcedmarch.lua
+c255b2368d2a5ee4687c552fbe88412cdaf3529b2c699a09937d34c578eadb0a  ultimate - forced march (v 3)/ultimate - forced march (v 3).modinfo
+1273c1df805395d74615988a25dc39a9f57f698dd448e5e8387a5e8be5f673a9  ultimate - fortress borders (v 3)/c5ufrontier.lua
+747601fac4c7ea3d591c293e6ef21c8145a3e81fcd19e305eb4ba318656109f1  ultimate - fortress borders (v 3)/c5uoutposticon128.dds
+97f00e57812b39f8af821dba944d23a12f8aef073d77216ea680d7b875e1eefa  ultimate - fortress borders (v 3)/c5uoutposticon256.dds
+8166907bea07e7dcfb98a3d1c5dc5399455c9dcf4e83d02ff6a262f6961650a4  ultimate - fortress borders (v 3)/c5uoutposticon32.dds
+14154c639ea9f36bb15328054acc4e4608a81fa9742406c3ddf919583bb6b928  ultimate - fortress borders (v 3)/c5uoutposticon45.dds
+abb1644948ae24c405882160a2c805613658c5f7271492f9389e931e1c327cf6  ultimate - fortress borders (v 3)/c5uoutposticon48.dds
+957ec056d90e34cdbdb775325c233f112220ef099d23ab8def18cfeb63ec83a2  ultimate - fortress borders (v 3)/c5uoutposticon64.dds
+c9d96af0cf571a9675b212045d76492a127b33336740b2b1d2879de02d3a5809  ultimate - fortress borders (v 3)/c5uoutposticon80.dds
+08b4810a9e8482220e3d03b07f4c50128ae68ec36ef95feef7380a710fd05513  ultimate - fortress borders (v 3)/c5uoutposts.xml
+dae72e36d6fa2aa8b066faa9217b9fda944ff9eb1d15c4fb2cd21c6578051148  ultimate - fortress borders (v 3)/ultimate - fortress borders (v 3).modinfo
+69642fdf49a2beae378f785285cb1d3cfa8250bfc6a64e0dc3b5b5eeade09fa4  ultimate - starting gold (v 2)/ultimate - starting gold (v 2).modinfo
+941c206e036c883f57538be41b7c81c10857602c5ebacc1eb70e7231abd9113a  ultimate - starting gold (v 2)/ultimategoldoptions.xml
+e6ed41e10c448222371aaa75d936d7c1050c5a5591f71413f045b58071271967  ultimate - starting gold (v 2)/ultimatestartinggold.lua
+f681357658815f29440c98ae761dbf199cc8e8107c00a33b6c1f1c1cacb0b793  unique policy buildings (v 4)/art/policy_iconatlas128.dds
+386070efb06669b81dd49ad37af2413cbd814ca6fdd6b2c8c232a8cce9fc4e47  unique policy buildings (v 4)/art/policy_iconatlas256.dds
+3a70e7b55aaf46bdc02dd6420ef7758fe3bee45b5cdc38628dd486610984a6ae  unique policy buildings (v 4)/art/policy_iconatlas45.dds
+92866ff878142245400247313c7e9c48a3f60362b86b9147f63b9e2757209065  unique policy buildings (v 4)/art/policy_iconatlas64.dds
+2a51beae75e1ed2cd3bf8db5fe3f7cd5865f89f6c0066e84f86b5dcce4499577  unique policy buildings (v 4)/art/policy_iconatlas80.dds
+a96b6469a47fa9ca121ed403bf58f7f87df366b4b8b70cc3f20d4f288644c3d3  unique policy buildings (v 4)/cultureperpopulation.lua
+b202344623aad864bcee47113dda58aa1f646e30ab199c3fd15b1389dabee609  unique policy buildings (v 4)/unique policy buildings (v 4).modinfo
+890483e6661091715563f7797d6de45bc5eb635f0a2af2731c9c99a4d7faae82  unique policy buildings (v 4)/xml/policy_buildings.xml
+0fb1110914db2aa5230f06c1bcfe4281c3e820099781e533ba27c5190bcc1cd0  units - colonists and pioneers (v 2)/colonistlua.lua
+a37ea1dc047171a91e04a017480e221c955f581feb56321b9968be6b28615395  units - colonists and pioneers (v 2)/colonistxml.xml
+efcec1663905a55d94c5da7664e1e827c0193db160ea49d9a45bbe38a5d61d08  units - colonists and pioneers (v 2)/textcolonists.xml
+3587c5af6e45ba9bce901eb2c2350871705df295d56fcfe85f0d29afabcb5b69  units - colonists and pioneers (v 2)/units - colonists and pioneers (v 2).modinfo
+1269ab0ec27171298b975bb617c9a6457837c616a39f1c613092db2bacda0ba0  units - starting scout (v 1)/uni - scout.xml
+3cff78acbe7204a2ba73340e0d4245448d733a51153db18469e3af2b9a0ee24f  units - starting scout (v 1)/units - starting scout (v 1).modinfo
