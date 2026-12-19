@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="9df79118-4d38-5cfe-80f2-42786159f56f" version="1">
+ <Properties><Name>AI Great People choices</Name><Teaser>Expand AI choices for free Great People, including Writers and Musicians.</Teaser><Description>Expand AI choices for free Great People, including Writers and Musicians.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="0DFACA8CB72C858D47C2B3C4CD90C0B7">CB_9df79118.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_9df79118.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

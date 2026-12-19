@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="b10d50fa-398e-58dc-9de9-f0f0b3a77ae9" version="1">
+ <Properties><Name>Local training for gifts</Name><Teaser>Gifted troops take experience from their spawning city.</Teaser><Description>Gifted troops take experience from their spawning city.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="43D4ECF6ADDB7544BFFD66CCA7F917C3">CB_b10d50fa.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_b10d50fa.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,251 @@
+CIV5 BUILDER   |   80 OPTIONAL SETTINGS
+
+The first 40 enable functionality already implemented in DLL – Various Mod
+Components v92 by whoward69 and contributors including Pazyryk, JdH and
+Ninakoru. The other 40 are Builder rules inspired by community gameplay ideas.
+Each is a local selectable mod. These are not 80 third-party downloads.
+Review the effect before enabling. Live multiplayer testing is outstanding.
+
+DLL OPTIONS
+
+Civilian stacking
+Allow civilian units to share tiles under Pazyryk’s civilian stacking rules.
+
+Frontline commanders
+Generals and Admirals earned through combat appear near the fighting.
+
+Treasure in late ruins
+Keep gold available as a reward when other ruin rewards run out.
+
+Forest foundations
+Founding a city on forest grants initial production for the cleared trees.
+
+Jungle foundations
+Founding a city on jungle grants initial production for clearing the site.
+
+City-state fleets
+City-states can occasionally send ships as military gifts.
+
+Allied armouries
+Upgrade troops inside allied militaristic city-states. The original tooltip can still mention friendly land.
+
+City-state preservation
+City-states only raze captured cities when very unhappy.
+
+Liberate absorbed allies
+Restore a city-state previously absorbed by Austria or Venice.
+
+Local training for gifts
+Gifted troops take experience from their spawning city.
+
+Peace between allies
+Two city-states allied to the same major power make peace with each other.
+
+Venetian concessions
+Venice retains special mercantile resources after a buyout.
+
+Austrian concessions
+Austria retains special mercantile resources after a diplomatic marriage.
+
+Hold the garrison
+Troops attacking from a city stay there after killing a defender.
+
+Pursuit after combat
+Units able to move after attacking can capture civilians afterwards.
+
+Deep ocean convoys
+Protect trade routes from plunder on ocean tiles. Coastal waters stay dangerous.
+
+Space race sabotage
+Conquering a capital destroys its assembled spaceship parts.
+
+Harbour blockades
+Check actual water exits before treating a port as blockaded.
+
+Naval escorts
+Allow adjacent allied ships to foil blockades by more distant enemy ships.
+
+Short embarked blockades
+Embarked military units can only blockade neighbouring tiles.
+
+Rescued settlers
+Settlers rescued from barbarians sometimes retain their founding ability.
+
+Direct road orders
+Restrict human Route To orders to building roads and upgrading them to rail.
+
+Faith on the frontier
+Settlers carry their home religion to new cities.
+
+Under-ice patrols
+Only other submarines can attack submarines sheltering beneath ice.
+
+Tactical paradrops
+Leave movement for an attack after a drop shorter than maximum range.
+
+Contested air drops
+Hostile anti-air units can damage dropping paratroopers.
+
+Second chance masterpieces
+Artists, Writers and Musicians who never made a Great Work can reappear.
+
+Independent Great People
+Engineers, Scientists and Merchants use separate birth counters.
+
+Truly free Great People
+Great People received for free do not advance normal birth counters.
+
+Embassy research
+Require an embassy or a capital spy to benefit from another team’s technology.
+
+National wonder exemptions
+Ignore cities being razed when checking empire-wide building requirements.
+
+Part-built purchase discounts
+Give partial credit for work already done when purchasing a building.
+
+Local worker suggestions
+Keep worker recommendations close to their current position.
+
+Coastal helicopter attacks
+Allow hovering units to attack shipping along the coast.
+
+Prophet overflow
+Preserve excess faith on Great Prophet births when the base chance reaches 100%.
+
+Allied inquisitors
+Protect an allied city-state from conversion with a nearby inquisitor.
+
+Fairer AI offers
+Keep zero-value items out of AI trade offers.
+
+AI Great People choices
+Expand AI choices for free Great People, including Writers and Musicians.
+
+Active AI diplomacy
+Enable JdH’s multiplayer diplomacy features in the core. Test AI negotiations before starting a campaign.
+
+Smart AI
+Enable the core’s Smart AI v3 features by Ninakoru. Check AI turns with your group.
+
+BUILDER RULES
+
+Barbarian veterans
+Raise the barbarian XP ceiling from 30 to 10,000 for extended campaigns.
+
+Faster border growth
+Lower the initial cultural tile cost from 15 to 10 and the later multiplier from 10 to 8.
+
+Merciful occupation
+Increase the base share of population retained on capture to 75% and reduce capture damage to 35%.
+
+Fading war grudges
+Double the base rate at which warmonger threat decays.
+
+Longer Golden Ages
+Increase base Golden Age duration from 10 to 15 turns before speed modifiers.
+
+Early pantheons
+Drop the first pantheon threshold to 5 faith and the first prophet threshold to 175.
+
+Enduring alliances
+Slow normal and hostile city-state influence loss by about a quarter.
+
+Trade delegations
+Raise base influence from a trade mission from 30 to 45.
+
+Silk roads
+Extend base land trade range from 10 to 15 and sea range from 20 to 25.
+
+Internal supply lines
+Increase base food and production from internal trade routes by a third.
+
+Privateering
+Increase the base reward for plundering a trade route from 100 to 175 gold.
+
+Tougher sieges
+Give cities 250 base hit points instead of 200.
+
+Entrenched defenders
+Allow three turns of fortification with a 15% bonus per turn.
+
+Costly pillaging
+Reduce healing from a pillage to 10 HP.
+
+Veteran archers
+Raise ranged XP to 3 against units and 4 against cities.
+
+Large airfields
+Allow eight aircraft in a city before building bonuses.
+
+Grand exhibitions
+Raise the base tourism yield of Great Works from two to three.
+
+Tighter city spacing
+Lower the minimum city range setting from three tiles to two.
+
+Longer eras
+Increase research costs by 25% on every game speed without changing production.
+
+Frequent World Congress
+Shorten intervals between regular congress sessions by roughly a quarter.
+
+More religions
+Add one religion slot on each world size.
+
+Half-price workers
+Halve base worker production cost to 35. Gold purchase prices scale separately.
+
+Swift scouts
+Give Scout-class units three base moves.
+
+Affordable caravans
+Cut base Caravan and Cargo Ship production costs by 20%.
+
+Guided missile programme
+Cut missile production cost to 100 and raise range to 10.
+
+Slower death robots
+Reduce Giant Death Robot movement to three.
+
+Blue water marines
+Give Marines 75 strength and three moves.
+
+Long-range aviation
+Add two range to Fighters and Bombers including class replacements.
+
+Hillside windmills
+Remove the flat land requirement for Windmills.
+
+Highland observatories
+Allow Observatories within two tiles of a mountain.
+
+Copper coinage
+Mints grant two gold on worked Copper.
+
+Granary bison stores
+Granaries add one food to worked Bison.
+
+Whaling ports
+Harbours add two gold to worked Whales.
+
+Polar research
+Research Labs add two science to worked Snow.
+
+Woodland workshops
+Workshops add one production to worked Forest.
+
+Fishing markets
+Lighthouses add one gold to worked sea resources.
+
+Merchant estates
+Give Customs Houses two extra gold and Manufactories two extra production.
+
+Geological surveys
+Mines provide one science once you discover Scientific Theory.
+
+Trading towns
+Trading Posts gain one food with Civil Service.
+
+Sustainable forestry
+Lumber Mills gain one gold with Economics.

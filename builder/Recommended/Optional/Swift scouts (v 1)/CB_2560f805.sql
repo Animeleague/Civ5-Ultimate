@@ -1,0 +1,1 @@
+UPDATE Units SET Moves=3 WHERE Class='UNITCLASS_SCOUT';

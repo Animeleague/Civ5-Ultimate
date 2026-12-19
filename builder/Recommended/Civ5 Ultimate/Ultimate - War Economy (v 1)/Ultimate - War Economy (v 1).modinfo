@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="f5771bbb-fa75-431f-9a93-ab5a20e5cd01" version="1">
+  <Properties>
+    <Name>Ultimate - War Economy</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Enact War Economy in any city.</Teaser>
+    <Description>Enact War Economy in any city. All cities gain +25% military unit production and take -25% science and culture modifiers. Stay mobilised for at least 10 turns. Ending War Economy starts a 10-turn cooldown. Available during war and peace in every era.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="3CAF7A47C3244BF098D6C9D1ECC616F2">C5UWarEconomy.lua</File>
+    <File import="1" md5="732575B8E405437814614C0C685BFCFF">C5UWarEconomy.xml</File>
+    <File import="0" md5="73B1D0F3506E2DF72A8AE52DFB3777FB">C5UWarEconomy.sql</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UWarEconomy.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UWarEconomy.lua"><Name>War Economy</Name><Description>Enact War Economy in any city. All cities gain +25% military unit production and take -25% science and culture modifiers. Stay mobilised for at least 10 turns. Ending War Economy starts a 10-turn cooldown. Available during war and peace in every era.</Description></EntryPoint></EntryPoints>
+</Mod>

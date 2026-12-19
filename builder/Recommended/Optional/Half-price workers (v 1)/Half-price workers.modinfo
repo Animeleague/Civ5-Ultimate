@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="f4a8bdb2-251e-5a7e-877c-aea8e9614f1b" version="1">
+ <Properties><Name>Half-price workers</Name><Teaser>Halve base worker production cost to 35. Gold purchase prices scale separately.</Teaser><Description>Halve base worker production cost to 35. Gold purchase prices scale separately.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="C9C1D521A506EF057515D19468F3FE58">CB_f4a8bdb2.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_f4a8bdb2.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="f5771bbb-fa75-431f-9a93-ab5a20e5cd02" version="1">
+  <Properties>
+    <Name>Ultimate - Abandon City</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Dismantle a city you founded while at peace with all civilisations and city-states.</Teaser>
+    <Description>Dismantle a city you founded while at peace with all civilisations and city-states. Lose one citizen each turn. Stop before the final turn to keep the remaining population. War cancels abandonment. Capitals and your last remaining city are protected. No compensation.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="A4563D9B09DD59C9025C95DBC3164FDA">C5UAbandon.lua</File>
+    <File import="1" md5="75068CB4DEF6798A2EB5B364DAA5DC48">C5UAbandon.xml</File>
+    <File import="0" md5="CDC20A5FFE377B0C9469711B4F981975">C5UAbandon.sql</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UAbandon.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UAbandon.lua"><Name>Abandon City</Name><Description>Dismantle a city you founded while at peace with all civilisations and city-states. Lose one citizen each turn. Stop before the final turn to keep the remaining population. War cancels abandonment. Capitals and your last remaining city are protected. No compensation.</Description></EntryPoint></EntryPoints>
+</Mod>

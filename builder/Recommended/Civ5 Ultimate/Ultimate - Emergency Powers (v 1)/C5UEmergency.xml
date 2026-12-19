@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+  <GridButton ID="Boost" Anchor="C,B" Offset="40,40" Size="282,36" Style="SmallButton" Hidden="1" String="[ICON_PRODUCTION] Emergency Powers" />
+  <Grid ID="Panel" Anchor="C,C" Offset="0,-24" Style="Grid9DetailFive140" Size="562,464" ConsumeMouse="1" Hidden="1">
+    <Label Anchor="C,T" Offset="0,14" Font="TwCenMT24" String="Emergency Powers" />
+    <Image Anchor="C,T" Offset="0,52" Texture="HorizontalTrim.dds" Size="498,5" />
+    <Label ID="Town" Anchor="C,T" Offset="0,67" Font="TwCenMT22" WrapWidth="430" />
+    <Label ID="Queue" Anchor="C,T" Offset="0,105" Font="TwCenMT20" WrapWidth="494" />
+    <Label ID="Stock" Anchor="C,T" Offset="0,138" WrapWidth="496" />
+    <Label ID="DraftInfo" Anchor="C,T" Offset="-127,220" WrapWidth="236" />
+    <Label ID="FundInfo" Anchor="C,T" Offset="127,220" WrapWidth="236" />
+    <Image Anchor="C,T" Offset="0,274" Texture="HorizontalTrim.dds" Size="498,5" />
+    <Label ID="Hint" Anchor="C,T" Offset="0,288" WrapWidth="490" />
+    <Label Anchor="C,T" Offset="0,347" Font="TwCenMT18" WrapWidth="502" String="[COLOR_WARNING_TEXT]Powers expire when the first major civ reaches Modern.[ENDCOLOR]" />
+  </Grid>
+  <GridButton ID="Draft" Anchor="C,C" Offset="-127,-64" Size="244,40" Hidden="1" Style="SmallButton" String="Emergency Conscription" />
+  <GridButton ID="Fund" Anchor="C,C" Offset="127,-64" Size="244,40" Hidden="1" Style="SmallButton" String="[ICON_GOLD] State Funding" />
+  <GridButton ID="Confirm" Anchor="C,C" Offset="-127,145" Size="244,40" Hidden="1" Style="SmallButton" String="Confirm" />
+  <GridButton ID="Close" Anchor="C,C" Offset="127,145" Size="244,40" Hidden="1" Style="SmallButton" String="Cancel" />
+</Context>

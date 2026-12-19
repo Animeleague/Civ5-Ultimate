@@ -1,0 +1,90 @@
+<style>
+button[data-help]{font:normal 12px 'Segoe UI',sans-serif;letter-spacing:0;background:none;border:0;color:#e2d2a7;box-shadow:none;text-transform:none;padding:5px 3px;min-height:26px;height:auto;width:auto}
+button[data-help]:hover{text-decoration:underline;color:#fff}
+#helpBox{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(545px,94vw);height:fit-content;max-height:90vh;overflow:auto;padding:23px 25px;background:linear-gradient(145deg,#10383c,#061b22);color:#fdf6dc;border:1px solid #b59754;box-shadow:0 12px 45px #0009;text-align:left;font:14px/1.45 'Segoe UI',sans-serif;letter-spacing:0}
+#helpBox[open]{display:block}#helpBox:not([open]),#helpBox [hidden]{display:none!important}
+#helpBox::backdrop{background:#020d14bf}
+#helpBox .hbBar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #ac985957;margin-bottom:14px}
+#helpBox button{font:14px 'Segoe UI',sans-serif;line-height:1.5;letter-spacing:0;border:none;border-radius:0;text-transform:none;box-shadow:none;padding:4px 0;height:auto;width:auto;min-height:0;background:none;color:#c0d5d3}
+#helpBox button:hover,#helpBox button[aria-pressed=true]{color:#ffdb8c;text-decoration:underline;text-underline-offset:5px}
+#helpBox #hbClose{margin-left:auto}#helpBox #hbSave{background:#ecc372;color:#132329;padding:8px 16px;font-weight:600;text-decoration:none}
+#helpBox p,#helpBox summary,#helpBox label{margin:7px 0;letter-spacing:0;text-transform:none;font:14px/1.45 'Segoe UI',sans-serif;color:inherit}
+#helpBox pre{font:14px/1.45 'Segoe UI',sans-serif;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:53vh;overflow:auto;margin:0}
+#helpBox #hbDetails{font-size:12px;max-height:110px;margin:6px 0}
+#helpBox textarea{width:100%;resize:vertical;display:block;background:#06191d;padding:8px;color:#fff;border:1px solid #698482;font:14px 'Segoe UI',sans-serif;box-sizing:border-box}
+#helpBox .hbRow{display:flex;align-items:center;gap:9px;cursor:pointer}
+#helpBox input{appearance:auto;position:static;opacity:1;width:15px;height:15px;accent-color:#edc067;flex:none;margin:0}
+#helpBox small{font:12px 'Segoe UI',sans-serif;margin-left:auto;color:#bfdbd7;text-align:right}
+#helpBox #hbHint{font-size:13px;color:#f0d69e;margin:12px 0}
+#helpBox #hbMsg{font-size:13px;color:#f8d484;white-space:pre-wrap}
+</style>
+<dialog id="helpBox" aria-label="Ultimate Civ5 Builder help">
+<div class="hbBar"><button data-hb="about">About</button><button data-hb="licences">Licences</button><button data-hb="report">Bug report ZIP</button><button id="hbClose">Close</button></div>
+<pre id="hbText" hidden></pre>
+<div id="hbForm" hidden>
+<label for="hbNote">What went wrong? (optional)</label>
+<textarea rows="2" maxlength="1000" id="hbNote" placeholder="Include the turn and what you tried."></textarea>
+<details><summary>Report summary</summary><pre id="hbDetails"></pre></details>
+<div id="hbList"></div>
+<p id="hbHint">Nothing is uploaded. Logs may include player details. Saves can reveal the map and dumps can contain private data. Review the ZIP before sharing privately.</p>
+<button id="hbSave">Save ZIP</button>
+</div>
+<div id="hbMsg" role="status"></div>
+</dialog>
+<script>
+(()=>{
+const get=id=>document.getElementById(id), box=get('helpBox'), msg=get('hbMsg'), save=get('hbSave'), list=get('hbList'), txt=get('hbText');
+const admin=!!get('copyCodes'), setup=!!get('syncOpen');
+let sequence=0,writing=false;
+async function ask(kind,Support={}){
+ const r=await fetch(admin?'/api':'/action',{method:'POST',headers:{'Content-Type':'application/json',[admin?'X-Panel':'X-Setup']:key},body:JSON.stringify({Action:'help-'+kind,Support})});
+ if(!r.ok) throw Error((await r.text()).slice(0,240)||'Please try again.');
+ return r
+}
+function summary(){
+ if(admin)return ['Current selection',live?'Live export':'Offline build',mapIDs.length+' maps',...sel().map(m=>m.Name+' v'+m.Version),matchCodes?'Last build '+matchCodes:''].join('\n').slice(0,1800);
+ if(setup)return ['Pack '+(state.MatchCode||'unknown'),'Game found '+!!state.GameOK,'Pack matches '+!!state.Match,'Launcher ready '+!!state.LauncherReady,'Maps '+(state.Maps||[]).length].join('\n');
+ return (get('status').textContent.match(/Pack [A-F0-9-]{14}/i)||['Launcher'])[0]
+}
+async function show(tab){
+ if(writing)return;
+ const seq=++sequence;
+ if(!box.open)box.showModal();
+ box.querySelectorAll('[data-hb]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hb===tab)));
+ get('hbForm').hidden=txt.hidden=true;msg.textContent='Loading…';
+ try{
+  if(tab!=='report'){
+   const text=await (await ask(tab==='about'?'credits':'licences')).text();if(seq!==sequence)return;
+   txt.textContent=text;txt.hidden=false;txt.scrollTop=0;msg.textContent='';return
+  }
+  const result=await (await ask('files')).json();if(seq!==sequence)return;
+  get('hbDetails').textContent=summary();list.replaceChildren();
+  for(const f of result.Files){
+   const label=document.createElement('label'),input=document.createElement('input'),detail=document.createElement('small');
+   label.className='hbRow';input.type='checkbox';input.value=f.ID;input.checked=['log','sync'].includes(f.Kind);
+   detail.textContent=new Date(f.Modified).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(f.Size>=1048576?(f.Size/1048576).toFixed(1)+' MiB':Math.ceil(f.Size/1024)+' KiB');
+   label.append(input,document.createTextNode(f.Name),detail);list.append(label)
+  }
+  if(!result.Files.length)list.textContent='No matching files found. You can still save the summary.';
+  else if(result.Files.some(f=>f.Kind==='log'&&f.Size>2097152))list.append('Only the last 2 MiB of each log will be included.');
+  msg.textContent=result.Skipped.length?'Oversized files skipped. Verify the dates before sharing.':'';
+  get('hbForm').hidden=false
+ }catch(e){msg.textContent=e.message}
+}
+save.onclick=async()=>{
+ if(writing)return;
+ writing=true;save.disabled=true;msg.textContent='Preparing your ZIP…';
+ try{
+  const r=await ask('zip',{Pick:[...list.querySelectorAll('input:checked')].map(b=>b.value),Note:get('hbNote').value,Context:get('hbDetails').textContent});
+  if(!r.headers.get('Content-Type')?.includes('application/zip'))throw Error('Report unavailable. Please reopen setup.');
+  const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');
+  a.href=url;a.download=(r.headers.get('Content-Disposition')||'').split('filename=')[1]||'Civ5-Report.zip';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  msg.textContent='ZIP prepared. Check your browser downloads.'
+ }catch(e){msg.textContent=e.message}finally{writing=false;save.disabled=false}
+};
+get('hbClose').onclick=()=>box.close();box.onclose=()=>{sequence++;get('hbNote').value='';list.replaceChildren()};
+box.querySelectorAll('[data-hb]').forEach(b=>b.onclick=()=>show(b.dataset.hb));
+document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>show(b.dataset.help));
+})();
+</script>

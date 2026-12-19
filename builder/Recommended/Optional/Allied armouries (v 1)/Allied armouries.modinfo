@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="1b70aa40-32c9-56e4-816b-8661bee5f38f" version="1">
+ <Properties><Name>Allied armouries</Name><Teaser>Upgrade troops inside allied militaristic city-states. The original tooltip can still mention friendly land.</Teaser><Description>Upgrade troops inside allied militaristic city-states. The original tooltip can still mention friendly land.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="D1369844E09D36DF3BC33D9945E35ACD">CB_1b70aa40.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_1b70aa40.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

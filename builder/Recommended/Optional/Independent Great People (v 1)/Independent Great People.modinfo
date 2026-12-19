@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="7f561048-fb2d-5fcb-a81e-5fee29bd9c2a" version="1">
+ <Properties><Name>Independent Great People</Name><Teaser>Engineers, Scientists and Merchants use separate birth counters.</Teaser><Description>Engineers, Scientists and Merchants use separate birth counters.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="A4F8CD6D0133D589F428154415B65E38">CB_7f561048.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_7f561048.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

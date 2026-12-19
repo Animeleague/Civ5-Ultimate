@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="f5771bbb-fa75-431f-9a93-ab5a20e5cd03" version="1">
+  <Properties>
+    <Name>Ultimate - Territorial Expansion</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Choose a city’s next tile in advance or let it expand automatically.</Teaser>
+    <Description>In Citizen Management, click Choose next tile and mark a culture icon. The city claims that tile at its next cultural expansion for no gold. Use Change next tile to pick another or click the green X to clear it. Without a valid choice the city expands automatically.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="226B8574902601C98B25C7C6C91E2944">C5UTerritory.lua</File>
+    <File import="1" md5="389B0B2EC49A9A48FC9180A91077FABF">C5UTerritory.xml</File>
+    <File import="0" md5="7B2ADADD672A8BC5599FCB64B706CFED">C5UTerritory.sql</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UTerritory.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UTerritory.lua"><Name>Territorial Expansion</Name><Description>In Citizen Management, click Choose next tile and mark a culture icon. The city claims that tile at its next cultural expansion for no gold. Use Change next tile to pick another or click the green X to clear it. Without a valid choice the city expands automatically.</Description></EntryPoint></EntryPoints>
+</Mod>

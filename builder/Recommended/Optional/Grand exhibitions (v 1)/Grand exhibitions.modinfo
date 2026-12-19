@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="177d266b-df9a-5dfa-9a7b-cb7eaed197a4" version="1">
+ <Properties><Name>Grand exhibitions</Name><Teaser>Raise the base tourism yield of Great Works from two to three.</Teaser><Description>Raise the base tourism yield of Great Works from two to three.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="7569CF152FDEE544715D8DFDFCE05FE7">CB_177d266b.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_177d266b.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

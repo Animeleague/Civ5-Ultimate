@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="4a64c55f-3908-5019-bdcf-396b97ca9499" version="1">
+ <Properties><Name>Austrian concessions</Name><Teaser>Austria retains special mercantile resources after a diplomatic marriage.</Teaser><Description>Austria retains special mercantile resources after a diplomatic marriage.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="76B561A07C8DD40154C8D455A47EE0ED">CB_4a64c55f.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_4a64c55f.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

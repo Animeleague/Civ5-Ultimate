@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="475160ff-7a0e-5545-970c-41ca2299ddbb" version="1">
+ <Properties><Name>Smart AI</Name><Teaser>Enable the core’s Smart AI v3 features by Ninakoru. Check AI turns with your group.</Teaser><Description>Enable the core’s Smart AI v3 features by Ninakoru. Check AI turns with your group.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="7FCDB9D2A831E7172F36A4C6823493C0">CB_475160ff.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_475160ff.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

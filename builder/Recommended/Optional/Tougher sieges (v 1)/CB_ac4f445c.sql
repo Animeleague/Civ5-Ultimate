@@ -1,0 +1,1 @@
+UPDATE Defines SET Value=250 WHERE Name='MAX_CITY_HIT_POINTS';

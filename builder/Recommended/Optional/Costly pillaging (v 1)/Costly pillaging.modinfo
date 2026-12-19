@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="f8f9d7d0-997a-5ec5-b154-222d433787d6" version="1">
+ <Properties><Name>Costly pillaging</Name><Teaser>Reduce healing from a pillage to 10 HP.</Teaser><Description>Reduce healing from a pillage to 10 HP.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="1F67A6B54331EE84F22B7CE1C79A7212">CB_f8f9d7d0.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_f8f9d7d0.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

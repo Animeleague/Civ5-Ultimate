@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="d437cacd-2bf8-4ab9-b14a-394f20ce33ed" version="1">
+  <Properties>
+    <Name>Ultimate - Frontier Development</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Turn a garrisoned Frontier Outpost into a city for 500 gold.</Teaser>
+    <Description>Select the land combat unit guarding your Frontier Outpost and choose Establish City. Pay 500 gold to found a city on that tile immediately. Your garrison stays and outpost upkeep ends.[NEWLINE][NEWLINE]You can develop a captured outpost the turn you take it. Normal city placement rules apply. The price stays the same for every outpost.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies>
+    <Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" />
+    <Mod id="4176b8da-08c1-4a66-8181-b017d2b1c748" minversion="3" maxversion="3" title="Ultimate - Fortress Borders" />
+  </Dependencies>
+  <Files>
+    <File import="0" md5="B11CE9E786B76B265DE2A17E963DBD20">C5UDevelop.lua</File>
+    <File import="0" md5="8396C0C7BD6C84D599614C6C7786F5FD">C5UDevelop.sql</File>
+    <File import="1" md5="294D188E6C7C9C38166578576EA87E5C">C5UDevelop.xml</File>
+    <File import="1" md5="B2E0C64314AFD3FB184805799CAAD99C">C5UEstablish45.dds</File>
+    <File import="1" md5="B709464567263B08FC1D4403EF8F7EBC">C5UEstablish64.dds</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UDevelop.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UDevelop.lua"><Name>Frontier Development</Name><Description>Establish a city at an outpost</Description></EntryPoint></EntryPoints>
+</Mod>

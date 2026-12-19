@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="64f7d72e-b8c9-55ae-9ec4-b1f9c38b3c86" version="1">
+ <Properties><Name>Veteran archers</Name><Teaser>Raise ranged XP to 3 against units and 4 against cities.</Teaser><Description>Raise ranged XP to 3 against units and 4 against cities.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="1320D68AB62B98D3D1B3A14889826080">CB_64f7d72e.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_64f7d72e.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

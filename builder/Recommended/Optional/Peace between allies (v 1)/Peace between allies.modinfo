@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="1b7e75ea-9678-5ecf-a8ff-b4744211d898" version="1">
+ <Properties><Name>Peace between allies</Name><Teaser>Two city-states allied to the same major power make peace with each other.</Teaser><Description>Two city-states allied to the same major power make peace with each other.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="4422A53E6294A5D5C7FF9AC140F550DC">CB_1b7e75ea.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_1b7e75ea.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,50 @@
+Ultimate Civ5 Builder 7.0 Test 14
+Windows x64 developer build
+
+Use Go 1.27.5 and the versions in go.mod and go.sum. The first build
+requires access to the Go module proxy unless the cache is populated.
+Keep the checkout byte-for-byte intact, including binary assets and mod
+files. The scripts set GOOS=windows, GOARCH=amd64 and CGO_ENABLED=0.
+
+From the repository root on Windows, run
+
+    builder\Rebuild.cmd
+
+From the repository root on Linux, run
+
+    bash builder/build.sh
+
+Both scripts build the recorder, launcher, player setup and Builder in
+that order. Run builder/Ultimate Civ5 Builder.exe on Windows. Keep the
+Recommended, Mods, MapPacks, Guides and Notices folders with the EXE.
+The generated player installer is inside a dated Builds subfolder.
+Never give a player an intermediate .stub file.
+
+Test 14 uses the same player and launcher as Builder Test 2. The
+player-overlay.json file selects their original support labels and credits
+when compiling those targets. Recorder/ pins the original recorder source
+to preserve recognition of existing installations. When changing player
+support code, check both versions. See Recorder/README.md.
+
+Expected SHA-256 for the Test 14 Builder EXE
+9adaaf8c993dcb1a0c9ff867081f0ba947fbd0b0491d2757f9f563c983bd5ebf
+
+After building, run the Linux tests from builder/Source
+
+    go test -count=1 .
+    go test -overlay=player-overlay.json -count=1 -tags player .
+
+Optional tests require external archives or previous releases. Use
+go test -v to see what was skipped. To run the recommended input guards
+set EP_MODS to the absolute path of builder/Recommended/Civ5 Ultimate.
+The text files with a .log extension inside Tests are simulated fixtures.
+
+For a manual smoke test, start with the packaged empty Mods folder.
+Check 20 suggested mods, 10 recommended maps and logging off. Deselect
+the trusted group, confirm the DLL stays selected and reselect the group.
+Choose an extra and confirm it survives both actions. Under Maps, search
+for Six Corners and select all. Cancelling the script prompt must restore
+the previous choices. Accepting it must select the whole catalogue.
+Check the selection, build, then compare Admin/Match-Codes.txt with the
+selected maps. Run a new multiplayer game and a save/reload on two PCs
+before using the build for an ongoing campaign.

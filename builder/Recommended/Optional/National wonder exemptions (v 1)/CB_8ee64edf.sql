@@ -1,0 +1,1 @@
+UPDATE CustomModOptions SET Value=1 WHERE Name IN ('BUILDINGS_NW_EXCLUDE_RAZING');

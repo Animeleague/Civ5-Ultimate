@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="f48ea4e7-428d-48ff-9f94-f1abc937a4da" version="1">
+  <Properties>
+    <Name>Ultimate - Emergency Powers</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Spend gold or sacrifice population to accelerate a unit, building or wonder in any of your cities.</Teaser>
+    <Description>Open Emergency Powers in your city and choose how to pay. Each use adds up to five turns of the city's current production to a unit, building or wonder. You can act once per city per turn.[NEWLINE][NEWLINE]Your entire civilisation has five uses of each power. The panel shows the remaining uses. New and captured cities share the same limits.[NEWLINE][NEWLINE]Emergency Conscription costs 1, 2, 3, 4 and then 5 citizens from that city. At least one citizen must remain. State Funding starts at 175 gold on Quick, 250 on Standard, 350 on Epic or 500 on Marathon and doubles with each use. The two prices rise independently.[NEWLINE][NEWLINE]You pay the full price even if only part of the boost fits. Only whole production points apply. Unused production is lost. Projects and processes are excluded. Your city completes the item during normal turn processing.[NEWLINE][NEWLINE]Emergency Powers end worldwide when any major civilisation, including an AI, reaches the Modern Era.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="26CC3CB1A5747DFBC79D6C8C2947AF23">C5UEmergency.lua</File>
+    <File import="1" md5="FBE0D3E134A2085F02825D919D7D4B8E">C5UEmergency.xml</File>
+    <File import="0" md5="63CF9114A9DA7F39B95282392BFF3DA4">C5UEra.sql</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UEra.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UEmergency.lua"><Name>Emergency Powers</Name><Description>Emergency Conscription and State Funding</Description></EntryPoint></EntryPoints>
+</Mod>

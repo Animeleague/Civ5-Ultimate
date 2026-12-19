@@ -1,0 +1,1 @@
+UPDATE Defines SET Value=15 WHERE Name='GOLDEN_AGE_LENGTH';

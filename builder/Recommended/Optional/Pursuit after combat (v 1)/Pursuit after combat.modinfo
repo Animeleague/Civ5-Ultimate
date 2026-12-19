@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="8cf64dab-29ca-5531-bb5c-867d527dd8fe" version="1">
+ <Properties><Name>Pursuit after combat</Name><Teaser>Units able to move after attacking can capture civilians afterwards.</Teaser><Description>Units able to move after attacking can capture civilians afterwards.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="A161B851C3CB3722FD20DA309BFA89C4">CB_8cf64dab.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_8cf64dab.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

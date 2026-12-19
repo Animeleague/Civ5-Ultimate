@@ -1,0 +1,96 @@
+ULTIMATE CIV5 BUILDER   |   7.0 Test 14   |   Windows x64
+Make it your Ultimate Edition
+Custom logos and loading screens coming soon.
+
+Build from source using Source/Build.txt or extract the compiled ZIP. Keep Mods and MapPacks beside
+Ultimate Civ5 Builder.exe and run it. The panel opens locally in your browser.
+
+Builder starts with 20 recommended mods and 10 suggested maps selected.
+Logging starts unticked. Tick it to preselect logging for players.
+Click Build player installer to use this combination immediately.
+Select all in the Civ5 Ultimate heading ticks the trusted 20.
+Deselect all keeps the mandatory DLL and any extras you chose. Suggested Mods also toggles the recommended set.
+Your other mods, maps and custom pack name stay in place.
+Start clean clears optional choices. The mandatory DLL stays ticked.
+If your Mods folder already has mods, Builder shows those on launch.
+
+Maps for your group
+Use Select all or Deselect all beside the map search box to change
+the entire list, including maps hidden by a search.
+Open Maps to see all ten defaults under Recommend Maps. Click Suggested Maps
+to untick them together. Click again to restore them. The other
+maps and your imports start unticked. See Guides/Worlds.txt.
+Click the info icon beside any map for its details and match code.
+The 50 standard maps are included. Atlas uses simplified Natural Earth
+coastlines. Check the preview for the land layout. Terrain and starts vary.
+The info buttons open individual source notes. View on Steam opens the
+original listing where available. Some bundled files have been adapted.
+Find More Mods > Maps lists 50 extra Workshop downloads. Subscribe in Steam,
+let Civ V finish downloading, then use Import maps for standalone files.
+Scenarios and packs with dependencies can require separate setup.
+Use Import maps for your own .Civ5Map files, Lua scripts with their local
+helpers, or ZIPs. Select files together when a script needs helpers.
+Builder keeps local copies in MapPacks. Tick the maps you want.
+Your choices apply immediately. Only selected maps travel with the player installer.
+The default build installs all ten unless the player unticks custom maps.
+Keep a backup of your own originals.
+
+Browse all 100 options
+The 20 recommended mods come first. The 80 extras include 40 switches for
+the bundled Various Mod Components DLL and 40 new Builder rules. Test your
+combination in a fresh game. Some tooltips may still show the old values.
+See Guides/Options.txt. Find More Mods links to community downloads separately.
+Keep Vox Populi separate from Ultimate. See Vox-Companion/README.txt.
+
+Choose your starting point
+• Build your own pack. Choose a folder on your PC or import Steam mods.
+  The Mods folder starts empty. Choose Browse to use a local folder.
+  Use Maps to add a map. Start clean clears selections, maps and the
+  pack name without deleting installed files.
+• Choose Suggested Mods for the 20 Civ5 Ultimate mods.
+  The optional Recommended folder sits beside the EXE. You can leave it out
+  and create your own packs without it.
+  The reference gameplay code is 5C93-4CDE-F007.
+
+Choose a pack name. Click Check selection above Build player installer
+to review your choices before building.
+Builder creates the installer without launching Civ V. For a custom database
+export, open About & licences and choose Live export from Civ V.
+Keep the Admin folder and its manifest. Friends only need Civ5-Pack-Setup.exe.
+Use the same installer for the whole group. The existing Windows launcher
+and shortcuts retain the Civilization 5 Ultimate name for compatibility.
+All builds use the Ultimate logo and loading screen. No artwork editor yet.
+
+• Subscribe in Steam, open Civ V's Mods screen and let downloads finish.
+  Close Civ V. Choose Import from Steam. Check the detected MODS directory
+  or browse to a local folder. Tick the extras you want. Imported mods
+  start unticked. Review notices for anything ignored or unsupported.
+  Builder reads local files. It cannot fetch a Workshop URL.
+• Maps accepts folders and ZIPs. Choose .Civ5Map files or trusted
+  UTF-8 Lua maps with GetMapScriptInfo. Keep local helpers beside the main
+  script and use literal include calls. Dynamic imports need manual testing.
+• Check selection before building. If a vassal funding conflict appears,
+  load Civ5 Ultimate and add your changes one at a time. An incompatible
+  building class layout cannot be fixed by changing the pack name.
+• Keep the original installer for an active campaign.
+• Compare the pack code and the specific map code with other players
+  manually. A match only identifies these files. Check game version,
+  enabled DLC and other UI changes separately. Test a new multiplayer
+  game and a save/reload before committing to a campaign.
+
+Bug reports
+Choose Bug report ZIP in Builder, open Sync Check in setup or use About & help
+in the launcher. Describe the problem, review the file list and save the ZIP.
+Nothing is uploaded. Reports may include the latest Sync Check export and the
+last 2 MiB of each selected log. Autosaves and crash dumps are optional and
+start unticked. Check the dates. Files can come from a different session.
+Inspect the ZIP before sharing it privately. Saves may reveal hidden information
+and crash dumps may contain personal data.
+
+This is an unsigned test build. Use only trusted mods, DLLs and scripts.
+Check third-party permissions before sharing custom packs. No Windows or
+live Steam multiplayer session was run for this release. The included
+gameplay guides describe the recommended Test 6E set.
+
+Contribute on GitHub
+We welcome pull requests at https://github.com/Animeleague/Civ5-Ultimate

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="42c18721-863a-4a08-bc35-531a3180a627" version="1">
+  <Properties>
+    <Name>Ultimate - Military Reserves</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Keep a reserve army at home. Full upkeep resumes as soon as mobilisation starts.</Teaser>
+    <Description>Select an unused land or naval combat unit on a tile you own outside a city centre and open Additional Actions. If you just moved, wait until next turn. Choose the helmet to place the unit in reserve. Select the reserved unit again to review mobilisation, or click its R or M badge while selected. It keeps its position, experience and promotions. Reserve units have about 35% of normal upkeep, cannot move or attack, take double combat damage and cannot hold frontier outposts.[NEWLINE][NEWLINE]Mobilise with no upfront fee in 8 turns on Quick, 12 on Standard, 18 on Epic or 36 on Marathon. Call up immediately for 35% of the capital’s gold purchase price at entry, rounded up. You can rush during the countdown. Full upkeep resumes when mobilisation starts. Movement restrictions and double damage continue until the unit is ready. Units with no gold price must wait for mobilisation. Grey R marks reserves and amber M marks mobilisation for all players with sight of the unit. Only the owner sees the countdown. Available in every era.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="1" md5="AAE2F4CE0FFACFBDE46653063D3DD2FB">C5UCallUp45.dds</File>
+    <File import="1" md5="72CB7A4B7ADE536B1DF93DDE56A75F39">C5UCallUp64.dds</File>
+    <File import="0" md5="7A74F8EC44C96C10E7F1AE2C4E4884FD">C5UReserves.lua</File>
+    <File import="0" md5="201EBF2FD7FA30EC2F6D9AC72531699D">C5UReserves.sql</File>
+    <File import="1" md5="647FCADEAF3ECC1D9CE65683CD913314">C5UReserves.xml</File>
+    <File import="1" md5="F1AC1C9E16A44A982C62364611A09C55">C5UStandDown45.dds</File>
+    <File import="1" md5="C34DA2925097489991430BA073EC9724">C5UStandDown64.dds</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UReserves.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UReserves.lua"><Name>Military Reserves</Name><Description>Reserve and mobilise units</Description></EntryPoint></EntryPoints>
+</Mod>

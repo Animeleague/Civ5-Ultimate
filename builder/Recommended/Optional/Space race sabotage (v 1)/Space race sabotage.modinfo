@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="56f76b3a-8be1-54f7-bc92-fe75d3b30d51" version="1">
+ <Properties><Name>Space race sabotage</Name><Teaser>Conquering a capital destroys its assembled spaceship parts.</Teaser><Description>Conquering a capital destroys its assembled spaceship parts.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="6F16C92D8C28F7E7A811E391A0DF13ED">CB_56f76b3a.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_56f76b3a.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

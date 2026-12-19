@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="734c4078-9555-5d6a-ac67-1aab145e929a" version="1">
+ <Properties><Name>Long-range aviation</Name><Teaser>Add two range to Fighters and Bombers including class replacements.</Teaser><Description>Add two range to Fighters and Bombers including class replacements.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="DC9B36F1B3530814B4C45BB804467C41">CB_734c4078.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_734c4078.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

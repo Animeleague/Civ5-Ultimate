@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="637fe73c-5b62-5bd2-a0ff-259cbac2d720" version="1">
+ <Properties><Name>Frequent World Congress</Name><Teaser>Shorten intervals between regular congress sessions by roughly a quarter.</Teaser><Description>Shorten intervals between regular congress sessions by roughly a quarter.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="332D34F206533AB8A5A3796B12F477AD">CB_637fe73c.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_637fe73c.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

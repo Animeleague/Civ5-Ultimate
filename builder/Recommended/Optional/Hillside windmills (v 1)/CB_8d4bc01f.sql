@@ -1,0 +1,1 @@
+UPDATE Buildings SET Flat=0 WHERE BuildingClass='BUILDINGCLASS_WINDMILL';

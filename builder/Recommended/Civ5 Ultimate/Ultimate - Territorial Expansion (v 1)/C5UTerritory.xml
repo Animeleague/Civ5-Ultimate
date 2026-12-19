@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+  <Container ID="TileLayer" />
+  <Grid ID="Fallback" Anchor="C,T" Offset="0,135" Size="254,44" Style="Grid9FrameTurns" Hidden="1" />
+  <Instance Name="C5UTilePin">
+    <WorldAnchor ID="Pin">
+      <Grid ID="Disc" Anchor="C,C" Size="39,37" Style="Grid9FrameTurns">
+        <Label ID="Symbol" Anchor="C,C" Font="TwCenMT22" String="[ICON_CULTURE]" ConsumeMouse="0" />
+        <Button ID="Pick" Anchor="C,C" Size="39,37" ConsumeMouse="1" />
+      </Grid>
+    </WorldAnchor>
+  </Instance>
+  <Instance Name="C5UTileRow">
+    <Container ID="Row" Size="244,34" Hidden="1">
+      <GridButton ID="Choose" Anchor="C,T" Offset="0,1" Size="238,32" Style="SmallButton" String="Choose next tile" />
+    </Container>
+  </Instance>
+</Context>

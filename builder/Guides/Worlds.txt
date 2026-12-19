@@ -1,0 +1,317 @@
+ULTIMATE CIV5 BUILDER   |   50 MAPS AND THE ATLAS COLLECTION
+
+The default installer includes all six originals and four community picks.
+Open Maps to change the selection. Suggested Maps toggles all ten together.
+Players can leave the custom maps box ticked to install the whole selection.
+
+Recommend Maps   |   10
+British Isles (Small)
+British Isles (Tiny)
+Eight Continents v2
+House of Madness
+Six Corners
+WaterWheel
+
+Communitas
+Wind, rainfall and elevation shape the continents and islands.
+By Thalassicus and contributors. The unused bitmap export is disabled.
+https://github.com/Thalassicus/cep-bnw/blob/9196a4d3fc84c173013a900691222ee072eb5c8a/CepMap/CepMap/Communitas.lua
+
+Fantastical
+Explore contrasting climate regions divided by mountain ranges.
+By eronoobos (mirror), version 31 from the development branch. This standalone adaptation omits the custom icon and standalone test path, turns off debug logging and guards the optional mod lookup.
+https://github.com/zoggop/Civ5FantasticalMapScript/blob/master/Fantastical-dev.lua
+
+Planet Simulator
+Climate and tectonic generation by Bobert13 and contributors, Merill edition.
+https://github.com/supermerill/CIV5_Planet_Simulator/tree/cc1864a3fea52d62d4c2b9a40eceedfb60560b80
+See Notices/Planet-Simulator-MIT.txt for licence and credit.
+
+Tectonic
+Adjust tectonic plates and ocean rifts to shape the continents.
+By Haftetavenscrap (Jibbles), James Barrows and N.Core. Version VI with English option labels for use without the separate text database.
+https://github.com/n-core/Tectonic-Map-Script/blob/7dfb7d3eba8867173db98c4d7fe4867b3f514e85/Maps/Tectonic.lua
+
+These are community picks based on published download or subscriber figures. The figures cover different releases. They do not establish a worldwide ranking. Verify multiplayer compatibility and redistribution terms before sharing publicly.
+
+MORE MAPS   |   40 OPTIONAL SCRIPTS
+
+Admiralty Bay
+A broad northern shore fans into three long capes. Rival fleets compete for the deep bays.
+
+Amber Lakes
+A western lake district opens into a broad eastern heartland.
+
+Broken Ladder
+Two parallel coasts share three land bridges. Hold the middle crossing or try the flanks.
+
+Builder Earth
+A stylised Earth with variable coasts and random starting locations.
+
+Butterfly Coast
+Four wings of land converge at a narrow central body.
+
+Copper Basin
+Mountain arcs protect an inner basin with gaps at the corners.
+
+Crescent Isles
+A curving chain of islands shelters an isolated kingdom in the east.
+
+Delta Kings
+A broad mainland breaks into narrow sea lanes and three southern islands.
+
+Diamond Sea
+A diamond-shaped inland sea divides the heart of a square mainland.
+
+Dragons Teeth
+Staggered mountain ranges run across a single continent. Each pass opens on a different flank.
+
+Eastern Passage
+A long peninsula guards the narrow eastern outlet of a central sea.
+
+Five Forts
+Four corners compete for the fifth stronghold across diagonal causeways.
+
+Glass Coast
+A long coastal plain overlooks a chain of five offshore islands.
+
+Great Divide
+A diagonal ocean separates two wide triangular continents.
+
+High Council
+Six nations surround a shared central plain. The mountain spokes leave a route along the coast.
+
+Iron Gate
+North and south share a single narrow land crossing between two bays.
+
+Jade Coast
+A warm wet mainland spirals around a crescent of sheltered water.
+
+Lantern Sea
+Two great northern islands overlook a broad southern continent.
+
+Long Mirrors
+Two winding north and south shores mirror each other across a narrow central sea.
+
+Outriders
+A large inland empire must contend with four offshore powers on the flanks.
+
+Red Canyon
+A hot plateau split by a twisting ridge with two open crossings.
+
+Seven Sisters
+Seven main islands flank a narrow channel with four small outliers.
+
+Snowbound
+Two cold highland shelves linked around a lake. Settle the central valleys early.
+
+South Seas
+A large northern continent faces two rows of island stepping stones.
+
+The Citadel
+A central island fortress has four narrow crossings to the mainland.
+
+The Trident
+A western heartland sends three long peninsulas towards a smaller eastern rival.
+
+Windrose
+A star-shaped continent opens eight routes from the coast to its heart.
+
+Broken Compass
+Four isolated continental quadrants reward early ocean travel.
+
+Crossroads
+Four broad peninsulas meet at a contested crossroads.
+
+Crown of Islands
+A central homeland is surrounded by eight outer islands.
+
+Nine Realms
+Explore nine islands arranged in a grid of short sea crossings.
+
+Northern Fjords
+Long coastal inlets cut into a connected interior on both sides.
+
+Razor Strait
+A winding strait cuts two broad kingdoms apart.
+
+Salt Marches
+Three long continents create rival inland seas.
+
+Shieldwall
+A mountain spine divides the mainland. Three passes connect the two sides.
+
+The Cauldron
+A ring of land encloses an inland sea and a prize island.
+
+The Horseshoe
+A sweeping bay divides two rival arms linked by a western mainland.
+
+The Long Road
+A sinuous single landmass with narrow approaches and broad ends.
+
+Three Harbours
+Three large islands radiate around a small central harbour.
+
+Twin Crowns
+Twin continental powers face each other across a central channel.
+
+These 40 Animeleague layouts use the standard Civ V libraries and request strategic balance. Terrain, starts and resources vary. New layouts need live testing.
+
+ATLAS   |   50 OPTIONAL REGIONS
+
+Original map scripts by Animeleague. Made with Natural Earth at 1:50m.
+The coastlines are cropped and simplified. Land area has been adjusted
+for play, especially on small islands. Mountain locations, climates and
+start positions are generated by the script and the game.
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/
+
+Atlas - Adriatic Sea
+Defend a long coastline or launch a short crossing to Italy.
+
+Atlas - Aegean Sea
+Compete for island crossings between Greece and Anatolia.
+
+Atlas - Arabian Sea
+Join the coasts of Arabia and western India with sea routes.
+
+Atlas - Baltic Sea
+Secure the Danish straits or expand along the eastern shores.
+
+Atlas - Bass Strait
+Compete for Tasmania and the southern Australian mainland.
+
+Atlas - Bay of Bengal
+Sail between India and Myanmar or follow the northern coastline.
+
+Atlas - Bay of Biscay
+Develop the Atlantic shore between Iberia and Brittany.
+
+Atlas - Bering Strait
+Meet across the narrow sea separating Asia and Alaska.
+
+Atlas - Black Sea
+Control the northern coast or block the southern approaches.
+
+Atlas - Caspian Sea
+Expand along either side of the inland sea.
+
+Atlas - Corsica and Sardinia
+Secure both islands or compete for the narrow passage between them.
+
+Atlas - English Channel
+Race for the shortest crossing between England and France.
+
+Atlas - Greater Antilles
+Compete for Cuba, Hispaniola and their neighbouring islands.
+
+Atlas - Gulf of Alaska
+Build ports around a sweeping, deeply indented northern coast.
+
+Atlas - Gulf of California
+Use the long Baja peninsula to protect a coastal empire.
+
+Atlas - Gulf of Carpentaria
+Choose a shore and push towards the head of the gulf.
+
+Atlas - Gulf of Finland
+Race east along two opposing shores.
+
+Atlas - Gulf of Guinea
+Build around the bend in the West African coastline.
+
+Atlas - Gulf of Mexico
+Race for the Yucatan Channel and the Florida coast.
+
+Atlas - Gulf of Saint Lawrence
+Navigate the islands between Canada and Newfoundland.
+
+Atlas - Hokkaido
+Develop a northern island empire around a broad central landmass.
+
+Atlas - Horn of Africa
+Compete for the meeting point of the Red Sea and Indian Ocean.
+
+Atlas - Hudson Bay
+Settle distant shores and contest the route to the east.
+
+Atlas - Iceland
+Settle a single island and contest its narrow coastal approaches.
+
+Atlas - Irish Sea
+Build ports on the Irish, Welsh and English shores.
+
+Atlas - Isthmus of Panama
+Settle the narrow connection between two continents.
+
+Atlas - Java Sea
+Build fleets between Borneo, Java and the surrounding islands.
+
+Atlas - Mediterranean Sea
+Link the western and eastern basins through the straits around Sicily.
+
+Atlas - Mozambique Channel
+Choose between a mainland empire and a foothold on Madagascar.
+
+Atlas - New Guinea
+Advance along the island or sail around its flanks.
+
+Atlas - New Zealand
+Hold both major islands or defend the crossing at Cook Strait.
+
+Atlas - North Sea
+Face rival ports across the open water between Britain and Scandinavia.
+
+Atlas - Persian Gulf
+Control the entrance to the gulf or settle its sheltered interior.
+
+Atlas - Philippine Islands
+Expand between islands and defend multiple sea lanes.
+
+Atlas - Red Sea
+Protect long coastal routes between Africa and Arabia.
+
+Atlas - Salish Sea
+Navigate the inlets around Vancouver Island.
+
+Atlas - Sea of Japan
+Compete for maritime access between Korea, Japan and the mainland.
+
+Atlas - Sea of Marmara
+Build on either side of the narrows between Europe and Asia.
+
+Atlas - Sea of Okhotsk
+Trade across a remote inland sea fringed by islands and peninsulas.
+
+Atlas - Seto Inland Sea
+Fight for the sheltered waters between the Japanese home islands.
+
+Atlas - Sicily and Malta
+Settle Sicily and use its position to control the surrounding seas.
+
+Atlas - Skagerrak
+Use the narrow channels between Norway, Denmark and Sweden.
+
+Atlas - South China Sea
+Develop the mainland coast or contest the islands to the east.
+
+Atlas - Southern Africa
+Expand across the Cape and link two ocean fronts.
+
+Atlas - Sri Lanka and Tamil Nadu
+Compete across the shallow strait separating India and Sri Lanka.
+
+Atlas - Strait of Malacca
+Use opposing peninsulas to control an important sea lane.
+
+Atlas - Taiwan Strait
+Control Taiwan or establish a rival empire on the opposite shore.
+
+Atlas - Tierra del Fuego
+Find a passage through the islands at the tip of South America.
+
+Atlas - Torres Strait
+Control the passage between Cape York and New Guinea.
+
+Atlas - Yellow Sea
+Sail between China and Korea or settle the northern rim.

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="693ea79e-66be-542b-80bc-cab7b9b4de10" version="1">
+ <Properties><Name>Whaling ports</Name><Teaser>Harbours add two gold to worked Whales.</Teaser><Description>Harbours add two gold to worked Whales.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="6CD351A1090E3788A2F1B3FB155CA810">CB_693ea79e.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_693ea79e.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

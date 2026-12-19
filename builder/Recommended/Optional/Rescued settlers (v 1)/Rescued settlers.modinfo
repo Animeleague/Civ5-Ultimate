@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="3832bee9-576d-5b9c-b906-dcce8ab49ee8" version="1">
+ <Properties><Name>Rescued settlers</Name><Teaser>Settlers rescued from barbarians sometimes retain their founding ability.</Teaser><Description>Settlers rescued from barbarians sometimes retain their founding ability.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="DE2C78D6397C10958499F8A4BDFAEE20">CB_3832bee9.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_3832bee9.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

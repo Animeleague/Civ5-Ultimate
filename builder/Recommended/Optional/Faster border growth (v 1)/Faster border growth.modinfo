@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="a1a95290-d9ac-5907-976a-29af67b5781c" version="1">
+ <Properties><Name>Faster border growth</Name><Teaser>Lower the initial cultural tile cost from 15 to 10 and the later multiplier from 10 to 8.</Teaser><Description>Lower the initial cultural tile cost from 15 to 10 and the later multiplier from 10 to 8.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="8FD6A373A6AC456BA0F75CC0A460D8CD">CB_a1a95290.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_a1a95290.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

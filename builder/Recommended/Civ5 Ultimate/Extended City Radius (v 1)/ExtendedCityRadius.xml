@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <CustomModOptions>
+    <Update><Where Name="GLOBAL_CITY_WORKING"/><Set Value="1"/></Update>
+    <Update><Where Name="TECHS_CITY_WORKING"/><Set Value="1"/></Update>
+  </CustomModOptions>
+  <Technologies>
+    <Update><Where Type="TECH_CIVIL_SERVICE"/><Set CityWorkingChange="1"/></Update>
+    <Update><Where Type="TECH_RAILROAD"/><Set CityWorkingChange="1"/></Update>
+  </Technologies>
+</GameData>

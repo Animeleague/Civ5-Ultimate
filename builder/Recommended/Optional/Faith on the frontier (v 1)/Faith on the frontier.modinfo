@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="af49e481-44f8-50db-b281-7decf8e592d9" version="1">
+ <Properties><Name>Faith on the frontier</Name><Teaser>Settlers carry their home religion to new cities.</Teaser><Description>Settlers carry their home religion to new cities.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="C9972DE45D5668850FA677108540217E">CB_af49e481.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_af49e481.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,169 @@
+[C5US1] LOAD 1
+[C5US1] PACK aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[C5US1] B 0 1 772339801 0 1
+[C5US1] D CapitalRecord/3 1779279986
+[C5US1] D Gold 500
+[C5US1] D Diplomacy/0 0 -1 0 1
+[C5US1] D Player/0 500 5 1 0 1 1
+[C5US1] D WarEconomy/0 295229631
+[C5US1] D ReserveUpkeep/0 1 0
+[C5US1] D Reserve/0/1024 427002303
+[C5US1] D Unit/0/1024 9 0 10 0 80 120 0 5 1 0
+[C5US1] D Capital/0/0 0 0
+[C5US1] D WarCity/0/0 0
+[C5US1] D Abandon/0/0 0 0
+[C5US1] D City/0/0 1 1 12 61 6625601
+[C5US1] D Territory/0/0 374152586
+[C5US1] D Diplomacy/1 1 -1 0 1
+[C5US1] D Player/1 500 5 1 0 1 1
+[C5US1] D WarEconomy/1 0
+[C5US1] D ReserveUpkeep/1 0 1
+[C5US1] D Unit/1/1024 9 1 10 0 80 120 0 5 1 0
+[C5US1] D Capital/1/1 22 0
+[C5US1] D WarCity/1/1 0
+[C5US1] D City/1/1 1 1 12 61 6625601
+[C5US1] D Territory/1/1 0
+[C5US1] D Outpost/1 1 0 1 65748 0 1 -2 -2 -2 -2
+[C5US1] D Map 6625601 1
+[C5US1] E 0 24 455368031
+private chat test
+[C5UFB] turn=0 plot=1 owner=1 ring=1
+[C5US1] B 1 1 772339801 0 1
+[C5US1] D CapitalRecord/3 1779279986
+[C5US1] D Gold 500
+[C5US1] D Diplomacy/0 0 -1 0 1
+[C5US1] D Player/0 500 5 1 0 1 1
+[C5US1] D WarEconomy/0 295229631
+[C5US1] D ReserveUpkeep/0 1 0
+[C5US1] D Reserve/0/1024 427002303
+[C5US1] D Unit/0/1024 9 0 10 0 80 120 0 5 1 0
+[C5US1] D Capital/0/0 0 0
+[C5US1] D WarCity/0/0 0
+[C5US1] D Abandon/0/0 0 0
+[C5US1] D City/0/0 1 1 12 61 6625601
+[C5US1] D Territory/0/0 374152586
+[C5US1] D Diplomacy/1 1 -1 0 1
+[C5US1] D Player/1 500 5 1 0 1 1
+[C5US1] D WarEconomy/1 0
+[C5US1] D ReserveUpkeep/1 0 1
+[C5US1] D Unit/1/1024 9 1 10 0 80 120 0 5 1 0
+[C5US1] D Capital/1/1 22 0
+[C5US1] D WarCity/1/1 0
+[C5US1] D City/1/1 1 1 12 61 6625601
+[C5US1] D Territory/1/1 0
+[C5US1] D Outpost/1 1 0 1 65748 0 1 -2 -2 -2 -2
+[C5US1] D Map 6625601 1
+[C5US1] E 1 24 455368031
+private chat test
+[C5UFM3] Applied 1/1024 turn 1 HP 80 movement 120 -> 240
+[C5US1] B 2 1 772339801 0 1
+[C5US1] D CapitalRecord/3 1779279986
+[C5US1] D Gold 500
+[C5US1] D Diplomacy/0 0 -1 0 1
+[C5US1] D Player/0 500 5 1 0 1 1
+[C5US1] D WarEconomy/0 295229631
+[C5US1] D ReserveUpkeep/0 1 0
+[C5US1] D Reserve/0/1024 427002303
+[C5US1] D Unit/0/1024 9 0 10 0 80 120 0 5 1 1078642375
+[C5US1] D Capital/0/0 0 0
+[C5US1] D WarCity/0/0 0
+[C5US1] D Abandon/0/0 0 0
+[C5US1] D City/0/0 1 1 12 61 6625601
+[C5US1] D Territory/0/0 374152586
+[C5US1] D Diplomacy/1 1 -1 0 1
+[C5US1] D Player/1 500 5 1 0 1 1
+[C5US1] D WarEconomy/1 0
+[C5US1] D ReserveUpkeep/1 0 1
+[C5US1] D Unit/1/1024 9 1 10 0 80 120 0 5 1 1078642375
+[C5US1] D Capital/1/1 22 0
+[C5US1] D WarCity/1/1 0
+[C5US1] D City/1/1 1 1 12 61 6625601
+[C5US1] D Territory/1/1 0
+[C5US1] D Outpost/1 1 0 1 65748 0 1 -2 -2 -2 -2
+[C5US1] D Map 6625601 1
+[C5US1] E 2 24 758030834
+private chat test
+[C5UArms1] Sold 765 unit 123 from 0 to 1 new unit 232 price 200
+[C5US1] B 3 1 772339801 0 1
+[C5US1] D CapitalRecord/3 1779279986
+[C5US1] D Gold 500
+[C5US1] D Diplomacy/0 0 -1 0 1
+[C5US1] D Player/0 500 5 1 0 1 1
+[C5US1] D WarEconomy/0 295229631
+[C5US1] D ReserveUpkeep/0 1 0
+[C5US1] D Reserve/0/1024 427002303
+[C5US1] D Unit/0/1024 9 0 10 0 80 120 0 5 1 0
+[C5US1] D Capital/0/0 0 0
+[C5US1] D WarCity/0/0 0
+[C5US1] D Abandon/0/0 0 0
+[C5US1] D City/0/0 1 1 12 61 6625601
+[C5US1] D Territory/0/0 374152586
+[C5US1] D Diplomacy/1 1 -1 0 1
+[C5US1] D Player/1 500 5 1 0 1 1
+[C5US1] D WarEconomy/1 0
+[C5US1] D ReserveUpkeep/1 0 1
+[C5US1] D Unit/1/1024 9 1 10 0 80 120 0 5 1 0
+[C5US1] D Capital/1/1 22 0
+[C5US1] D WarCity/1/1 0
+[C5US1] D City/1/1 1 1 12 61 6625601
+[C5US1] D Territory/1/1 0
+[C5US1] D Outpost/1 1 0 1 65748 0 1 -2 -2 -2 -2
+[C5US1] D Map 6625601 1
+[C5US1] E 3 24 455368031
+private chat test
+[C5US1] LOAD 1
+[C5US1] PACK aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[C5US1] B 4 1 772339801 0 1
+[C5US1] D CapitalRecord/3 1779279986
+[C5US1] D Gold 500
+[C5US1] D Diplomacy/0 0 -1 0 1
+[C5US1] D Player/0 500 5 1 0 1 1
+[C5US1] D WarEconomy/0 295229631
+[C5US1] D ReserveUpkeep/0 1 0
+[C5US1] D Reserve/0/1024 427002303
+[C5US1] D Unit/0/1024 9 0 10 0 80 120 0 5 1 0
+[C5US1] D Capital/0/0 0 0
+[C5US1] D WarCity/0/0 0
+[C5US1] D Abandon/0/0 0 0
+[C5US1] D City/0/0 1 1 12 61 6625601
+[C5US1] D Territory/0/0 374152586
+[C5US1] D Diplomacy/1 1 -1 0 1
+[C5US1] D Player/1 500 5 1 0 1 1
+[C5US1] D WarEconomy/1 0
+[C5US1] D ReserveUpkeep/1 0 1
+[C5US1] D Unit/1/1024 9 1 10 0 80 120 0 5 1 0
+[C5US1] D Capital/1/1 22 0
+[C5US1] D WarCity/1/1 0
+[C5US1] D City/1/1 1 1 12 61 6625601
+[C5US1] D Territory/1/1 0
+[C5US1] D Outpost/1 1 0 1 65748 0 1 -2 -2 -2 -2
+[C5US1] D Map 6625601 1
+[C5US1] E 4 24 455368031
+private chat test
+[C5US1] B 5 1 772339801 0 1
+[C5US1] D CapitalRecord/3 1779279986
+[C5US1] D Gold 500
+[C5US1] D Diplomacy/0 0 -1 0 1
+[C5US1] D Player/0 500 5 1 0 1 1
+[C5US1] D WarEconomy/0 295229631
+[C5US1] D ReserveUpkeep/0 1 0
+[C5US1] D Reserve/0/1024 427002303
+[C5US1] D Unit/0/1024 9 0 10 0 80 120 0 5 1 0
+[C5US1] D Capital/0/0 0 0
+[C5US1] D WarCity/0/0 0
+[C5US1] D Abandon/0/0 0 0
+[C5US1] D City/0/0 1 1 12 61 6625601
+[C5US1] D Territory/0/0 374152586
+[C5US1] D Diplomacy/1 1 -1 0 1
+[C5US1] D Player/1 500 5 1 0 1 1
+[C5US1] D WarEconomy/1 0
+[C5US1] D ReserveUpkeep/1 0 1
+[C5US1] D Unit/1/1024 9 1 10 0 80 120 0 5 1 0
+[C5US1] D Capital/1/1 22 0
+[C5US1] D WarCity/1/1 0
+[C5US1] D City/1/1 1 1 12 61 6625601
+[C5US1] D Territory/1/1 0
+[C5US1] D Outpost/1 1 0 1 65748 0 1 -2 -2 -2 -2
+[C5US1] D Map 6625601 1
+[C5US1] E 5 24 455368031
+private chat test

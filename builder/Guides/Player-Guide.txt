@@ -1,0 +1,300 @@
+CIVILIZATION V ULTIMATE    /    TEST 6E
+Windows x64    |    20 mods    |    Unofficial multiplayer expansion
+
+SETUP
+1. Close Civ V and the Ultimate launcher. Steam can stay open.
+2. Run Civ5-Pack-Setup.exe from your host. Extract any ZIP first.
+   Check the Civ V folder. Leave Delete old logs unticked to keep your logs.
+3. Select Install pack. When upgrading from Test 6D or an older pack,
+   choose Back up and install when asked. Keep saved games backed up.
+   Use the same Test 6E build on every multiplayer PC.
+4. Open Civilization 5 Ultimate from Start or your desktop. Choose
+   Ultimate on every multiplayer PC.
+
+This is an unsigned playtest build. Keep Windows protection enabled.
+Use a new save while testing. Keep existing saves separate.
+
+VASSALAGE IN TEST 6E
+
+Your sponsor gets a bonus equal to 10% of your Science, Culture and
+Faith, rounded down per vassal. You keep all three yields and carry
+on researching independently. The separate Happiness share is unchanged.
+
+A capitulated vassal may demand freedom when the minimum term has
+passed AND the vassal has enough citizens. Sum the city sizes for
+each team. Ignore city count and the population in Demographics.
+
+The target is 40% of the sponsor's citizens at zero tax. Subtract tax
+points or add funded subsidy points. If the sponsor has 30 citizens,
+a 25% tax means 5 citizens are enough. At zero tax you need 12, and
+a paid 25% subsidy raises that to 20. The game uses exact comparisons.
+
+In Vassal Overview, select the vassal and scroll down in Management.
+Move the slider to see the proposed threshold. Apply Changes and
+confirm. On a shared vassal team the leader's rate sets the threshold.
+A subsidy counts from the first successful payment. A missed payment
+returns the target to 40% until funding resumes. No payment streak
+can prevent independence. Sponsors receive a warning within 10 points
+of the target and another when a demand becomes possible.
+
+Eligibility gives the vassal a choice. Agreeing to a demand ends
+vassalage peacefully. Refusing it means war. Voluntary vassals become
+eligible after their own minimum term regardless of population.
+
+Speed        Capitulation    Voluntary    Same sponsor again   Rate change
+Quick             33            10                 33              16
+Standard          50            10                 50              25
+Epic              75            15                 75              37
+Marathon         150            30                150              75
+
+All values are turns. The same-sponsor wait starts when vassalage
+ends. It does not protect the former vassal from attack.
+
+If an enemy captures the CURRENT capital after the agreement begins,
+a surviving vassal goes free immediately, even during the minimum term.
+A capital taken before capitulation has no effect. A normal city loss
+only affects the citizen totals. Losing the final city means elimination.
+The sponsor can still grant freedom when allowed. Global Liberation
+still applies.
+
+WORLD CONGRESS AND UNITED NATIONS
+The master casts every delegate that each voluntary or capitulated
+vassal would normally receive. This works with or without subsidies.
+A master with 6 votes and a vassal with 3 votes now casts 9. The vassal
+casts 0. Other members keep their votes. On a shared team the leader
+casts the transferred votes. No new delegates are created.
+
+Membership at the start of voting determines who gets the votes.
+Capitulation or freedom during voting affects the next session.
+The trade screen blocks new offers of a vassal's own votes.
+The original sources tooltip can still describe pre-transfer votes.
+
+For the first live test, record both totals before capitulation. Check
+the remaining votes when voting opens on both PCs. Spend the master's
+full allocation, end voting and reload the game. In a later session
+verify the totals after liberation. Test a prior vote deal separately.
+Check the game can advance when a human vassal has no votes.
+
+VASSAL SUBSIDIES
+Finish existing games with their original build. Use a fresh game on
+all PCs for this test. The new Happiness effects change building IDs.
+
+Select a vassal in Vassal Overview. Move left to subsidise, centre for
+zero, or right to collect tax. Select Apply Changes and confirm. The
+normal wait between changes applies, even if a payment fails.
+
+The master pays from the treasury starting on the next master turn.
+Take the selected percentage of the vassal's gross gold and round down.
+Each funded 5% adds 1 Food to the vassal's capital and gives the vassal
+1 nationwide Happiness while funded. Each bonus is capped at the gold
+paid. Food goes into storage. Happiness never stacks across turns.
+
+At 45 gross gold, -10% costs 4 gold for 2 Food and 2 Happiness.
+At -25% it costs 11 gold for 5 Food and 5 Happiness.
+No bonus applies on a missed payment. Payments resume when affordable.
+
+For two-PC testing compare treasuries, Food, Happiness and the current
+target. Reload after a funded turn. Miss a payment and check both
+clients. Test a human and an AI vassal. Capture a replacement capital
+during the minimum term, then check independence, the next vote and
+the wait before the same sponsor can demand capitulation again.
+
+Education still unlocks technology trading. Astronomy unlocks map trading.
+
+TERRITORIAL EXPANSION
+Ignore Choose next tile for normal border growth. There are no extra
+prompts or pauses.
+
+1. Open a city on your turn. Under Citizen Management, click Choose next
+   tile. Some layouts show this button below the city name.
+2. Click a culture icon on a revealed, unclaimed tile adjoining that
+   city's territory, within five hexes of its centre. A green X marks
+   your choice. You spend no gold. Buy a Tile is still separate.
+3. Click Change next tile to pick a different tile. While choosing,
+   click the green X to clear the choice, or press Escape to close the
+   picker without changing your choice.
+4. The city will claim the marked tile at its next cultural expansion
+   if it is still available. If you skip selection or a rival takes it,
+   the city chooses normally. Each selection lasts for one expansion.
+
+QUICK TEST WITH TWO PLAYERS
+Pick a different tile from the usual purple prediction. Leave a second
+city alone. Save and reload before growth. Check that both PCs agree on
+the tile gained, then check that Choose next tile is available again.
+Try a tile a rival can take first. The city should still gain territory.
+Use Sync Check if results differ. Live multiplayer testing is pending.
+
+OTHER CITY CONTROLS
+Open a city on your turn. Look below Emergency Powers at the bottom
+centre. War Economy and Abandon City each require confirmation.
+Escape cancels the confirmation. These orders remain available after
+Emergency Powers expires.
+
+WAR ECONOMY
+Use any city to change the entire empire during war or peace. There is
+no activation fee. Each city gets +25% military unit production, -25%
+science and -25% culture. These are standard city modifiers. They add
+to existing bonuses, so your displayed totals can change by a different
+percentage. Civilian production is unaffected. New cities join the same
+economy. A captured city follows the new owner's economy.
+
+Enact on turn 20 and the earliest you can end it is turn 30. It stays
+active until you end it. End on turn 30 and you can start again on turn
+40. Both limits are fixed at ten turns on every speed.
+
+ABANDON CITY
+Available for cities you founded. Keep your original and current capitals
+and at least one city that is not burning. Puppets, cities in resistance
+and games with No City Razing are excluded. The normal countdown starts
+with one turn per citizen. Stop before the last turn to keep the city.
+Lost citizens do not return. You receive no compensation.
+
+Any war with a major civilisation or city-state blocks abandonment.
+A declaration of war cancels ongoing abandonment for both teams.
+Barbarians do not count. After peace, you must confirm a new order.
+Captured cities keep their existing Scorched Earth rules.
+
+FIRST MULTIPLAYER CHECK
+1. Both players install this build, select Ultimate and start a fresh game.
+2. Enact War Economy. Check a military unit, a civilian build and both
+   yields. Save, reload and compare the earliest end turn. End it and
+   verify the cooldown. Check a newly founded city during the active term.
+3. Start abandoning a small second city at peace. Check population loss.
+   Have the other player declare war before the last turn. Confirm the city
+   survives and remains standing after peace. Try a voluntary stop as well.
+4. Compare Sync Check logs from both PCs if their results disagree.
+   The in-game interface, engine yields, razing rate and real Steam
+   multiplayer still need a Windows playtest.
+
+ULTIMATE ARTWORK
+The launcher hands off directly to Steam without an extra splash.
+The game draws the scenery and title separately. Check for a single
+complete logo during startup and normal menu borders on both the main
+menu and Multiplayer. Standard should retain the original artwork.
+Intro movies and individual leaders' loading screens remain unchanged.
+
+If the title still says Brave New World, note whether this is during
+loading, on the main menu or inside Multiplayer. The setup targets
+the default and English loading layers. Other language files may take
+priority. The preview in the Studio ZIP is a composition test.
+
+IF SETUP COULD NOT UPDATE PLAY CIV V.EXE
+Close the previous setup and extract this ZIP into a new folder. Run
+Civ5-Ultimate-Setup.exe. If the pack is verified, choose Update launcher
+or Add launcher as offered. Leave Delete old logs unticked. There is
+no need to choose Restore previous setup for this repair.
+
+If Windows still reports a running launcher, close the chooser and wait
+for it to exit. If necessary restart Windows, then run setup before
+opening Civ V. If access is still denied, check write access to the
+Civ5Ultimate folder. Keep any recovery folder mentioned by setup.
+Once Launcher ready appears, check the Civilization 5 Ultimate shortcut.
+
+YOUR START MENU AND DESKTOP
+Setup creates one Civilization 5 Ultimate shortcut on your desktop and
+one in Start. It renames the previous Civ V Ultimate shortcuts if they
+still match the installer records. It backs up recognised Civ V shortcuts
+before removing duplicates from those locations, including your Start
+menu's Steam folder. Uninstall restores the original links.
+
+If a pinned icon still goes straight to Civ V, unpin it. Search Start
+for Civilization 5 Ultimate and pin the new entry. Shared shortcuts,
+Startup, pin layouts and custom launch arguments are left alone. If
+a shortcut name is already taken, check the message above Finish.
+
+Recognised targets include Steam Internet shortcuts for game 8930,
+Steam links with the usual launch arguments and direct links to this
+installation's DX9, DX11 or Tablet executable. The launcher opens the
+game via Steam, so Steam may ask you to choose a DirectX version.
+
+OPTIONAL STEAM CHOOSER
+The desktop shortcut opens the chooser every time. If Steam is already
+running during setup, setup leaves Steam settings alone. If you already
+connected Steam Play, the existing setting stays in place. Otherwise,
+normal Steam launches use the active pack, which defaults to Ultimate.
+
+When Steam is closed during setup, the default checkbox connects the
+chooser to Steam Play and Steam shortcuts for one eligible account.
+Untick it if you prefer the chooser only in Start and on your desktop.
+
+To connect later, next time Steam is closed open Civilization 5 Ultimate
+from Start and choose Steam & shortcuts > Connect Steam. You can do this
+without reinstalling. Only Civ V's launch option changes. A custom
+launch option or multiple matching accounts will prevent automatic
+connection. No game executables are replaced.
+
+If there are custom options or multiple matching profiles, use the desktop
+shortcut. For manual connection open Steam & shortcuts in the chooser,
+expand Manual Steam setup, copy the option, close the chooser, then go to Civilization V > Properties
+> General > Launch Options in Steam. Save any old text first. Use the
+copied line by itself, including both quotes and %command%.
+
+STANDARD IS TEMPORARY
+The launcher moves the verified pack outside Assets to
+Civ5PackBackups\Ultimate.off for one session. Leave the launcher process
+running until Civ V exits. The setup does not change other DLC or saves
+during a switch. Allow the game to close fully before starting it again.
+If Steam never starts the game, allow about 30 seconds for the request to
+expire. A very late Steam start may offer the chooser again.
+
+STEAM AND DIRECT SHORTCUTS
+Steam Play and Steam-based links use the chooser when connected. If Play
+Civ V.exe is missing or the chooser cannot open, Steam Start.exe tries to
+start the verified Ultimate pack. A damaged or missing registered pack
+needs repair. After a confirmed uninstall, Steam starts Standard.
+A direct link outside the managed folders skips these checks. It uses whichever
+files are active, normally Ultimate. After a power cut or forced launcher
+exit, open the desktop chooser or rerun setup before multiplayer. Check
+for "Ultimate is active". If Steam Start.exe itself is missing, rerun setup
+or clear the added Civ V Launch Options line before starting Steam Play.
+Pin Play Civ V.exe to the taskbar if a direct pin skips the chooser.
+
+UNINSTALL ULTIMATE
+Open the chooser and select Uninstall Ultimate. Confirm once. The launcher
+returns each unchanged shortcut to its original format and contents and
+removes its dedicated Start and desktop links if they still match.
+The installer also restores shortcuts when you choose Remove pack or
+Restore previous setup. Saved games, other DLC, maps and existing logs
+remain. A copy of the removed pack stays under Civ5PackBackups.
+
+If the original name is taken, uninstall keeps the new file. Recovery copies
+are kept in %LOCALAPPDATA%\Civ V Ultimate\Desktop shortcuts under folders
+specific to your game and each shortcut folder. Each link.json records the original
+name. Copy its original.bak to a free location with the original name
+and extension if you need it. Keep other files intact.
+
+Steam's own Play button is separate. With Steam closed, uninstall clears
+the exact Steam Start.exe launch option if present. If Steam was running,
+the installed Steam entry will launch Standard after uninstall. Clear the
+Ultimate launch option before deleting the launcher files yourself.
+
+FIRST LIVE CHECK
+With Steam open and Civ V closed, run setup and search Start for
+Civilization 5 Ultimate. Check the chooser opens from both Start and
+the desktop. Choose Ultimate and check the startup art and gold menu
+logo. Exit, launch Standard and check for the original art. Exit and
+check that Ultimate is active again. On a test installation, uninstall Ultimate and verify the
+original shortcuts return and start Civ V.
+The local launcher cannot verify the other players' files.
+
+INCLUDED IN THIS BUILD
+01. DLL - Various Mod Components (v92)
+02. Civilization IV Diplomatic Features (v11)
+03. Convenient start (v2)
+04. Extended City Radius (v1)
+05. More Luxuries (v155)
+06. Strategic Buildings Pack (v2)
+07. Abandon City (v1)
+08. Arms Trading (v1)
+09. Emergency Powers (v1)
+10. Forced March (v3)
+11. Fortress Borders (v3)
+12. Frontier Development (v1)
+13. Military Reserves (v1)
+14. Scorched Earth (v2)
+15. Starting Gold (v2)
+16. Territorial Expansion (v1)
+17. War Economy (v1)
+18. Unique Policy Buildings (v4)
+19. Units - Colonists and Pioneers (v2)
+20. Units - Starting Scout (v1)

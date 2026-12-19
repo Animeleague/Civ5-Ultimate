@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="54f91f4e-20b1-5941-9b9d-d4f466548b16" version="1">
+ <Properties><Name>Frontline commanders</Name><Teaser>Generals and Admirals earned through combat appear near the fighting.</Teaser><Description>Generals and Admirals earned through combat appear near the fighting.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="CBD8427EA7F1F1F4508BE8CA0167BF6F">CB_54f91f4e.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_54f91f4e.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

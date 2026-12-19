@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="242b79f2-434a-5f98-9456-839b4e15970e" version="1">
+ <Properties><Name>Fishing markets</Name><Teaser>Lighthouses add one gold to worked sea resources.</Teaser><Description>Lighthouses add one gold to worked sea resources.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="F2D30212652186FB300EB446A6E2778F">CB_242b79f2.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_242b79f2.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

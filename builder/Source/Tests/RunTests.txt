@@ -1,0 +1,12 @@
+Lua 5.1 tests for the three additions
+
+Find the scripts under builder/Recommended/Civ5 Ultimate. Run
+from this Tests directory, replacing each quoted filename with its full
+path to the Lua file.
+
+lua ArmsTrading.lua "C5UArms.lua"
+lua ForcedMarch.lua "C5UForcedMarch.lua"
+lua RunFrontier.lua "C5UFrontier.lua"
+
+These are simulated events. Test the installed pack in a new game before
+using it for a campaign. See the three test notes under studio.

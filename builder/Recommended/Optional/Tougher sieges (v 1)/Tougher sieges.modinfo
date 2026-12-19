@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="ac4f445c-d0fd-5773-ab5c-25ce8829f177" version="1">
+ <Properties><Name>Tougher sieges</Name><Teaser>Give cities 250 base hit points instead of 200.</Teaser><Description>Give cities 250 base hit points instead of 200.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="523B9DDC8AC5E9946D887127DE38AE94">CB_ac4f445c.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_ac4f445c.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

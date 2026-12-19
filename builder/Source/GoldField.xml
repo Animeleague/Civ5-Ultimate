@@ -1,0 +1,9 @@
+<Box Anchor="L,T" Offset="20,0" Size="375,36" Color="0,0,0,0" ID="C5UGoldRow" ToolTip="Extra gold for every major civilisation. Enter 0 for none. Default 500.">
+  <Label Anchor="L,C" Offset="0,0" String="Starting Gold" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+  <Box Anchor="L,C" Offset="160,0" Size="88,28" Color="218,191,125,255">
+    <Box Anchor="C,C" Size="86,26" Color="10,22,30,255">
+      <EditBox Size="76,22" Anchor="C,C" ID="C5UGoldEdit" Font="TwCenMT20" NumberInput="1" MaxLength="5" CallOnChar="1" />
+    </Box>
+  </Box>
+  <Label Anchor="L,C" Offset="260,0" String="0 = Off" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+</Box>

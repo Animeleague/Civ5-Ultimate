@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="8ee64edf-ba3f-5c92-a059-95767f4424d8" version="1">
+ <Properties><Name>National wonder exemptions</Name><Teaser>Ignore cities being razed when checking empire-wide building requirements.</Teaser><Description>Ignore cities being razed when checking empire-wide building requirements.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="8D0AA73D5CDB83842F8A8324BE447623">CB_8ee64edf.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_8ee64edf.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="40aa1e1a-0b05-4e70-a329-db15afc0219c" version="2">
+  <Properties>
+    <Name>Ultimate - Starting Gold</Name>
+    <Description>Set extra starting gold for major civilisations (default 500). Capital Grant 2.5 adds the chosen bonus to the normal treasury when the first city is founded in any starting era. Enter 0 for none.</Description>
+    <Teaser>Starting Gold</Teaser>
+    <Authors>Civ V Ultimate</Authors>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies/><References/><Blocks/>
+  <Files>
+    <File import="0" md5="379A7896917C9381FC0FB127490D9566">UltimateGoldOptions.xml</File>
+    <File import="0" md5="FEA6A4500574B2D64880385D16220474">UltimateStartingGold.lua</File>
+  </Files>
+  <Actions><OnModActivated>
+    <UpdateDatabase>UltimateGoldOptions.xml</UpdateDatabase>
+  </OnModActivated></Actions>
+  <EntryPoints>
+    <EntryPoint type="InGameUIAddin" file="UltimateStartingGold.lua">
+      <Name>Starting Gold</Name>
+      <Description>Grant the chosen amount upon founding the first city.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

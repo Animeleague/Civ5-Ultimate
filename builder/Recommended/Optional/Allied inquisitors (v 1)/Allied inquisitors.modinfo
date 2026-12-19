@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="3ea58ff8-ff84-5721-bd64-730ec7139858" version="1">
+ <Properties><Name>Allied inquisitors</Name><Teaser>Protect an allied city-state from conversion with a nearby inquisitor.</Teaser><Description>Protect an allied city-state from conversion with a nearby inquisitor.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="5A66728C6E27F672ED19436B3498ECA8">CB_3ea58ff8.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_3ea58ff8.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

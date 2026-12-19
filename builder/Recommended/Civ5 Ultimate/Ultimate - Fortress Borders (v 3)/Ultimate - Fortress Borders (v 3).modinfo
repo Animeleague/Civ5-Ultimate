@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="4176b8da-08c1-4a66-8181-b017d2b1c748" version="3">
+  <Properties>
+    <Name>Ultimate - Fortress Borders</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Description>Look for the red pennant on the gold watchtower. After Mathematics, Workers build Frontier Outposts on neutral land 4+ tiles from cities. Garrison to hold up to seven tiles. Rivals can settle two tiles away without removing your outpost or its borders. 5 gold per turn. Requires DLL - Various Mod Components v92.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies>
+    <Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="999" title="DLL - Various Mod Components" />
+  </Dependencies>
+  <Files>
+    <File import="1" md5="71A3A41AB6F12375B38F471C035D3DA0">C5UOutpostIcon32.dds</File>
+    <File import="1" md5="1EFCE60196101B84826800E417FD714E">C5UOutpostIcon45.dds</File>
+    <File import="1" md5="11E1BC0A65000FF40203E770BDC01ED3">C5UOutpostIcon48.dds</File>
+    <File import="1" md5="AC2F23A2C8272DDA27B5B9AC9C648E58">C5UOutpostIcon64.dds</File>
+    <File import="1" md5="60C6E8200387BAAB59D612F35B0E8E22">C5UOutpostIcon80.dds</File>
+    <File import="1" md5="77EECA9051A25CB2C4CF33334FE03048">C5UOutpostIcon128.dds</File>
+    <File import="1" md5="6C135281ECFBA569860A9960EADB7193">C5UOutpostIcon256.dds</File>
+    <File import="0" md5="4B4613BE5F466D203702C400BD84A0BE">C5UFrontier.lua</File>
+    <File import="0" md5="F75D32D6130BD862252A5A6F20C5EB61">C5UOutposts.xml</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>C5UOutposts.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="InGameUIAddin" file="C5UFrontier.lua">
+      <Name>Frontier Outposts</Name>
+      <Description>Garrisons, capture and abandonment</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

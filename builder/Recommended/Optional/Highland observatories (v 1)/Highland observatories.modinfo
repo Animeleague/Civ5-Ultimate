@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="3f6400bb-9703-5a18-9bdc-246b97ad3b58" version="1">
+ <Properties><Name>Highland observatories</Name><Teaser>Allow Observatories within two tiles of a mountain.</Teaser><Description>Allow Observatories within two tiles of a mountain.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="9EB0E7A4DA83FD9243549A640D3A9B0B">CB_3f6400bb.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_3f6400bb.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

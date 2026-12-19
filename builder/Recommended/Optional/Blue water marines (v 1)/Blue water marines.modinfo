@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="ae93a00c-8d08-527a-9709-2bdaf242486d" version="1">
+ <Properties><Name>Blue water marines</Name><Teaser>Give Marines 75 strength and three moves.</Teaser><Description>Give Marines 75 strength and three moves.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="3B34B1EA89C25128DA59F823B925264A">CB_ae93a00c.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_ae93a00c.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

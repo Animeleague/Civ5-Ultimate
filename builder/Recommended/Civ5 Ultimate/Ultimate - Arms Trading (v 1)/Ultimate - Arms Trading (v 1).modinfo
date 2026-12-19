@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="cca8be32-dce6-4dec-ba4f-87b80a7e52f1" version="1">
+  <Properties>
+    <Name>Ultimate - Arms Trading</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Sell individual units to other human civilisations for gold.</Teaser>
+    <Description>Deliver a land or naval combat unit to a friendly human player's territory. Open Additional Actions, choose the gold coin and set your price. Start with your capital's purchase cost, or ask a premium for technology the buyer has yet to unlock.[NEWLINE][NEWLINE]The buyer can accept or decline via the envelope in Additional Actions. On acceptance, the unit stays on its tile and ends its move. The seller receives the agreed gold with no transfer fee. Each seller may have one open offer. It expires at the start of their next turn.[NEWLINE][NEWLINE]Multiplayer and hotseat test 1. Requires DLL - Various Mod Components v92.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer><SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="FE6FD2234847CF0CE03DC47D252B4C03">C5UArms.lua</File>
+    <File import="1" md5="9301DA19217467FBA5D30BD6DF941637">C5UArms.xml</File>
+    <File import="1" md5="5E6EBCD82985E2660295669CFF9107D8">C5UOffer45.dds</File>
+    <File import="1" md5="C0C7E6CE5BAE8657EC4F2F3F46663BEB">C5UOffer64.dds</File>
+    <File import="0" md5="8396C0C7BD6C84D599614C6C7786F5FD">C5UOrders.sql</File>
+    <File import="1" md5="31E06879DCE95FC9C8E8307C1A5BE2AA">C5USell45.dds</File>
+    <File import="1" md5="8E19F688E3C1871254809B0AE3586996">C5USell64.dds</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5UOrders.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UArms.lua"><Name>Arms Trading</Name><Description>Offer and purchase units</Description></EntryPoint></EntryPoints>
+</Mod>

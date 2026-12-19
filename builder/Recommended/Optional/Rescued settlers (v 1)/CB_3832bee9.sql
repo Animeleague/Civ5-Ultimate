@@ -1,0 +1,1 @@
+UPDATE CustomModOptions SET Value=1 WHERE Name IN ('GLOBAL_GRATEFUL_SETTLERS');

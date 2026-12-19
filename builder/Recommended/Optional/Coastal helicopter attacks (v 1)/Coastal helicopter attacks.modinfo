@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="9698bc0c-79ca-5a4a-bdba-1a7f6d69d45b" version="1">
+ <Properties><Name>Coastal helicopter attacks</Name><Teaser>Allow hovering units to attack shipping along the coast.</Teaser><Description>Allow hovering units to attack shipping along the coast.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="6B0CC3838A1E73BD05D4B47DAFF32627">CB_9698bc0c.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_9698bc0c.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Civ5 Builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23153547' d='M20 0 38 10V30L20 40 2 30V10Z'/%3E%3Cpath fill='none' stroke='%23f8cd80' stroke-width='4' d='M11 11 20 30 29 11'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--gold:#ffda8b;--muted:#b9cecb;--line:#acbca93d;--foil:#b89450;--mint:#92e0bd;--book:Georgia,'Times New Roman',serif;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:#fff5df;color-scheme:dark;background:#031014}
+body{margin:0;min-height:100vh;display:grid;align-items:center;justify-items:center;padding:clamp(6px,2vh,26px) clamp(5px,2vw,34px);background:radial-gradient(ellipse at 45% 20%,#113a42,#020b0e 78%)}
+main,dialog{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% -15%,#15515b70,transparent 62%),linear-gradient(145deg,#092832,#03161c 76%);color:#fff5df;box-shadow:0 18px 42px #0006}
+main{width:min(100%,1160px);min-width:0;padding:30px 41px 32px}
+.frame{position:absolute;pointer-events:none;inset:6px;border:1px solid #d8ac58;box-shadow:inset 0 0 0 3px #06191b,inset 0 0 0 4px #97703b;z-index:-1}
+.frame svg{position:absolute;height:35px;width:35px;color:#e9bd65;stroke-linecap:square;stroke-linejoin:miter;stroke-width:1.3}
+.frame svg:nth-child(1){top:4px;left:4px}.frame svg:nth-child(2){top:4px;right:4px;transform:scaleX(-1)}.frame svg:nth-child(3){bottom:4px;left:4px;transform:scaleY(-1)}.frame svg:nth-child(4){bottom:4px;right:4px;transform:rotate(180deg)}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+
+header,.over,.row,button,.actions,.path,.mod,.mod label,.status,.flex,footer,.meta{display:flex;align-items:center;gap:10px}
+.row,header,footer{justify-content:space-between}
+header{border-bottom:1px solid #b394576b;padding-bottom:17px;margin-bottom:21px}
+.over,.caps,.field{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:600}
+.wing{width:39px;height:15px;stroke-width:1.4}
+h1,h2,p{margin:0}h1,h2,.primary,#editionPreview{font:normal 36px/1.13 var(--book)}
+h1{margin-top:7px}h2{font-size:25px}
+button,input{background:none;border:0;color:inherit;font:inherit;min-width:0}
+button{cursor:pointer;justify-content:center;font-size:14px;color:var(--gold);padding:4px 0;gap:7px}
+button:disabled{cursor:default;opacity:.52}button:enabled:hover{color:#ffefc6;filter:brightness(1.15)}
+button:focus-visible,input:focus-visible,#list:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.outline{border:1px solid #b5965f9e;padding:9px 15px}
+.actions{gap:21px}.grid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:clamp(18px,2.7vw,36px)}
+#left,#right{display:flex;flex-direction:column;min-width:0}
+#right{border-left:1px solid #b3945755;padding-left:clamp(18px,2.7vw,36px)}
+#count{font-size:14px;color:var(--mint)}
+.path{border:1px solid #a68b53;background:#021419c9;gap:0;height:41px}
+.path>svg{margin-left:11px;color:var(--gold);width:18px}
+.path:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px #e6bb6f}
+.path input{width:100%;height:100%;padding:0 10px;font-size:14px;color:#f8f5e8;outline:0}
+.path input:not(:focus){text-overflow:ellipsis}#game,#input,#out{font-size:12.5px}
+.path input::placeholder{color:#b5c8c8}
+.path button{border-left:1px solid #a68b53;background:linear-gradient(#173d43,#0d2a2e);padding:0 13px;height:100%;flex-shrink:0}
+#left .catalogue>.path{margin:14px 0 10px}.tools{min-height:34px;margin-bottom:5px}.tools button{font-size:13px}.tools svg{width:16px}
+
+#chooseUltimate[aria-pressed="true"]{color:var(--mint);box-shadow:inset 0 -2px currentColor}
+#list{flex:1;min-height:0;overflow:auto;max-height:clamp(236px,calc(100vh - 360px),460px);scrollbar-width:thin;scrollbar-color:#bc995d #021419;border-block:1px solid var(--line)}
+.mod{gap:0;min-height:clamp(36px,5.1vh,47px);padding:0 4px 0 8px}
+.mod+.mod{border-top:1px solid var(--line)}
+.mod label{flex:1;align-self:stretch;min-width:0;cursor:pointer;padding:7px 0;gap:13px;overflow-wrap:anywhere}
+.mod label div{min-width:0}
+.dllBadge{color:var(--gold);font-weight:700;font-size:12px;white-space:nowrap;letter-spacing:.045em}
+#dllWarning,#dllInfo,#modWarning{font-size:13px;line-height:1.5;color:var(--gold);margin:8px 0;overflow-wrap:anywhere}
+#dllWarning{border-left:3px solid var(--gold);background:#ffc9510b;padding:7px 10px}
+#dllWarning.conflict{color:#ffbeae;border-color:#ff8e78;background:#401f1b}
+.mod.conflict .dllBadge{color:#ff9887}
+.mod input{margin:0;appearance:none;width:17px;height:17px;flex:none;border:1px solid #b79759;background:#001413;cursor:pointer}
+.mod input:checked{background:linear-gradient(125deg,#ffeab1,#d8a64f);border-color:#ffdb87}
+.mod input:checked:after{content:'';display:block;width:5px;height:10px;border:solid #18251f;border-width:0 2px 2px 0;margin:0 auto;transform:rotate(43deg)}
+.mod:has(:checked){background:linear-gradient(90deg,#99803826,transparent);color:#ffe4a7}
+.mod:has(input:disabled) label,.mod input:disabled{cursor:default}
+.mod:has(input:enabled):hover{background:#d9ae531c}
+.mod small{display:block;color:#ffbd96;font:13px/1.4 'Segoe UI',Arial,sans-serif}
+.mod .ver{margin-left:auto;white-space:nowrap;font:13px 'Segoe UI',Arial,sans-serif;color:var(--muted)}
+.mod button{padding:6px;color:#99bab9;margin-left:11px}.mod button svg{width:17px}
+#hbText[hidden]+#exportOption,#helpBox:has([data-hb="licences"][aria-pressed="true"]) #exportOption{display:none}
+#helpBox #switchMode{margin-top:12px;color:var(--gold)}
+.banner{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:end;min-height:clamp(112px,17vh,159px);padding:20px 19px 15px;width:100%;text-align:left;border:1px solid #c8a368ad;background:linear-gradient(90deg,#021417c9,#061c2140 67%,transparent),linear-gradient(0deg,#011517ed,transparent 80%),url(/cover.png) 50% 48% / 107% auto;gap:5px;text-shadow:0 2px 6px #000}
+#editionPreview{color:#fff3d5;font-size:28px;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+.banner .expand{position:absolute;top:9px;right:9px;background:#021719cc;border:1px solid #ab9561;display:flex;padding:6px}
+#right .row,.field{margin:15px 0 7px}.row .field{margin:0}
+#length{font-size:12px}.optional{letter-spacing:0;color:var(--muted);text-transform:none;font-size:13px;font-weight:400}
+#state{margin-top:auto;padding:19px 0 10px;color:var(--mint);font-size:14px}
+#state:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+#state.idle{color:var(--muted)}.hint{margin-top:10px}
+.primary{background:linear-gradient(105deg,#c68e40,#f4ce80 24%,#ffe2a0 54%,#d7a34d);color:#1e2118;border:1px solid #ffe4a3;box-shadow:0 4px 16px #0005,inset 0 0 0 3px #edca82,inset 0 0 0 4px #91672e;gap:16px;font-size:21px;min-height:49px;padding:9px}
+.primary:enabled:hover{color:#231708}#clear{margin-top:12px}
+#guide,#result,.errorbox{border:1px solid #b89f63;padding:12px;font-size:14px;margin-bottom:12px;overflow-wrap:anywhere;background:#ffc9510c}
+.errorbox{color:#ffccb2;background:#401f1b}#result{margin:0;border-color:#74ae99}#result.warn{border-color:#dab272}
+#result small,#result code{display:block;margin-top:6px}#result{margin-top:12px}#result .buttons{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+#result .buttons button{font-size:13px;flex:1;white-space:nowrap;padding:8px}
+#file{text-decoration:underline;text-underline-offset:3px;text-align:left;overflow-wrap:anywhere}
+#feedback{font-size:13px;color:var(--mint)}#feedback:not(:empty){margin:6px 0}
+#folderText{width:100%;padding:6px 8px;border:1px solid #a68b53;background:#021419c9;font-size:12.5px}
+#result summary{cursor:pointer}#result code{font-size:12px}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid #b394576b;flex-wrap:wrap;font-size:12px}
+footer svg{width:15px}
+footer a{color:var(--gold);text-decoration:none;font-size:13px;padding:4px 0}
+footer a:hover,footer a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+dialog{border:1px solid var(--foil);width:min(94vw,600px);padding:26px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#010a0ddd;backdrop-filter:blur(4px)}
+dialog h2{color:var(--gold);overflow-wrap:anywhere}dialog p,dialog li{margin-top:13px}dialog ol{padding-left:18px}dialog .row{margin-bottom:12px}
+#description{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;max-height:52vh;overflow:auto;padding-right:10px}
+#shortText{color:#fee2a7}#boxArt{padding:0;width:min(90vw,62vh);overflow:hidden;border:none}
+.art{position:relative;container-type:inline-size}.art img{display:block;width:100%}
+#edition{position:absolute;display:flex;align-items:center;justify-content:center;top:22.5%;min-height:3.8%;padding:.2em 3%;inset-inline:4%;background:linear-gradient(90deg,#02192100,#031c24 8%,#031b23 92%,#031b2300);font:normal 3.1cqw/1.25 var(--book);text-align:center;color:#ffe5ae;text-shadow:0 2px 4px #000;letter-spacing:.21em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
+#edition.long{font-size:2.8cqw;letter-spacing:.1em;background:#041a20f7;border-bottom:1px solid #d9ad6088}
+#edition.standard{clip-path:inset(50%)}
+#edition:not(.standard){color:#ffe8ac;box-shadow:0 1px 0 #a9844980;top:28.05cqw;min-height:4.5cqw;padding-block:.12em;letter-spacing:.2em}
+#edition.long{letter-spacing:.09em}
+#edition:not(.standard,.long):before,#edition:not(.standard,.long):after{content:"";height:1px;width:8%;background:#caa052;margin-inline:3%;flex-shrink:0}
+#boxArt button{padding:10px;width:100%}
+#quitPage{text-align:center}
+@media(max-height:800px) and (min-width:881px){
+main{padding:24px 36px 23px}header{padding-bottom:11px;margin-bottom:15px}h1{font-size:31px;margin-top:4px}
+h2{font-size:23px}.banner{min-height:108px}.mod{font-size:14px;min-height:36px}.mod label{padding:5px 0}
+#list{max-height:clamp(216px,calc(100vh - 328px),380px)}
+#right .row,.field{margin:11px 0 5px}.row .field{margin:0}
+#state{padding:12px 0 7px}.path{height:37px}.primary{min-height:44px;font-size:19px}.hint{margin-top:7px}
+footer{margin-top:14px;padding-top:10px}
+}
+@media(max-width:880px){
+main{padding:30px}header{flex-wrap:wrap}.grid{grid-template-columns:minmax(0,1fr);gap:20px}#right{border:0;padding:0}.actions{gap:15px}
+#list{flex:auto;max-height:340px}#right .banner{min-height:145px}
+}
+@media(max-width:580px){
+main{padding:26px 20px}h1{font-size:30px}h2{font-size:21px}.over,.caps,.field{font-size:10px;letter-spacing:.09em}.wing{width:28px}
+.actions{width:100%;justify-content:space-between}.outline{padding:5px 9px}.tools{flex-wrap:wrap}.tools button{font-size:12px}.tools{gap:5px;margin-left:0;padding-left:0;border:none}
+.mod{font-size:14px;padding:0}.mod label{gap:8px}.mod button{margin-left:4px}.row{flex-wrap:wrap}.path input{font-size:13px}.path button{padding:0 8px;font-size:13px}.banner{padding:14px}#editionPreview{font-size:24px}dialog{padding:16px}
+}
+.syncPref,.syncPref label{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;color:var(--gold);font:13px 'Segoe UI',Arial,sans-serif;margin:0;letter-spacing:0;text-transform:none}
+.syncPref{margin:11px 0}.syncPref label{cursor:pointer;color:inherit}.syncPref input{width:16px;height:16px;appearance:auto;accent-color:#e9c780;margin:0}
+/* Keep the approved artwork clear of extra text on the full release. */
+#edition.standard{display:none}
+#edition:not(.standard){top:27.95cqw;min-height:4cqw;inset-inline:4%;background:linear-gradient(90deg,transparent,#04222b 7%,#04222b 93%,transparent);padding-block:0;box-shadow:none;line-height:1.18}
+.art.custom:before{content:"Multiplayer pack";position:absolute;top:111cqw;left:2%;width:96%;height:5.5cqw;display:grid;place-items:center;background:#031b22;color:#ffe5ae;font:normal 2.5cqw var(--book);letter-spacing:.14em;text-transform:uppercase}
+.subnote{display:block;color:var(--muted);font:13px/1.45 "Segoe UI",sans-serif}
+#modVersion{overflow-wrap:anywhere}#loadNote{color:#a3e9d6;overflow-wrap:anywhere}
+#loadNote:empty{display:none}
+#diag{color:#ffce98;font-size:13px;overflow:auto;max-height:122px;margin-bottom:6px}
+#diag div,#codes{white-space:pre-wrap;overflow-wrap:anywhere}
+#codes{max-height:120px;overflow:auto;color:#a3e9d6;font:14px/1.5 Consolas,monospace}
+.tools{flex-wrap:wrap;gap:5px 14px}.tools button{min-height:28px}
+#find,#mapFind{background:#001517;border:1px solid #396163;color:#fff;min-width:0;width:100%;height:32px;padding:6px 10px;margin:3px 0 8px}
+#importBox .row{flex-wrap:wrap}#importBox .path{margin:15px 0}
+.mod .src{font-size:11px;letter-spacing:.6px;color:#a3e9d6;margin-right:6px}
+#list{min-height:180px;max-height:clamp(200px,calc(100vh - 410px),440px)}
+#left .tools button:first-child{color:#a3e9d6}
+@media(max-width:830px){.actions{flex-wrap:wrap}}
+#intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1;gap:14px;border-block:1px solid var(--line);padding:22px 3px}
+#intro p{max-width:46ch;font:15px/1.55 'Segoe UI',sans-serif;color:var(--muted)}
+#intro h2{font-size:25px;line-height:1.2}
+#intro .flex{flex-wrap:wrap}
+#intro .lead{background:#143e40;color:#bcf4dd;border:1px solid #6baf9a;padding:9px 16px}
+#intro .recommend{border-top:1px solid var(--line);width:100%;margin-top:6px;padding-top:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#intro .recommend .caps{font-size:10px}
+#intro .recommend h3{font:22px var(--book);margin:5px 0 0}
+#intro .recommend span{color:var(--muted);font:14px 'Segoe UI',sans-serif;margin-left:6px}
+#intro .recommend button{white-space:nowrap}
+#preview{gap:5px;text-shadow:0 2px 6px #001216}
+#preview small{font-size:13px;color:#fcf0d6;line-height:1.3;text-wrap:balance}
+#preview.unnamed #editionPreview{font-size:clamp(21px,2vw,26px)}
+#preview:before{position:absolute;content:"";inset:0;z-index:0;background:linear-gradient(0deg,#021619e6,transparent 89%);pointer-events:none}
+#preview>span:not(.expand),#preview small{position:relative}
+#boxArt p{margin:9px 8px 0;text-align:center;color:var(--gold);font-size:13px}
+#intro[hidden],#list[hidden]{display:none}
+#left #viewAll{font-size:14px;color:#abe4ce;text-align:left}
+#list .group,#mapList .group{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 8px;border-block:1px solid #81734d;color:#f9d98d;background:#103235;font:600 13px/1.4 "Segoe UI",sans-serif}
+.group small{font:12px "Segoe UI",sans-serif;color:#f7e9c5}
+#discoverBox{width:min(710px,94vw);max-height:90vh;overflow:auto}
+#discoverTabs{gap:18px;flex-wrap:wrap;margin:18px 0 10px}
+#discoverTabs button{padding:4px 0;border-bottom:2px solid transparent}
+#discoverTabs button[aria-pressed=true]{color:#a5efcf;border-color:#a5efcf}
+#externalNote{font:14px/1.45 "Segoe UI",sans-serif;color:#c7d9d6}
+#externalQuery{width:100%;margin:8px 0}
+#externalList{height:clamp(135px,42vh,465px);overflow-y:auto}
+#externalList a{display:block;position:relative;padding:12px 30px 12px 6px;font-size:15px;border-bottom:1px solid var(--line);color:#ffedb7;text-decoration:none;overflow-wrap:anywhere}
+#externalList a:hover,#externalList a:focus{background:#194246}
+#externalList small{margin-top:4px;display:block;color:#adcac7;font-size:13px}
+#externalList a:after{content:"↗";position:absolute;right:10px;top:16px}
+.catalogue{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
+#switchRow{flex-wrap:wrap;gap:6px}
+.switch{display:flex;border:1px solid #ac8b4e;background:#03171c;padding:3px;gap:3px}
+.switch button{font:18px var(--book);min-width:108px;gap:8px;color:#f6dca5;padding:6px 13px}
+.switch button[aria-pressed="true"]{background:linear-gradient(100deg,#e4b35e,#ffe4a5 55%,#dfad57);color:#192725;box-shadow:inset 0 0 0 1px #ffe5b1}
+.switch button[aria-pressed="false"]:hover{background:#164247}
+.switch button small{font:600 12px 'Segoe UI',sans-serif;background:#aadcd91a;padding:1px 6px;border-radius:12px;color:var(--mint)}
+.switch button[aria-pressed="true"] small{background:#47381c21;color:#283328}
+#mapCount{color:var(--mint);font-size:14px}
+#mapError,#importNote{font-size:13px;overflow-wrap:anywhere;color:#ffbd96}
+#importNote{color:var(--mint)}
+#mapList,#list{flex:1;min-height:200px;max-height:clamp(206px,calc(100vh - 395px),484px);overflow:auto;scrollbar-color:#bc995d #021419;scrollbar-width:thin;border-block:1px solid var(--line)}
+#toggleGroup,#mapList .group button{font:13px 'Segoe UI',Arial,sans-serif;padding:0}
+#mapList .group{overflow-wrap:anywhere}
+#mapList .group small{margin-left:auto}
+#toggleGroup{margin-left:auto;order:2;padding-left:10px;border-left:1px solid #bbac7966}
+#group1 small{margin-left:1px}
+#group1{justify-content:flex-start!important;column-gap:9px!important}
+#mapList .group button{padding-left:10px;border-left:1px solid #bbac7966;margin-left:6px}
+#review{width:100%;min-height:42px;padding:7px 12px;margin:0 0 9px;background:linear-gradient(#154448,#0c3035);border:1px solid #c5a363;color:var(--gold);font:normal 18px/1.2 var(--book);gap:9px}
+#review:enabled:hover{border-color:#ffe3a6;color:#ffedc1}
+#review:enabled:active{background:#0b292d}
+#checkResult{color:var(--mint);font-size:13px;margin-bottom:9px}
+@media(max-height:800px) and (min-width:881px){#review{min-height:38px;font-size:17px;margin-bottom:7px}#state{padding-top:4px}}
+#checkResult:empty{display:none}
+#mapList .mod .ver{flex-shrink:0}
+.mapFilter{display:flex;align-items:center;gap:10px;margin:3px 0 8px}
+.mapFilter #mapFind{flex:1;margin:0}
+.mapFilter button{font-size:13px;white-space:nowrap;padding:5px 8px}
+#mapAll{border:1px solid var(--foil);background:#dfb65310}
+@media(max-width:580px){.mapFilter{gap:6px}.mapFilter button{padding:5px 4px;font-size:12px}}
+#suggestMaps[aria-pressed=true]{color:var(--mint);box-shadow:inset 0 -2px currentColor}
+@media(max-width:880px){#list,#mapList{flex:auto;max-height:342px}}
+@media(max-width:580px){.switch button{min-width:90px;font-size:16px;padding:6px 8px}#switchRow .flex{font-size:13px}}
+.mandatory label,.mandatory input{cursor:default}
+.mandatory input:disabled{opacity:1;cursor:default}
+.requiredTag{display:inline-block;margin-left:9px;color:var(--mint);font:12px 'Segoe UI',sans-serif}
+#browseOnline{padding:10px 18px;gap:9px;background:linear-gradient(105deg,#d7a753,#ffe3a2 55%,#e5b761);color:#112529;font-weight:650;font-size:15px;border:1px solid #ffe19d;box-shadow:inset 0 0 0 3px #f1cf842b,inset 0 0 0 4px #72511e66}
+#browseOnline:hover{color:#031619;filter:brightness(1.09)}
+#browseOnline svg{stroke-width:2;stroke-linecap:round}
+#mapInfo{width:min(94vw,535px);overflow-wrap:anywhere}
+#mapBlurb{line-height:1.6}
+#mapFacts{margin:18px 0 0;font-size:14px}
+#mapFacts>div{display:grid;grid-template-columns: minmax(82px,27%) 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+#mapFacts dt{color:var(--muted)}#mapFacts dd{margin:0}#mapFacts .code{color:var(--mint);font-family:monospace;letter-spacing:.06em}
+#mapList .mod button{margin-left:0;flex-shrink:0}
+#mapList .mod button:hover{color:var(--gold)}
+@media(max-width:580px){#browseOnline{padding:8px 12px;font-size:14px}.actions{gap:8px}}
+.sourceLinks{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:17px;font-size:14px}
+.sourceLinks:empty{display:none}.sourceLinks a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.sourceLinks a:first-child{color:var(--gold)}.sourceLinks a:hover{color:white}
+#coast{display:block;width:min(100%,306px);height:auto;margin:14px auto;border:1px solid #a88c52}
+#mapInfo{max-height:92vh}
+</style>
+<main>
+<div class="frame" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg><svg viewBox="0 0 36 36"><path d="M0 35V24H6V13H13V6H24V0H35 M0 18H5V5H18 M0 9H2V2H9"/></svg></div>
+<header><div><div class="over"><svg class="wing" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 2H27L39 14H9 M1 6H25L29 10H5"/></svg> Multiplayer mod packs</div><h1>Ultimate Civ5 Builder</h1></div>
+<div class="actions"><button id="browseOnline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Find More Mods</button><button class="outline" id="quit"><i data-icon="power"></i>Exit panel</button></div></header>
+<div class="errorbox" role="alert" id="error" hidden></div>
+<div class="grid"><section id="left">
+<div class="row" id="switchRow">
+<div class="switch" role="group" aria-label="Choose catalogue">
+<button id="modsTab" aria-pressed="true" aria-controls="modPanel" aria-label="Mods"><i data-icon="box"></i>Mods<small id="modBadge">0</small></button>
+<button id="maps" aria-pressed="false" aria-controls="mapPanel" aria-label="Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Maps<small id="mapBadge">0</small></button>
+</div>
+<div class="flex"><span id="count" aria-live="polite"></span><span id="mapCount" aria-live="polite" hidden></span><button id="fresh" title="Clear optional mods, maps and pack name. The mandatory DLL stays selected.">Start clean</button></div></div>
+<div id="modPanel" class="catalogue" aria-labelledby="modsTab">
+<div class="path"><i data-icon="folder"></i><input aria-label="Mod downloads folder" id="input" placeholder="Choose a mod folder" spellcheck="false"><button data-browse="input">Browse</button></div>
+<div class="flex tools"><button id="import">Import from Steam</button><button id="chooseUltimate">Suggested Mods</button><button id="scan"><i data-icon="refresh"></i>Rescan</button></div>
+<div id="loadNote" class="subnote" role="status"></div>
+<details hidden id="diag"><summary id="issueCount"></summary><div id="issues"></div></details>
+<input id="find" aria-label="Filter mods" type="search" placeholder="Find a mod, feature or folder…" autocomplete="off">
+<div id="dllWarning" role="status" hidden></div><div id="modWarning" role="alert" hidden></div><section id="intro" hidden>
+<h2>Build your own multiplayer pack</h2>
+<p>Import mods you’ve already downloaded through Steam or choose a folder on your PC. You decide what goes into the pack.</p>
+<div class="flex"><button class="lead" id="startImport">Import from Steam</button><button class="outline" id="startBrowse">Choose folder</button><button id="startScan"><i data-icon="refresh"></i>Rescan</button></div>
+<div class="recommend" id="suggest"><div><div class="caps">Recommended pack</div><h3>Civ5 Ultimate <span>20 mods</span></h3></div><button class="outline" id="recommended">Suggested Mods <i data-icon="arrow"></i></button></div>
+<button id="viewAll">Browse all 100 options with just the DLL →</button>
+</section>
+<div id="list" tabindex="0" aria-label="Available mods"></div>
+</div>
+<div id="mapPanel" class="catalogue" aria-labelledby="maps" hidden>
+<div class="path"><i data-icon="folder"></i><input id="mapSource" aria-label="Map source" spellcheck="false" placeholder="Folder or ZIP path"><button id="mapBrowse">Browse</button></div>
+<div class="flex tools"><button id="mapImport" title="Import .Civ5Map, Lua or ZIP files">Import maps</button><input type="file" id="mapFiles" hidden multiple accept=".zip,.Civ5Map,.lua"><button id="suggestMaps">Suggested Maps</button><button id="mapScan"><i data-icon="refresh"></i>Rescan</button></div>
+<div role="status" id="importNote"></div><div id="mapError" role="alert"></div>
+<div class="mapFilter">
+<input id="mapFind" aria-label="Filter maps" type="search" placeholder="Find a map…" autocomplete="off">
+<button id="mapAll" title="Select every map in this folder, including hidden search results">Select all</button>
+<button id="mapNone" title="Deselect every map in this folder, including hidden search results">Deselect all</button>
+</div>
+<div id="mapList" tabindex="0" aria-label="Available maps"></div>
+</div>
+</section>
+<section id="right">
+<button class="banner" id="preview" title="Preview the player cover" aria-label="Preview the player cover"><span class="caps">Player installer</span><span id="editionPreview"></span><small>Custom logos and loading screens coming soon.</small><span class="expand"><i data-icon="zoom"></i></span></button>
+<div class="row"><label class="field" for="dlcName">Pack name <span class="optional">(optional)</span></label><span id="length"></span></div>
+<div class="path"><input id="dlcName" maxlength="48" placeholder="Automatic" autocomplete="off"></div>
+<div class="row" id="liveTools" hidden><span class="field">Live export</span><button id="leaveLive">Back to standard build</button></div>
+<label hidden class="field" for="game" id="gameLabel">Civilization V folder</label>
+<div class="path" id="gamePath" hidden><i data-icon="folder"></i><input id="game" spellcheck="false" placeholder="Choose your game folder"><button data-browse="game" aria-label="Browse for game folder">Browse</button></div>
+<label class="field" for="out">Save builds to</label>
+<div class="path"><i data-icon="folder"></i><input id="out" spellcheck="false" placeholder="Choose an output folder"><button data-browse="out" aria-label="Browse for output folder">Browse</button></div>
+<div class="syncPref"><span>Sync Check included</span><label><input id="loggingDefault" type="checkbox">Logging on by default</label></div>
+<div id="state" class="flex" role="status"></div><div id="checkResult" role="status"></div>
+<div id="guide" hidden></div>
+<button type="button" id="review" aria-describedby="checkResult" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12l3 3 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>Check selection</button>
+<button class="primary" id="build" disabled><span>Build player installer</span><i data-icon="arrow"></i></button>
+<p class="hint" id="liveHint" hidden>Keep this panel open during export. Builder creates a temporary mod and enables logging if needed.</p>
+<button id="clear" hidden>Remove temporary mod</button>
+<div id="result" hidden><div class="caps" id="lastTitle"></div><button id="file" title="Show installer in File Explorer">Civ5-Pack-Setup.exe</button><small><span id="summary"></span></small><div class="buttons"><button id="open" class="outline"><i data-icon="folder"></i>Open build folder</button><button class="outline" id="copy">Copy folder path</button></div>
+<div id="codes"></div><button id="copyCodes">Copy match codes</button><div id="feedback" role="status"></div><input hidden readonly aria-label="Build folder path" id="folderText"><details><summary>File details</summary><code id="location"></code><p>SHA-256</p><code id="sha"></code></details></div>
+</section></div>
+<footer><div class="flex"><i data-icon="lock"></i>Local build &nbsp;·&nbsp; No Workshop connection required</div><div class="flex"><a id="contribute" href="https://github.com/Animeleague/Civ5-Ultimate" target="_blank" rel="noopener noreferrer" title="View the project and submit a pull request">Contribute on GitHub ↗</a><button data-help="report">Bug report ZIP</button><button data-help="about">About &amp; licences</button></div><span>Windows 64-bit &nbsp; / &nbsp; 7.0 · Test 14</span></footer></main>
+<div id="quitPage" hidden><h1>Panel closed</h1><p>You can close this tab.</p></div>
+<div hidden><button type="button" id="switchMode">Live export from Civ V</button></div>
+<dialog id="importBox"><div class="row"><h2>Import from Steam</h2><button data-close>Cancel ×</button></div>
+<p>Subscribe in Steam, then open Mods in Civ V to finish downloading. Close Civ V and scan the installed folder below. Manually installed mods here are included too.</p>
+<div class="path"><input id="importRoot" aria-label="Installed mods folder"><button id="importBrowse">Browse</button></div>
+<p class="subnote">Your current selection stays ticked. Imported mods start unticked. Only combine trusted downloads and check permissions before sharing.</p>
+<div class="row"><button id="resetImport">Remove imported list</button><button class="primary" id="importGo">Scan folder</button></div></dialog>
+<dialog id="boxArt" aria-label="Player cover preview"><div class="art"><img src="/cover.png" alt="Civilization V Ultimate"><div id="edition"></div></div><p>Make it your Ultimate Edition</p><button data-close>Close preview</button></dialog>
+<dialog id="info" aria-labelledby="modName"><div class="row"><div class="over" id="modVersion"></div><button data-close>Close ×</button></div><h2 id="modName"></h2><p id="dllInfo" hidden></p><p id="shortText"></p><p id="description" tabindex="0"></p><nav class="sourceLinks" id="modLinks" aria-label="Mod sources"></nav></dialog>
+<dialog id="mapInfo" aria-labelledby="mapTitle" aria-describedby="mapBlurb">
+<div class="row"><div class="over" id="mapKind"></div><button data-close>Close ×</button></div>
+<h2 id="mapTitle"></h2><p id="mapBlurb"></p><canvas id="coast" width="432" height="288" aria-label="Simplified coastline, north at the top" hidden></canvas><nav class="sourceLinks" id="mapLinks" aria-label="Map sources"></nav><dl id="mapFacts"></dl></dialog>
+<dialog id="discoverBox">
+<div class="row"><h2>Find More Mods</h2><button data-close class="outline">Close</button></div>
+<div class="flex" id="discoverTabs"></div><div id="externalNote"></div>
+<input type="search" id="externalQuery" aria-label="Search downloads" placeholder="Search by title or creator">
+<div id="externalList"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), key=location.hash.slice(1);
+let externalData,category='Workshop';
+const notes={
+ Maps:'50 extra Workshop downloads. Subscribe on Steam, let Civ V finish downloading, then use Import maps for standalone files. Check the creator’s requirements for scenarios and packs.',
+ Workshop:'Subscribe on Steam, let Civ V download the mod, then choose Import from Steam. Subscriber counts are a snapshot where available. Check compatibility and sharing terms with the author.',
+ 'Vox Populi':'Separate installation. Disable Ultimate first. The Community Patch uses a different game DLL. Check each add-on against your VP version.',
+ 'VP maps':'For a separate Vox Populi installation. Communitu and Continental Drift are in Vox-Companion. All links open original sources. Some maps need extra content.',
+ Packs:'Separate packs and collections. Use the author’s installation guide and keep competing game DLLs apart. Multiplayer compatibility varies.'
+};
+function showExternal(){
+ const q=$('externalQuery').value.trim().toLowerCase(),list=$('externalList');list.replaceChildren();
+ for(const b of $('discoverTabs').children)b.setAttribute('aria-pressed',b.textContent===category);
+ set('externalNote',notes[category]);
+ for(const [name,by,url] of externalData[category]){
+  if(!(name+' '+by).toLowerCase().includes(q))continue;
+  const a=document.createElement('a'),d=document.createElement('small');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name;d.textContent=by;a.append(d);list.append(a)
+ }
+ if(!list.children.length)list.textContent='No results in this section.';
+ list.scrollTop=0;
+}
+$('externalQuery').oninput=showExternal;
+$('browseOnline').onclick=async()=>{
+ try{
+ if(!externalData){
+ externalData=await api('discover');
+ for(const key of Object.keys(externalData)){
+ const button=document.createElement('button');button.textContent=key;
+ button.onclick=()=>{category=key;$('externalQuery').value='';showExternal()};
+ $('discoverTabs').append(button)}
+ }
+ $('externalQuery').value='';showExternal();$('discoverBox').showModal()
+ }catch(e){set('error',e.message);$('error').hidden=false}
+};
+
+$('preview').onclick=()=>$('boxArt').showModal();
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+const icons={zoom:'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6',arrow:'M3 12H21M13 4l8 8-8 8',folder:'M2 6v13h20V7H11L9 4H2v2M2 10h20',power:'M12 2v10M7 5a9 9 0 1 0 10 0',refresh:'M20 10a8.5 8.5 0 1 0-1 7M20 4v6h-6',box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',more:'M5 12h1m5 0h1m5 0h1',info:'M12 22a10 10 0 1 1 .001 0M12 11v6M12 7v.1',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3'};
+for(const a of document.querySelectorAll('[data-icon]'))a.outerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[a.dataset.icon]+'"/></svg>';
+let matchesRecommended=false,defaults={},extra='',lock='',presetLabel='',lastCheck='',scanNotes=[],matchCodes='';
+let latest=null;let live=false,elapsed=0;let temporaryLog=false,mapRoot="",mapIDs=[],mapRows=[],loadingMaps=false;let mods=[],rev='',busy=false,active='',completed=null;
+const available=()=>mods.filter(m=>!m.Issue),sel=()=>mods.filter(m=>m.box.checked),set=(i,v)=>$(i).textContent=v;
+async function api(Action,signal,options={}){
+ const r=await fetch('/api',{signal,method:'POST',headers:{'Content-Type':'application/json','X-Panel':key},body:JSON.stringify({Action,Expected:Action==='open'?latest?.path:undefined,Input:$('input').value,Out:$('out').value,Game:$('game').value,Revision:rev,MapRoot:Action==="maps"?$("mapSource").value:mapRoot,MapIDs:mapIDs,DLCName:$('dlcName').value,LoggingDefault:$('loggingDefault').checked,Import:extra,Lock:lock,Live:live,Selected:sel().map(m=>m.Token),...options})});
+ if(!r.ok)throw Error('Reopen Ultimate Civ5 Builder.');
+ const v=await r.json();if(v.error)throw Error(v.error);return v;
+}
+let cachedRoot=null;
+function showCatalogue(maps){
+ $('modPanel').hidden=maps;$('mapPanel').hidden=!maps;
+ $('count').hidden=maps;$('mapCount').hidden=!maps;
+ $('modsTab').setAttribute('aria-pressed',String(!maps));
+ $('maps').setAttribute('aria-pressed',String(maps));
+ if(maps&&mapRoot!==cachedRoot&&!loadingMaps){$('mapSource').value=mapRoot;mapScan()}
+}
+$('modsTab').onclick=()=>showCatalogue(false);
+$('maps').onclick=()=>showCatalogue(true);
+function mapStatus(){
+ const locked=loadingMaps||busy||!!active, n=mapIDs.length;
+ const suggested=mapRows.filter(m=>m.Tier===0);
+ $('suggestMaps').hidden=!suggested.length;
+ $('suggestMaps').setAttribute('aria-pressed',String(!!suggested.length&&suggested.every(m=>m.box.checked)));
+ set('mapCount',loadingMaps?'Scanning…':n+' of '+mapRows.length+' selected');
+
+ for(const id of ['mapImport','mapSource','mapScan','mapBrowse','mapAll','suggestMaps'])$(id).disabled=locked;
+ $('mapAll').disabled=locked||n===mapRows.length;
+ $('mapNone').disabled=locked||!n;
+ for(const m of mapRows)m.box.disabled=locked;
+ for(const b of $('mapList').querySelectorAll('button[data-pack]')){
+  b.disabled=locked;
+  b.textContent=mapRows.filter(m=>m.Pack===b.dataset.pack).every(m=>m.box.checked)?'Clear group':'Select group';
+ }
+}
+const mapNotes={
+ "British Isles (Small)": [
+  "A larger British Isles layout with more room to settle than the Tiny version. Coastal cities can control crossings between Britain and Ireland.",
+  "Coastal expansion and naval trade",
+  "Anastasia"
+ ],
+ "British Isles (Tiny)": [
+  "A compact, water-heavy layout. The creator suggests a duel or a four-player game with four city-states.",
+  "Duels and early naval contact",
+  "Anastasia"
+ ],
+ "Eight Continents v2": [
+  "Eight similarly sized islands each have a starting position and a fixed supply of strategic resources. Try eight civilisations for one island apiece.",
+  "Separate starts and overseas expansion",
+  "joebo"
+ ],
+ "House of Madness": [
+  "The capitals crowd together in the middle. Fight for the centre immediately or send settlers out to claim the surrounding land.",
+  "Early conflict and migration",
+  "Vimeyer"
+ ],
+ "Six Corners": [
+  "Six sectors meet in the centre. Team members can start together. Choose the barriers between sectors and turn on identical terrain for a symmetric game.",
+  "Competitive teams and mirrored starts",
+  "Some Idiot"
+ ],
+ "WaterWheel": [
+  "The designer recommends six civilisations and 24 city-states. Sea power matters for trade, defence and reaching your rivals.",
+  "Naval warfare and city-state diplomacy",
+  "Draekus"
+ ],
+ "Communitas": [
+  "Wind, rainfall and elevation shape the continents and islands. Scout the coast early to find routes to fertile land.",
+  "Exploration and varied coastlines",
+  "Thalassicus and contributors"
+ ],
+ "Fantastical": [
+  "Mountain ranges divide contrasting climate regions. Look for passes before deciding where to expand.",
+  "Natural borders and mountain passes",
+  "eronoobos"
+ ],
+ "Planet Simulator": [
+  "Plate movement and climate shape the terrain. Expect the mountain ranges and fertile regions to vary between games.",
+  "Exploration and unpredictable terrain",
+  "Bobert13 and contributors, Merill edition"
+ ],
+ "Tectonic": [
+  "Adjust tectonic plates and ocean rifts to shape the land and the sea routes between continents.",
+  "Custom continents and ocean crossings",
+  "Haftetavenscrap, James Barrows and N.Core"
+ ],
+ "Admiralty Bay": [
+  "A broad northern shore fans into three long capes. Rival fleets compete for the deep bays.",
+  "",
+  "Animeleague"
+ ],
+ "Amber Lakes": [
+  "A western lake district opens into a broad eastern heartland.",
+  "",
+  "Animeleague"
+ ],
+ "Broken Compass": [
+  "Four isolated continental quadrants reward early ocean travel.",
+  "",
+  "Animeleague"
+ ],
+ "Broken Ladder": [
+  "Two parallel coasts share three land bridges. Hold the middle crossing or try the flanks.",
+  "",
+  "Animeleague"
+ ],
+ "Builder Earth": [
+  "A stylised Earth with variable coasts and random starting locations.",
+  "",
+  "Animeleague"
+ ],
+ "Butterfly Coast": [
+  "Four wings of land converge at a narrow central body.",
+  "",
+  "Animeleague"
+ ],
+ "Copper Basin": [
+  "Mountain arcs protect an inner basin with gaps at the corners.",
+  "",
+  "Animeleague"
+ ],
+ "Crescent Isles": [
+  "A curving chain of islands shelters an isolated kingdom in the east.",
+  "",
+  "Animeleague"
+ ],
+ "Crossroads": [
+  "Four broad peninsulas meet at a contested crossroads.",
+  "",
+  "Animeleague"
+ ],
+ "Crown of Islands": [
+  "A central homeland is surrounded by eight outer islands.",
+  "",
+  "Animeleague"
+ ],
+ "Delta Kings": [
+  "A broad mainland breaks into narrow sea lanes and three southern islands.",
+  "",
+  "Animeleague"
+ ],
+ "Diamond Sea": [
+  "A diamond-shaped inland sea divides the heart of a square mainland.",
+  "",
+  "Animeleague"
+ ],
+ "Dragons Teeth": [
+  "Staggered mountain ranges run across a single continent. Each pass opens on a different flank.",
+  "",
+  "Animeleague"
+ ],
+ "Eastern Passage": [
+  "A long peninsula guards the narrow eastern outlet of a central sea.",
+  "",
+  "Animeleague"
+ ],
+ "Five Forts": [
+  "Four corners compete for the fifth stronghold across diagonal causeways.",
+  "",
+  "Animeleague"
+ ],
+ "Glass Coast": [
+  "A long coastal plain overlooks a chain of five offshore islands.",
+  "",
+  "Animeleague"
+ ],
+ "Great Divide": [
+  "A diagonal ocean separates two wide triangular continents.",
+  "",
+  "Animeleague"
+ ],
+ "High Council": [
+  "Six nations surround a shared central plain. The mountain spokes leave a route along the coast.",
+  "",
+  "Animeleague"
+ ],
+ "Iron Gate": [
+  "North and south share a single narrow land crossing between two bays.",
+  "",
+  "Animeleague"
+ ],
+ "Jade Coast": [
+  "A warm wet mainland spirals around a crescent of sheltered water.",
+  "",
+  "Animeleague"
+ ],
+ "Lantern Sea": [
+  "Two great northern islands overlook a broad southern continent.",
+  "",
+  "Animeleague"
+ ],
+ "Long Mirrors": [
+  "Two winding north and south shores mirror each other across a narrow central sea.",
+  "",
+  "Animeleague"
+ ],
+ "Nine Realms": [
+  "Explore nine islands arranged in a grid of short sea crossings.",
+  "",
+  "Animeleague"
+ ],
+ "Northern Fjords": [
+  "Long coastal inlets cut into a connected interior on both sides.",
+  "",
+  "Animeleague"
+ ],
+ "Outriders": [
+  "A large inland empire must contend with four offshore powers on the flanks.",
+  "",
+  "Animeleague"
+ ],
+ "Razor Strait": [
+  "A winding strait cuts two broad kingdoms apart.",
+  "",
+  "Animeleague"
+ ],
+ "Red Canyon": [
+  "A hot plateau split by a twisting ridge with two open crossings.",
+  "",
+  "Animeleague"
+ ],
+ "Salt Marches": [
+  "Three long continents create rival inland seas.",
+  "",
+  "Animeleague"
+ ],
+ "Seven Sisters": [
+  "Seven main islands flank a narrow channel with four small outliers.",
+  "",
+  "Animeleague"
+ ],
+ "Shieldwall": [
+  "A mountain spine divides the mainland. Three passes connect the two sides.",
+  "",
+  "Animeleague"
+ ],
+ "Snowbound": [
+  "Two cold highland shelves linked around a lake. Settle the central valleys early.",
+  "",
+  "Animeleague"
+ ],
+ "South Seas": [
+  "A large northern continent faces two rows of island stepping stones.",
+  "",
+  "Animeleague"
+ ],
+ "The Cauldron": [
+  "A ring of land encloses an inland sea and a prize island.",
+  "",
+  "Animeleague"
+ ],
+ "The Citadel": [
+  "A central island fortress has four narrow crossings to the mainland.",
+  "",
+  "Animeleague"
+ ],
+ "The Horseshoe": [
+  "A sweeping bay divides two rival arms linked by a western mainland.",
+  "",
+  "Animeleague"
+ ],
+ "The Long Road": [
+  "A sinuous single landmass with narrow approaches and broad ends.",
+  "",
+  "Animeleague"
+ ],
+ "The Trident": [
+  "A western heartland sends three long peninsulas towards a smaller eastern rival.",
+  "",
+  "Animeleague"
+ ],
+ "Three Harbours": [
+  "Three large islands radiate around a small central harbour.",
+  "",
+  "Animeleague"
+ ],
+ "Twin Crowns": [
+  "Twin continental powers face each other across a central channel.",
+  "",
+  "Animeleague"
+ ],
+ "Windrose": [
+  "A star-shaped continent opens eight routes from the coast to its heart.",
+  "",
+  "Animeleague"
+ ],
+ "Atlas - Mediterranean Sea": [
+  "Link the western and eastern basins through the straits around Sicily.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Aegean Sea": [
+  "Compete for island crossings between Greece and Anatolia.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Black Sea": [
+  "Control the northern coast or block the southern approaches.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Sea of Marmara": [
+  "Build on either side of the narrows between Europe and Asia.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Bay of Biscay": [
+  "Develop the Atlantic shore between Iberia and Brittany.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - English Channel": [
+  "Race for the shortest crossing between England and France.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Irish Sea": [
+  "Build ports on the Irish, Welsh and English shores.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - North Sea": [
+  "Face rival ports across the open water between Britain and Scandinavia.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Baltic Sea": [
+  "Secure the Danish straits or expand along the eastern shores.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Skagerrak": [
+  "Use the narrow channels between Norway, Denmark and Sweden.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of Finland": [
+  "Race east along two opposing shores.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Adriatic Sea": [
+  "Defend a long coastline or launch a short crossing to Italy.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Sicily and Malta": [
+  "Settle Sicily and use its position to control the surrounding seas.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Corsica and Sardinia": [
+  "Secure both islands or compete for the narrow passage between them.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Iceland": [
+  "Settle a single island and contest its narrow coastal approaches.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Caspian Sea": [
+  "Expand along either side of the inland sea.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Red Sea": [
+  "Protect long coastal routes between Africa and Arabia.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Persian Gulf": [
+  "Control the entrance to the gulf or settle its sheltered interior.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Horn of Africa": [
+  "Compete for the meeting point of the Red Sea and Indian Ocean.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of Guinea": [
+  "Build around the bend in the West African coastline.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Mozambique Channel": [
+  "Choose between a mainland empire and a foothold on Madagascar.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Southern Africa": [
+  "Expand across the Cape and link two ocean fronts.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Arabian Sea": [
+  "Join the coasts of Arabia and western India with sea routes.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Bay of Bengal": [
+  "Sail between India and Myanmar or follow the northern coastline.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Sri Lanka and Tamil Nadu": [
+  "Compete across the shallow strait separating India and Sri Lanka.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Strait of Malacca": [
+  "Use opposing peninsulas to control an important sea lane.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Java Sea": [
+  "Build fleets between Borneo, Java and the surrounding islands.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Philippine Islands": [
+  "Expand between islands and defend multiple sea lanes.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - South China Sea": [
+  "Develop the mainland coast or contest the islands to the east.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Taiwan Strait": [
+  "Control Taiwan or establish a rival empire on the opposite shore.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Yellow Sea": [
+  "Sail between China and Korea or settle the northern rim.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Sea of Japan": [
+  "Compete for maritime access between Korea, Japan and the mainland.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Seto Inland Sea": [
+  "Fight for the sheltered waters between the Japanese home islands.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Hokkaido": [
+  "Develop a northern island empire around a broad central landmass.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Sea of Okhotsk": [
+  "Trade across a remote inland sea fringed by islands and peninsulas.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Bering Strait": [
+  "Meet across the narrow sea separating Asia and Alaska.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - New Guinea": [
+  "Advance along the island or sail around its flanks.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Torres Strait": [
+  "Control the passage between Cape York and New Guinea.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of Carpentaria": [
+  "Choose a shore and push towards the head of the gulf.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Bass Strait": [
+  "Compete for Tasmania and the southern Australian mainland.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - New Zealand": [
+  "Hold both major islands or defend the crossing at Cook Strait.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of Alaska": [
+  "Build ports around a sweeping, deeply indented northern coast.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Salish Sea": [
+  "Navigate the inlets around Vancouver Island.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of California": [
+  "Use the long Baja peninsula to protect a coastal empire.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of Mexico": [
+  "Race for the Yucatan Channel and the Florida coast.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Greater Antilles": [
+  "Compete for Cuba, Hispaniola and their neighbouring islands.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Isthmus of Panama": [
+  "Settle the narrow connection between two continents.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Gulf of Saint Lawrence": [
+  "Navigate the islands between Canada and Newfoundland.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Hudson Bay": [
+  "Settle distant shores and contest the route to the east.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ],
+ "Atlas - Tierra del Fuego": [
+  "Find a passage through the islands at the tip of South America.",
+  "Regional play with generated terrain",
+  "Animeleague · Natural Earth"
+ ]
+};
+const verifiedLinks={"3d0e1d9aa35d42f57a9489d82e8a599bf29772ecf21dc71e5703b933492f3b98":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-0"]],"2d97125c5862d6c86fd899b199e38308fd11fb78f02c2c60703239ea1bbef9e0":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-1"]],"2981a07e5e8b62873841e9907e76eebfec512d77f6f30787ac85a4f2ab8acb9a":[["Source notes","/catalogue.html#entry-2"]],"418a919974e07aa1cbdee819a7f0ca81419d35b88f5ca99b276e2c4d4705bb48":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-3"]],"f28dfac98c284c0946863e3137dd4b483798ba3d8f13572104955a77bd0397a2":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-4"]],"3495fd8c894d40a4137e9e45206b344b23f24c269ad2d9005e44ac9093d21b21":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-5"]],"450652a836f698a0f50a0c2796ba98e328ebf2ee4a148dece6e0571178719e9e":[["Source notes","/catalogue.html#entry-6"]],"8929778a4817be685aa5a5ea9fb9a6aa2bd3ae2c5dc5ada7a480c188bd16e22c":[["Source notes","/catalogue.html#entry-7"]],"c265520de45bfcfea1e7497e1a484238c92d6652f3e16a04b4d930daa15b4c06":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-8"]],"26888fce6ad62a2acb8dd148724f1033dc2607ce0e26d034c520cf53b456186c":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-9"]],"c2d023cfcd3a66ffc6d84e46819caa04444a2d81a7e02d623807cecc4bc075f5":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-10"]],"8eecf9fdf8052aa6ef4c613526e8f2e7ed85f33e3abed571e6e10ff0d8ab584f":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=141452526"],["Source notes","/catalogue.html#entry-11"]],"eab21a8935d1785a594ac9cbe9e874e5f2db6e729564db93f18865bd4380fac5":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-12"]],"fc32c24976256f2aa6dce690a8bcc4de86a38a05e0fb93a228654380ca8a3e22":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-13"]],"8710c04e85cfebe777b26029a2dfeca6a358ae60a83921f3e8a0d885119989b6":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=426714418"],["Source notes","/catalogue.html#entry-14"]],"6e0c69072a013cc9310eb3c29dd184be5441b74ea308f4ded917dd69febc1b6a":[["Source notes","/catalogue.html#entry-15"]],"4873e52ef59cec43475206b9e7deb4750c6ff2459a902145bd02877672991d1e":[["Source notes","/catalogue.html#entry-16"]],"dd7ff861bf394d383317b04fc8251b65072162aa06f5ef16439fa520e9f63800":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-17"]],"45792fc1886716e474818feaf8998c67608be5923404e20ceeae3dc31329881f":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-18"]],"7ab740ae34ecafcd54f75f70e7240f8da732e690597612f99122e50b54046135":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-19"]],"699f0a65968d390a51e7ce41d482df41daee40e148d977847a3e653b35cf8c62":[["Source notes","/catalogue.html#entry-20"]],"8b8892feb899bb9c53541ddaa4b8e42780af33b0478b09ff71931deb6e330306":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-21"]],"b45831f8582544aaa19e20941528881cdaad86e1d1d742977215522a832c2fff":[["Source notes","/catalogue.html#entry-22"]],"194c0ae530ceb313f8a6078960546c8141828e4bc8af504c76b3d7ffc313318f":[["Source notes","/catalogue.html#entry-23"]],"2049dfb51d07b5986676dbf3689478fe0fb490e1946e00e96855230f847eb021":[["Source notes","/catalogue.html#entry-24"]],"7a0337265abe707554de89584e2afdf04cb40d3f0fa80771f9d3cc83377916a0":[["Source notes","/catalogue.html#entry-25"]],"1043f4efa5aab7163cc53496780f167dd52a660fd24e57478066f33f927343d8":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-26"]],"00d19888a4f6c8cfa62cbff70264e6b1653797e9c510b85b648550d4353d8d4e":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-27"]],"b2503b8d9e39a5582718a963a9306e79b8e42d3f17af7c431f00e2fb29460a34":[["Source notes","/catalogue.html#entry-28"]],"ae9bf1cc9125c40f50753910318e480f7a46ca6de87b2a13cd69024c859b66d6":[["Source notes","/catalogue.html#entry-29"]],"fed16ee9e5c703ed46a29c7f14ab8d1b1a8c7fe5c0f7061a8c2bf592c4ebf308":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-30"]],"228fd92c625207eccb719f83cb23c3c5e6873af638fb81e7c0b9eda70b2369e0":[["Source notes","/catalogue.html#entry-31"]],"4729c29464e5f0050f629450dc1ccc420da23ed6522d8328fea1184b7d46f56a":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-32"]],"8fd57a428c35449be38050dd926496d5bda6cf589f9ef05f9e765c4d91038068":[["Source notes","/catalogue.html#entry-33"]],"447872f1c68fc9c47e451158a48dd567d424735320b045294aeb2a092c025639":[["Source notes","/catalogue.html#entry-34"]],"e31fee9c2196843ddf3c3abac3474b4efb9c8b4403eac4cdc5ff4ff62210dba0":[["Source notes","/catalogue.html#entry-35"]],"b5f8f5dad42e8b028e1b3c2f75fcb2831b51cc664afbb24ba6411d33b0dbcc2b":[["Source notes","/catalogue.html#entry-36"]],"0f94fce4ae3489b0ac7214037e4baf367f3e07c703bba6459e964510fb131a6f":[["Source notes","/catalogue.html#entry-37"]],"630c7ec692c0ac37c275f3c37e11b54320b466e6ea17e95620ac96e024a28f94":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-38"]],"9838ccba4a257944f65f73b87f21b119eb19ff45b10c02216334b79a04086c28":[["Source notes","/catalogue.html#entry-39"]],"80fa5e970fe6347e07d494178df58ee9c5f6441a919a91e9e5b4e0df38816478":[["Source notes","/catalogue.html#entry-40"]],"5912df4433d2d6b6859c9860b4933a4bb39eda718672c9ec93e4028a9510a1b5":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-41"]],"6346cf5eb9bff13e0bc85443d7ee88b17a1cd218073478f5027fbea553107160":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-42"]],"44b1e27c41e74210e519aac8fa1ae0108337940a041e60906341d317ca18399c":[["Source notes","/catalogue.html#entry-43"]],"ba35118c7e457e1649bb5462fa79d830e225639fa820382547e8bd5f7662a4bb":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-44"]],"0ea4484d1e5aff6d0d588064bb3872e296f90f98f3804d1614d62d6998befba3":[["Source notes","/catalogue.html#entry-45"]],"e59f45ef4ee1eac24a1db3b0d47235425d552f5544df562f4d952a3771ef9864":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-46"]],"a3e869e987386aec31067dbe1919f888e7c41584490b54752ca493dfa988bdc8":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-47"]],"94c5d817b409e7f959b7d813095934e79b00e816773e12df73b48dae7fb163a8":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-48"]],"34fee1f47f18882914d53653aa1683b961f1dc498724fe81b0acb295d1ea2174":[["Source notes","/catalogue.html#entry-49"]],"2be989c89af2d909c78ee99f78c14a887d620454ab30c24d8dbd25bf284a7053":[["Source notes","/catalogue.html#entry-50"]],"0c7402b1ce8eb0de16849afb88b53b4ef4ce67228bbd61da46bbd8a1194b3998":[["Source notes","/catalogue.html#entry-51"]],"1a0f44ca861b60b5541048f7d8fc6c304c4bce7d9e6f1d3190cb2a89c5a7c7cb":[["Source notes","/catalogue.html#entry-52"]],"0bec13455ddee5c17b3bbb9c550a207569df5a2018b8e07535df639c1049e5f5":[["Source notes","/catalogue.html#entry-53"]],"b704f0924c4e9e55ffbadeb1d9ac4e2b8001f43e41cfab0e881ba4d72e8c0de8":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=167389120"],["Source notes","/catalogue.html#entry-54"]],"ba9c242bf7b2445e6e7b363d5176c9347b92e64e5c10e5b9d77dfa61f8643f72":[["Source notes","/catalogue.html#entry-55"]],"83899bff21fa88984da5d62cb807c1df31468b0024f29bff415f5e47bdf29e46":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-56"]],"ef12203df20556bea972fce187544db7ddbf3f585d7a79db4c9430c9271aec4d":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-57"]],"8fec1622214b594cd0667acdf9ec58f8ed54b7148e984e7a8db465903653b693":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-58"]],"162d872f1d681ea229453cdd3754c0a15251739059ffbb4d9b0d5ede2ceefb0d":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-59"]],"573967a75f513461dea0b052dbd276f8c00656ae9055f49f59a85bb4e59bc4e2":[["Source notes","/catalogue.html#entry-60"]],"351010bfa47e52231cda6c0986083f6312192559438f6c303b4c2a01c85fdfa9":[["Source notes","/catalogue.html#entry-61"]],"31c9ad0578d51d05330dfedec93712953796426016511f3f38094deb9dcafda5":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-62"]],"3705017b3e94332e463e18bc238ffc0a645f12a53990386e9f511f83b0c0d8bd":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-63"]],"6190b8b023f6ffaf07e23bf139c48590da5037875cecc686f58cb3b2eda9c16e":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-64"]],"0983a6533a600d9efa4ee7f3079536ba89a41bd99f8fa5e75622913f32e57d16":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-65"]],"3be517f5ba7aeeb10e552f554b4a7943b04bc98470f73d30c7f4fa7691cbe61f":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-66"]],"416b1cb3ba9a98294049cb5e589bd35e59cc8964b1ef8a532ffcc23b5a76569f":[["Source notes","/catalogue.html#entry-67"]],"31f2886592462c04123d527bb2aaddd4d10484ae14e73f144955c292bbe31536":[["Source notes","/catalogue.html#entry-68"]],"7a94403f7c9f8cdbd3290998fb1c0eb34ccab0a460ba3569d272293f0c2a6c7a":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-69"]],"a58c178b4e5659ee95302814cdfe235fc4493186a3695e811a4223fe6d636154":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-70"]],"b4cbed19cbb3be195259fbdfdbc023345b269848df0e414fd9dc7b71974776f2":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=231580223"],["Source notes","/catalogue.html#entry-71"]],"d64be4def63548f03523a7c952d8b516bdfb664b5756622f051df2b4285f18c6":[["Source notes","/catalogue.html#entry-72"]],"37f6ffc8b05f287da0dcc1cddcd55e75b9315294223f39828b8890566f0bd77c":[["Source notes","/catalogue.html#entry-73"]],"21f205aefe2d4432a62129d41900da845e33158514f9667062db25d099ed1d7e":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-74"]],"75a4b2abb04ef08aba3fad10bccf24304ec5a17d22c2733833c83a629c5af666":[["Source notes","/catalogue.html#entry-75"]],"b1f9ec27560b5eb7074656ebc22a787c4e51e1fa386cd189eca4c5add1d53606":[["Source notes","/catalogue.html#entry-76"]],"3a710b30d37b28049c63097b6b7c21e561f14939b2270427801af183fc5f83dc":[["Source notes","/catalogue.html#entry-77"]],"687eb90df55af57812371bf02521c390455402fcafceef6fd11c9d70ae6cc74a":[["Source notes","/catalogue.html#entry-78"]],"3ffe7646c551373155c067511384e6c6582969c225b13db2bd446272a24824e0":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-79"]],"a4a0991e7597042e5c00873b15065b948134fdc72d2260fe2e6490a0d895468e":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-80"]],"5694fb9c15b1907cdb2e25adbadf440cd31cf24339ec6c43d12ad5c857fa1fee":[["Source notes","/catalogue.html#entry-81"]],"143cb382fbcf1861ecfcde9bebe68cf3969479704599c076b17134b2a3356478":[["Source notes","/catalogue.html#entry-82"]],"3520b0c19f48755c7398cbec01a233a71f4f0dc9a42f2b07da71ae425a943c97":[["Source notes","/catalogue.html#entry-83"]],"7458b552246d74e101f6aa2813222e24ce2a13c2ae7747e4bea9ce7d27f02c17":[["Source notes","/catalogue.html#entry-84"]],"058ad3bdebd90563cc364d68aa2857291beaf2b21ae8748773ad89256df18be3":[["Source notes","/catalogue.html#entry-85"]],"cee122a4bf9d601887b0d74bd5ef71dade910958a072c995b48937482aab1e5f":[["Source notes","/catalogue.html#entry-86"]],"dd4bce79623856631b1edb45410fc8c1e2d05e60240056c3f393c5fd675dae85":[["Source notes","/catalogue.html#entry-87"]],"6aad482cc90d7efc93972f425247ed66f5dd188e5431821742ea048cb2e4b48c":[["Source notes","/catalogue.html#entry-88"]],"4a1e78f77a156f2146de5d61c7b8734567c93de7b5f555267628115fb0b16262":[["Source notes","/catalogue.html#entry-89"]],"18f97a0b6630e416f7ec68af84632fed409a650a2b944444970c946af1b1ca16":[["Source notes","/catalogue.html#entry-90"]],"3610bf0699739be8692bb997788468cdf152c3f55e1c15f2cc42ba6493be47e9":[["Source notes","/catalogue.html#entry-91"]],"415b3e1eafc3e376892c9052ac864d5b374bf5483315dcd3b72f90e3cca597ae":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-92"]],"49df5d3ef641296a73af7b185f01a8f0286a49799014dd57a96a0123bc293066":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=275881229"],["Source notes","/catalogue.html#entry-93"]],"366081d5fecb40256786bcffb7d7ea08465c75cda64350df8a9db67f1b59ec18":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=288121685"],["Source notes","/catalogue.html#entry-94"]],"6634e792b44fdf60f263c348cc6e91b1dd57ff7e3b87c8b1c6ba75d3bae1f59c":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=81981402"],["Source notes","/catalogue.html#entry-95"]],"0f596a8483b72aca60bdd7428f9633c05788c64f4ca878bf9bc01d5ee31b8778":[["Original source","https://picknmixmods.com/mods/CivV/DLL/Various%20Mod%20Components.html"],["Source notes","/catalogue.html#entry-96"]],"099c5e2124c2744ec18ba0d5a4333f998d4ca545bbd57d5d021bca38765d766b":[["Source notes","/catalogue.html#entry-97"]],"c60bf7c21c25d14aaa2909402d242f5f4a4cbf4f1707135791dbd60bce93b958":[["Source notes","/catalogue.html#entry-98"]],"892fa451e43bef06fc69210622c5502e33ca9d6aee26d324bac2da9ec62abe6b":[["Source notes","/catalogue.html#entry-99"]],"map.Eight Continents v2":[["Source notes","/catalogue.html#entry-100"]],"map.British Isles (Small)":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=272393556"],["Source notes","/catalogue.html#entry-101"]],"map.British Isles (Tiny)":[["Source notes","/catalogue.html#entry-102"]],"map.Communitas":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=170325798"],["Original source","https://github.com/Thalassicus/cep-bnw/blob/9196a4d3fc84c173013a900691222ee072eb5c8a/CepMap/CepMap/Communitas.lua"],["Source notes","/catalogue.html#entry-103"]],"map.House of Madness":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=174830275"],["Source notes","/catalogue.html#entry-104"]],"map.Fantastical":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=310024314"],["Original source","https://github.com/zoggop/Civ5FantasticalMapScript/blob/master/Fantastical-dev.lua"],["Source notes","/catalogue.html#entry-105"]],"map.Planet Simulator":[["Original source","https://github.com/supermerill/CIV5_Planet_Simulator/tree/cc1864a3fea52d62d4c2b9a40eceedfb60560b80"],["Source notes","/catalogue.html#entry-106"]],"map.Six Corners":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=77077255"],["Source notes","/catalogue.html#entry-107"]],"map.Tectonic":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=121243367"],["Original source","https://github.com/n-core/Tectonic-Map-Script/blob/7dfb7d3eba8867173db98c4d7fe4867b3f514e85/Maps/Tectonic.lua"],["Source notes","/catalogue.html#entry-108"]],"map.WaterWheel":[["View on Steam","https://steamcommunity.com/sharedfiles/filedetails/?id=642882952"],["Source notes","/catalogue.html#entry-109"]],"map.Atlas - Mediterranean Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-110"]],"map.Atlas - Aegean Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-111"]],"map.Atlas - Black Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-112"]],"map.Atlas - Sea of Marmara":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-113"]],"map.Atlas - Bay of Biscay":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-114"]],"map.Atlas - English Channel":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-115"]],"map.Atlas - Irish Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-116"]],"map.Atlas - North Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-117"]],"map.Atlas - Baltic Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-118"]],"map.Atlas - Skagerrak":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-119"]],"map.Atlas - Gulf of Finland":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-120"]],"map.Atlas - Adriatic Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-121"]],"map.Atlas - Sicily and Malta":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-122"]],"map.Atlas - Corsica and Sardinia":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-123"]],"map.Atlas - Iceland":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-124"]],"map.Atlas - Caspian Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-125"]],"map.Atlas - Red Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-126"]],"map.Atlas - Persian Gulf":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-127"]],"map.Atlas - Horn of Africa":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-128"]],"map.Atlas - Gulf of Guinea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-129"]],"map.Atlas - Mozambique Channel":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-130"]],"map.Atlas - Southern Africa":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-131"]],"map.Atlas - Arabian Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-132"]],"map.Atlas - Bay of Bengal":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-133"]],"map.Atlas - Sri Lanka and Tamil Nadu":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-134"]],"map.Atlas - Strait of Malacca":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-135"]],"map.Atlas - Java Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-136"]],"map.Atlas - Philippine Islands":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-137"]],"map.Atlas - South China Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-138"]],"map.Atlas - Taiwan Strait":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-139"]],"map.Atlas - Yellow Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-140"]],"map.Atlas - Sea of Japan":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-141"]],"map.Atlas - Seto Inland Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-142"]],"map.Atlas - Hokkaido":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-143"]],"map.Atlas - Sea of Okhotsk":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-144"]],"map.Atlas - Bering Strait":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-145"]],"map.Atlas - New Guinea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-146"]],"map.Atlas - Torres Strait":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-147"]],"map.Atlas - Gulf of Carpentaria":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-148"]],"map.Atlas - Bass Strait":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-149"]],"map.Atlas - New Zealand":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-150"]],"map.Atlas - Gulf of Alaska":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-151"]],"map.Atlas - Salish Sea":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-152"]],"map.Atlas - Gulf of California":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-153"]],"map.Atlas - Gulf of Mexico":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-154"]],"map.Atlas - Greater Antilles":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-155"]],"map.Atlas - Isthmus of Panama":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-156"]],"map.Atlas - Gulf of Saint Lawrence":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-157"]],"map.Atlas - Hudson Bay":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-158"]],"map.Atlas - Tierra del Fuego":[["Map data","https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"],["Source notes","/catalogue.html#entry-159"]],"map.Admiralty Bay":[["Source notes","/catalogue.html#entry-160"]],"map.Amber Lakes":[["Source notes","/catalogue.html#entry-161"]],"map.Broken Compass":[["Source notes","/catalogue.html#entry-162"]],"map.Broken Ladder":[["Source notes","/catalogue.html#entry-163"]],"map.Builder Earth":[["Source notes","/catalogue.html#entry-164"]],"map.Butterfly Coast":[["Source notes","/catalogue.html#entry-165"]],"map.Copper Basin":[["Source notes","/catalogue.html#entry-166"]],"map.Crescent Isles":[["Source notes","/catalogue.html#entry-167"]],"map.Crossroads":[["Source notes","/catalogue.html#entry-168"]],"map.Crown of Islands":[["Source notes","/catalogue.html#entry-169"]],"map.Delta Kings":[["Source notes","/catalogue.html#entry-170"]],"map.Diamond Sea":[["Source notes","/catalogue.html#entry-171"]],"map.Dragons Teeth":[["Source notes","/catalogue.html#entry-172"]],"map.Eastern Passage":[["Source notes","/catalogue.html#entry-173"]],"map.Five Forts":[["Source notes","/catalogue.html#entry-174"]],"map.Glass Coast":[["Source notes","/catalogue.html#entry-175"]],"map.Great Divide":[["Source notes","/catalogue.html#entry-176"]],"map.High Council":[["Source notes","/catalogue.html#entry-177"]],"map.Iron Gate":[["Source notes","/catalogue.html#entry-178"]],"map.Jade Coast":[["Source notes","/catalogue.html#entry-179"]],"map.Lantern Sea":[["Source notes","/catalogue.html#entry-180"]],"map.Long Mirrors":[["Source notes","/catalogue.html#entry-181"]],"map.Nine Realms":[["Source notes","/catalogue.html#entry-182"]],"map.Northern Fjords":[["Source notes","/catalogue.html#entry-183"]],"map.Outriders":[["Source notes","/catalogue.html#entry-184"]],"map.Razor Strait":[["Source notes","/catalogue.html#entry-185"]],"map.Red Canyon":[["Source notes","/catalogue.html#entry-186"]],"map.Salt Marches":[["Source notes","/catalogue.html#entry-187"]],"map.Seven Sisters":[["Source notes","/catalogue.html#entry-188"]],"map.Shieldwall":[["Source notes","/catalogue.html#entry-189"]],"map.Snowbound":[["Source notes","/catalogue.html#entry-190"]],"map.South Seas":[["Source notes","/catalogue.html#entry-191"]],"map.The Cauldron":[["Source notes","/catalogue.html#entry-192"]],"map.The Citadel":[["Source notes","/catalogue.html#entry-193"]],"map.The Horseshoe":[["Source notes","/catalogue.html#entry-194"]],"map.The Long Road":[["Source notes","/catalogue.html#entry-195"]],"map.The Trident":[["Source notes","/catalogue.html#entry-196"]],"map.Three Harbours":[["Source notes","/catalogue.html#entry-197"]],"map.Twin Crowns":[["Source notes","/catalogue.html#entry-198"]],"map.Windrose":[["Source notes","/catalogue.html#entry-199"]]};
+const coastlines={"Atlas - Mediterranean Sea":[[0,144],[0,144],[0,83,85,144],[0,82,86,144],[0,81,87,144],[0,80,87,144],[0,79,87,116,119,144],[0,77,87,113,120,127,133,144],[0,73,87,111,121,127,134,144],[0,72,87,108,124,125,135,144],[0,72,87,104,135,144],[0,72,87,104,136,144],[0,72,87,101,136,144],[0,71,87,99,136,144],[0,71,88,97,136,144],[0,69,89,97,137,144],[0,68,90,97,137,144],[0,61,64,65,92,95,137,144],[0,60,137,144],[0,58,137,144],[0,58,138,144],[0,57,138,144],[0,55,138,144],[0,54,139,144],[0,54,139,144],[0,54,139,144],[0,55,139,144],[0,56,140,144],[0,56,129,131,140,144],[0,57,128,132,140,144],[0,57,103,107,128,133,140,144],[0,5,7,11,15,57,100,106,130,133,140,144],[0,4,16,57,99,104,133,134,140,144],[0,3,17,57,140,144],[0,3,18,57,140,144],[20,56,140,144],[21,55,113,114,140,144],[0,3,22,55,113,114,118,120,128,133,140,144],[0,3,23,56,117,122,127,134,140,144],[0,5,27,57,117,122,127,135,140,144],[0,7,8,10,30,37,39,57,69,70,95,97,116,122,125,135,137,139,141,144],[0,14,34,36,41,46,48,55,56,57,68,71,93,97,114,144],[0,14,50,54,67,71,92,97,112,144],[0,15,51,54,66,71,92,97,112,144],[0,15,65,71,92,96,97,98,111,144],[0,17,63,71,92,98,111,144],[0,18,62,71,91,97,111,144],[0,18,62,72,91,98,99,100,111,144],[0,18,63,65,69,74,91,96,97,101,110,144],[0,19,72,75,92,94,96,101,108,144],[0,19,73,75,91,101,108,144],[0,20,73,76,90,101,110,144],[0,21,74,76,90,97,98,99,110,144],[0,20,74,77,90,98,110,144],[0,20,49,51,74,77,89,97,107,109,110,144],[0,20,48,52,74,77,88,97,107,108,109,144],[0,19,30,31,48,52,74,77,88,97,110,144],[0,20,29,32,49,53,73,76,87,97,107,144],[0,20,29,32,49,53,73,76,86,96,107,144],[0,20,49,53,73,76,81,82,87,96,108,144],[0,21,49,53,71,76,80,82,86,96,108,144],[0,21,49,53,70,76,79,82,85,96,98,100,108,144],[0,22,48,53,70,77,78,81,85,100,109,111,116,144],[0,23,48,53,70,80,85,100,108,111,117,144],[0,23,48,53,68,79,85,101,107,111,118,144],[0,23,50,52,67,78,85,112,117,144],[0,25,50,52,67,77,85,123,124,144],[0,27,64,75,85,117,125,144],[0,28,63,74,85,115,126,141],[0,29,50,51,62,74,85,114,127,140],[0,30,50,52,61,74,85,114,128,138],[0,31,49,52,60,71,84,114,131,137],[0,31,49,52,60,70,84,113],[0,31,49,52,59,69,83,113],[0,31,49,52,58,68,82,112],[0,31,50,52,57,67,81,113],[0,31,56,67,79,113],[0,31,56,67,78,113],[0,31,40,41,55,66,78,113],[0,32,38,43,55,66,77,114],[0,4,7,9,15,33,35,43,55,66,75,115],[16,44,55,65,73,116],[16,46,55,64,73,116],[16,47,54,63,72,116],[16,48,53,62,71,116],[16,49,51,62,71,116],[16,61,70,116,132,134],[16,61,70,116,132,135],[16,62,70,117,132,136],[16,62,66,67,70,119,132,138],[16,61,66,68,69,119,132,142,143,144],[17,61,66,119,130,142,143,144],[17,62,66,119,129,138],[17,64,66,119,130,137],[17,121,132,137],[16,121,132,137]],"Atlas - Aegean Sea":[[67,85,90,92],[67,94],[64,86,87,95],[56,85,89,95],[47,85,94,95],[46,78,82,85],[46,59,64,73],[46,58,110,111],[46,57,110,112],[49,50,55,57,110,111],[110,111],[],[111,112],[],[],[121,124],[121,125],[121,127],[121,127],[35,37,121,128],[34,37,123,129],[35,36,124,130],[79,80,127,130],[38,39],[25,27,36,38],[25,27,35,38,96,97,122,123],[25,28,34,37],[25,29,33,37,60,63,78,79,117,121,126,130,138,143],[15,17,24,29,32,37,118,131,136,144],[14,17,23,37,109,113,126,144],[13,17,22,37,89,90,112,113,127,144],[12,17,20,36,80,81,129,144],[11,36,74,76,79,82,107,108,112,124,129,144],[11,35,75,77,79,83,113,144],[11,35,62,63,80,82,116,144],[11,34,117,144],[12,34,116,144],[13,33,114,144],[12,32,38,42,61,62,112,144],[11,32,37,44,78,80,112,144],[11,31,34,44,111,144],[9,43,59,60,73,76,91,94,110,144],[7,39,60,61,73,74,110,144],[6,39,53,55,102,108,111,144],[5,39,52,55,69,72,102,108,112,144],[3,38,50,55,68,71,112,144],[3,38,49,55,67,70,112,144],[4,42,44,46,48,55,67,68,112,144],[6,31,35,55,61,64,108,144],[6,29,39,55,58,65,105,144],[7,25,39,55,57,63,104,144],[13,22,34,54,57,59,89,91,97,144],[14,19,31,53,56,59,88,92,96,144],[8,13,22,23,29,50,55,58,89,93,96,144],[2,6,7,25,26,48,49,58,89,93,97,101,107,144],[2,58,88,93,97,101,107,144],[1,43,47,58,87,92,97,101,105,144],[0,42,45,57,97,100,104,144],[0,39,44,56,104,144],[0,37,43,50,104,144],[0,33,41,47,106,144],[0,30,38,45,64,65,108,144],[2,33,35,44,63,64,107,144],[3,36,38,43,96,98,105,144],[0,36,93,99,105,144],[0,35,93,100,105,144],[0,34,39,41,88,93,94,100,105,144],[0,34,39,42,88,98,104,144],[0,34,37,41,91,97,103,144],[0,40,93,97,103,144],[0,39,104,144],[0,38,92,96,105,144],[0,36,92,102,106,144],[0,35,92,144],[0,34,93,144],[0,34,93,144],[0,33,93,144],[0,32,73,79,93,144],[0,31,73,79,93,144],[0,30,44,47,73,77,78,80,93,144],[0,29,42,46,51,54,96,144],[0,29,42,44,50,53,85,86,94,95,97,144],[0,29,42,44,49,52,85,89,94,97,98,144],[0,29,41,44,47,50,58,59,88,89,94,98,99,144],[0,29,38,49,56,59,95,99,100,144],[0,29,36,51,53,57,95,101,102,115,122,144],[0,29,34,52,82,83,97,102,109,113,122,125],[0,30,34,51,81,83,100,103,122,125,142,144],[0,32,34,51,103,107,141,144],[0,51,65,67,96,97,103,110,142,144],[0,50,64,68,91,112],[0,50,55,56,64,68,90,114],[0,58,89,115],[0,60,85,116],[0,61,65,70,79,116],[0,73,75,118,139,141]],"Atlas - Black Sea":[[3,144],[4,144],[3,144],[3,144],[3,144],[3,12,17,23,25,26,27,144],[5,7,11,12,16,18,27,144],[6,8,26,144],[7,10,26,144],[1,11,29,144],[0,12,34,144],[0,13,30,144],[0,13,29,144],[0,14,28,109,114,126,128,144],[0,19,22,106,117,123,130,144],[0,42,47,103,132,144],[0,33,48,100,133,144],[0,27,49,99,135,144],[0,25,50,92,96,98,137,144],[0,23,51,92,138,144],[0,21,53,91,139,144],[0,20,54,91,139,144],[0,20,55,91,140,144],[0,19,56,84,89,90,141,144],[0,19,58,83,141,144],[0,18,61,82,141,144],[0,18,63,82,141,144],[0,18,65,70,80,82,141,144],[0,18,141,144],[0,17,141,144],[0,17,140,144],[0,16,140,144],[0,15,140,144],[0,14,140,144],[0,14,140,144],[0,15,139,144],[0,16,139,144],[0,17,138,144],[0,17,136,144],[0,17,135,144],[0,17,135,144],[0,17,134,144],[0,17,131,144],[0,18,129,144],[0,18,128,144],[0,19,127,144],[0,20,126,144],[0,23,125,144],[0,23,124,144],[0,23,123,144],[0,24,122,144],[0,24,121,144],[0,24,120,144],[0,24,120,144],[0,24,119,144],[0,24,118,144],[0,24,116,144],[0,24,115,144],[0,24,114,144],[0,24,112,144],[0,25,69,72,110,144],[0,26,68,74,109,144],[0,26,67,75,108,144],[0,26,67,75,107,144],[0,26,68,76,103,144],[0,26,28,29,68,78,102,144],[0,26,28,32,68,82,102,144],[0,27,28,33,68,83,101,144],[0,33,68,84,100,144],[0,33,68,85,87,93,98,144],[0,33,67,94,96,144],[0,33,64,94,97,144],[0,34,63,94,98,100,101,144],[0,34,59,84,87,95,97,99,104,144],[0,34,59,83,91,93,105,144],[0,33,60,83,105,144],[0,33,62,82,105,144],[0,33,63,82,105,144],[0,33,64,81,106,144],[0,37,67,81,106,144],[0,38,68,80,107,144],[0,39,69,80,107,144],[0,40,69,80,109,144],[0,41,58,60,66,80,111,144],[0,41,56,80,111,144],[0,42,54,81,110,144],[0,42,53,82,109,144],[0,43,54,85,108,144],[0,43,52,86,107,144],[0,43,51,52,58,87,106,144],[0,46,55,89,106,144],[0,49,50,53,54,93,112,144],[0,98,112,144],[0,99,113,144],[0,101,115,144],[0,103,117,144]],"Atlas - Sea of Marmara":[[29,37,44,144],[28,36,44,144],[27,38,44,144],[25,26,28,38,44,144],[22,27,29,38,44,144],[21,28,30,37,44,144],[20,36,43,144],[21,35,42,144],[22,34,41,144],[26,34,41,144],[28,34,41,144],[28,33,42,144],[43,144],[44,144],[44,144],[26,32,45,144],[26,35,46,144],[26,41,46,144],[26,144],[27,144],[28,144],[28,144],[28,144],[28,144],[28,144],[28,144],[3,4,6,9,28,144],[2,9,28,144],[2,9,28,144],[2,9,28,144],[2,10,28,144],[2,6,8,11,29,144],[9,11,31,144],[32,144],[33,144],[17,19,29,32,34,144],[17,23,29,32,34,144],[17,23,30,33,35,144],[18,23,30,34,35,144],[21,23,30,35,37,144],[30,35,38,144],[30,36,38,144],[31,38,40,59,65,144],[32,38,41,57,67,144],[32,39,41,56,68,71,76,83,90,91,96,144],[13,16,34,41,50,56,67,71,97,144],[12,16,35,41,52,55,66,71,96,144],[11,15,38,42,66,72,93,144],[40,44,92,144],[41,47,92,144],[42,48,93,144],[32,34,43,50,94,144],[26,52,96,144],[26,53,101,144],[25,55,107,144],[25,56,115,144],[24,56,114,144],[23,57,107,144],[21,58,103,144],[17,59,102,144],[12,59,100,144],[10,59,99,144],[5,60,98,144],[0,2,3,62,89,92,97,144],[0,71,85,95,97,144],[0,74,82,96,97,144],[0,76,77,96,97,144],[0,137],[0,97,98,134],[0,97,98,114,123,130],[0,97,99,108],[0,97],[0,94],[0,91],[0,89],[0,88],[0,86],[0,83],[0,81],[0,80],[0,78],[0,77],[0,77],[0,76],[0,75],[0,74],[0,74],[0,73],[0,73],[0,73],[0,72],[0,72],[0,72],[0,72],[0,72],[0,72]],"Atlas - Bay of Biscay":[[26,133],[26,136],[26,139],[25,144],[25,144],[25,144],[24,144],[24,144],[24,144],[24,144],[24,144],[24,144],[24,144],[25,144],[25,144],[25,144],[24,144],[22,144],[22,144],[22,144],[20,144],[20,144],[20,144],[21,144],[23,144],[29,94,101,144],[30,68,77,84,104,144],[31,62,105,144],[32,41,106,144],[106,144],[106,144],[107,144],[107,144],[107,144],[107,144],[107,144],[108,144],[108,144],[108,144],[109,144],[108,144],[108,144],[108,144],[108,144],[109,144],[109,144],[109,144],[109,111,113,144],[111,144],[109,144],[109,144],[110,144],[107,108,109,144],[109,144],[109,144],[109,144],[108,144],[105,144],[102,144],[101,144],[100,144],[99,144],[99,144],[99,144],[99,144],[98,144],[98,144],[94,144],[94,144],[92,144],[88,144],[84,144],[80,144],[73,144],[72,144],[72,144],[73,144],[72,144],[70,144],[69,144],[70,91,93,144],[74,90,100,101,105,144],[82,89,105,144],[104,144],[104,144],[104,144],[104,144],[104,144],[103,118,121,144],[102,109,124,144],[102,108,123,144],[101,108,123,144],[124,144],[126,144],[130,144],[134,144]],"Atlas - English Channel":[[22,144],[22,144],[24,144],[26,144],[26,144],[24,144],[23,144],[27,144],[26,144],[20,144],[20,144],[20,144],[21,144],[21,52,54,144],[23,51,55,144],[26,51,57,63,65,67,72,144],[29,50,73,144],[37,49,72,144],[40,49,71,144],[41,47,71,144],[71,144],[71,144],[71,144],[71,144],[71,144],[71,144],[71,144],[70,144],[62,64,70,144],[61,64,70,144],[69,144],[69,144],[69,84,97,144],[68,78,80,81,98,144],[67,77,100,144],[67,77,100,144],[67,76,98,144],[66,76,98,144],[66,76,98,144],[66,76,98,144],[67,69,72,75,99,144],[100,144],[101,144],[104,144],[105,144],[108,144],[112,144],[115,144],[116,144],[11,14,118,144],[6,15,119,144],[6,16,119,144],[7,17,120,144],[10,18,35,36,121,144],[11,20,34,38,121,144],[12,22,32,38,121,144],[14,28,30,39,121,144],[14,40,121,144],[15,40,121,144],[16,40,121,144],[17,40,121,144],[18,40,121,144],[19,41,56,57,63,64,74,77,121,144],[20,42,54,64,73,78,121,144],[21,46,52,64,71,78,121,144],[22,70,74,78,121,144],[23,73,99,100,121,144],[23,74,80,102,122,144],[23,74,76,105,122,144],[23,107,123,144],[24,111,124,144],[24,112,126,144],[27,112,130,144],[28,113,135,144],[28,115,137,144],[29,117,138,144],[30,42,45,118,140,144],[47,118,142,144],[48,118],[48,118],[49,118],[50,107],[38,45,51,106],[37,47,52,104],[36,48,53,105],[29,31,35,52,54,110],[29,53,54,110],[17,19,30,54,55,111],[15,21,27,110],[14,23,26,108],[14,110],[13,115],[13,116],[13,116],[13,116],[14,118]],"Atlas - Irish Sea":[[88,144],[90,144],[90,144],[91,144],[118,144],[119,144],[121,144],[122,144],[106,115,123,144],[103,118,125,144],[101,121,127,144],[91,96,99,127,129,144],[73,76,92,129,130,144],[69,79,88,131,132,144],[68,83,86,144],[68,144],[0,1,67,144],[0,2,67,144],[0,5,68,144],[0,10,72,144],[0,11,76,144],[0,12,80,144],[0,24,84,144],[0,39,88,144],[0,39,90,144],[0,38,92,144],[0,39,93,144],[0,40,94,144],[0,41,95,144],[0,42,96,144],[0,43,94,144],[0,43,94,144],[0,44,95,144],[0,44,94,144],[0,45,94,144],[0,46,80,84,93,144],[0,47,81,87,93,144],[0,47,83,144],[0,47,86,144],[0,47,87,144],[0,47,88,144],[0,46,86,144],[0,46,84,144],[0,45,83,94,97,144],[0,45,82,91,108,114,117,123,124,144],[0,45,83,90,116,144],[0,45,120,144],[0,45,119,144],[0,45,118,144],[0,44,119,144],[0,44,120,144],[0,43,120,144],[0,43,121,144],[0,42,119,144],[0,42,119,144],[0,41,119,144],[0,40,122,144],[0,41,123,144],[0,44,123,144],[0,50,78,83,124,144],[0,51,78,85,115,119,123,144],[0,52,79,86,113,144],[0,57,81,87,111,144],[0,58,82,88,110,144],[0,58,83,87,109,144],[0,56,107,144],[0,56,60,61,106,144],[0,57,58,61,106,144],[0,60,106,144],[0,59,107,144],[0,52,107,144],[0,54,72,74,108,144],[0,55,71,75,81,86,93,97,109,144],[0,54,70,76,78,89,91,99,111,144],[0,52,68,104,113,144],[0,51,68,107,116,144],[0,49,68,144],[0,10,12,48,71,144],[0,10,12,20,24,48,72,144],[0,11,12,21,25,47,73,144],[6,9,11,23,32,45,74,144],[12,23,75,144],[16,21,76,144],[16,17,54,58,77,144],[54,59,78,144],[54,60,66,70,79,144],[55,60,64,70,79,144],[55,60,63,70,79,144],[41,42,56,61,63,69,78,144],[41,46,56,62,63,68,76,144],[37,38,41,47,57,62,74,144],[37,46,58,63,75,144],[38,46,47,49,57,63,75,143],[41,45,47,50,57,63,75,141],[48,51,57,62,66,68,76,138],[49,52,57,62,66,70,79,112,121,134]],"Atlas - North Sea":[[0,49,60,144],[0,50,63,144],[0,6,8,52,65,144],[10,52,68,144],[11,45,71,144],[3,9,12,44,72,144],[2,47,72,76,78,144],[0,47,75,77,78,144],[0,47,76,144],[0,51,77,144],[0,51,77,144],[0,53,79,144],[0,54,80,144],[0,54,81,144],[0,55,81,144],[0,55,82,144],[0,55,82,144],[0,55,83,144],[0,55,83,144],[0,53,83,144],[0,40,43,51,84,144],[0,40,88,144],[0,41,84,85,89,144],[0,42,90,144],[1,41,92,144],[9,41,94,105,106,144],[9,40,106,144],[9,38,107,116,118,119,120,144],[10,39,108,115,120,144],[10,39,120,144],[10,38,121,123,124,144],[10,37,124,144],[11,37,124,142],[11,37,124,143],[7,36,124,144],[6,35,121,144],[5,33,122,138],[4,32,124,134],[4,29,123,134],[5,27,122,134],[0,1,6,26,122,133],[0,4,7,26,118,119,121,132,133,134,141,142],[0,25,121,131,132,134],[0,25,121,129,137,141],[0,24,121,130,134,142],[0,24,121,131,133,142],[0,24,121,131,133,142],[0,23,120,130,133,141],[0,23,117,131,134,141],[0,22,116,132],[0,20,116,134],[0,19,117,134,139,140],[0,17,117,136,139,140],[0,7,11,14,117,136],[0,9,116,137],[0,12,116,137,139,140],[0,13,116,142],[0,11,116,143],[0,12,116,142],[0,14,117,119,122,137],[0,15,119,120,122,137],[0,16,118,123,126,137],[0,17,118,123,127,137],[0,18,119,124,127,137],[0,18,120,138],[0,19,124,138],[0,19,130,139],[0,20,131,139],[0,21,132,139],[0,21,133,139],[2,21,136,139],[],[0,1],[],[0,2],[0,3,102,103,105,114],[0,5,102,117],[0,7,99,120],[0,9,96,121],[0,9,94,123],[1,9,92,124],[92,126],[91,127],[7,8,91,128],[8,11,92,95,97,130],[7,10,95,131,132,136],[95,137],[88,91,95,138,142,144],[88,93,96,138,141,144],[88,138,140,144],[88,138,140,144],[89,144],[87,89,91,92,94,144],[88,91,95,144],[88,92,94,144],[26,27,88,92,95,144]],"Atlas - Baltic Sea":[[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,29,33,144],[0,29,31,144],[0,31,33,144],[0,7,12,29,35,144],[0,7,13,27,38,144],[0,8,16,24,42,144],[0,5,6,8,17,26,45,144],[0,2,8,9,18,21,23,26,46,63,69,144],[23,26,47,62,70,144],[24,26,50,61,71,144],[9,13,52,61,71,144],[5,6,8,15,56,61,72,144],[5,6,8,10,13,15,72,144],[13,15,16,18,76,77,81,144],[2,6,12,15,34,37,81,144],[0,6,12,16,34,36,81,144],[0,6,9,17,81,144],[0,6,9,17,23,26,81,144],[0,6,9,17,21,31,81,144],[1,5,8,17,21,31,80,144],[8,19,22,31,80,144],[10,19,22,31,80,144],[4,5,11,12,14,19,21,31,80,144],[0,2,14,19,20,32,80,144],[0,2,15,19,20,34,80,144],[0,2,19,35,79,144],[0,3,4,5,19,43,79,144],[0,7,20,44,46,47,79,144],[0,7,20,44,46,48,79,144],[0,6,21,45,46,48,79,144],[0,3,21,45,46,48,79,144],[0,2,20,46,47,49,79,144],[0,2,19,46,47,49,80,144],[0,2,18,47,48,49,80,144],[0,3,17,47,49,50,59,60,81,98,99,144],[0,3,17,47,59,60,82,96,101,144],[0,4,16,47,50,51,59,61,82,95,103,144],[0,4,16,47,59,63,82,95,103,144],[0,4,15,47,59,63,83,94,104,144],[0,4,15,48,59,64,83,93,103,144],[0,4,14,48,59,63,84,92,103,144],[3,4,14,48,59,64,87,91,103,144],[13,48,60,64,103,144],[13,48,62,65,103,144],[13,48,103,144],[11,48,87,88,104,144],[11,48,87,88,104,144],[11,49,87,89,104,144],[11,49,86,92,101,102,104,144],[10,48,86,94,99,144],[9,49,86,95,98,144],[9,49,89,96,98,144],[9,51,97,144],[9,53,90,92,97,144],[9,54,89,93,97,144],[9,56,89,93,97,144],[0,2,9,58,90,91,97,144],[0,3,8,60,97,144],[0,3,6,61,98,144],[0,4,5,58,59,62,101,144],[0,3,5,60,103,127,129,144],[0,4,5,62,107,120,130,144],[0,63,112,114,130,144],[0,64,130,131,132,144],[0,65,133,144],[0,64,94,96,137,144],[0,64,95,101],[0,63,90,92,94,105,143,144],[0,62,69,73,90,109,137,144],[0,61,71,73,87,89,90,112,136,144],[0,59,88,115,134,144],[0,58,86,122,133,144],[0,55,81,82,83,130,134,144],[0,53,82,144],[0,52,82,144],[0,52,82,144],[0,52,82,144],[0,52,82,144],[0,52,82,144],[0,52,83,144],[0,52,83,144],[0,52,83,144],[0,52,83,144],[0,52,83,144],[0,53,83,144],[0,53,83,144],[0,53,82,144],[0,54,81,144]],"Atlas - Skagerrak":[[58,74,76,79,93,94,107,113,116,119],[58,72,85,91,94,95,107,113],[58,72,82,92,107,113],[58,74,80,93,106,114],[59,74,79,93,100,117],[59,75,78,93,99,118],[58,74,78,93,99,118],[58,74,78,92,99,118,129,137],[57,74,78,92,99,116,126,144],[54,74,78,92,99,116,127,144],[52,74,80,91,98,116,127,144],[51,76,83,86,89,90,98,117,120,122,127,144],[50,77,96,122,127,144],[51,78,96,121,127,144],[51,80,97,98,100,107,109,121,127,144],[51,80,89,90,102,107,110,121,127,144],[51,80,88,90,103,107,111,121,126,144],[51,83,88,90,103,107,111,120,125,144],[51,83,110,121,124,144],[51,84,111,121,123,144],[51,84,113,121,123,144],[50,84,115,118,122,144],[50,85,121,144],[50,85,88,91,121,144],[50,93,120,121,124,144],[50,94,124,144],[50,94,123,144],[50,94,123,144],[51,94,126,144],[51,57,59,92,126,144],[51,55,60,85,126,144],[60,85,125,144],[54,57,61,84,123,144],[53,61,62,84,122,144],[53,61,67,84,121,144],[53,62,67,84,120,144],[53,62,68,84,119,144],[54,63,68,84,118,144],[55,64,68,85,117,144],[57,86,117,144],[58,86,116,144],[70,87,115,144],[72,88,115,144],[73,88,94,97,114,144],[74,88,114,144],[75,88,113,144],[76,88,113,144],[77,88,111,144],[78,88,110,144],[79,87,110,144],[84,88,110,144],[86,88,109,144],[108,144],[107,144],[107,144],[107,144],[107,144],[106,144],[32,43,104,144],[26,28,31,47,103,144],[25,49,103,144],[27,53,103,144],[23,55,103,144],[20,57,103,144],[18,58,102,144],[16,59,100,144],[14,61,100,144],[12,62,100,144],[10,63,100,144],[9,65,100,144],[9,67,99,144],[9,68,99,144],[9,70,99,144],[9,70,99,144],[9,17,18,70,99,144],[9,15,19,73,98,144],[10,12,16,75,77,80,98,144],[15,75,76,83,98,144],[15,84,99,144],[15,85,98,144],[3,8,16,86,93,144],[3,9,15,86,92,144],[3,10,16,87,92,144],[3,14,17,87,91,144],[3,16,18,87,90,144],[3,18,20,87,90,144],[4,20,21,87,90,144],[4,89,90,144],[5,89,90,144],[2,4,7,11,13,144],[2,5,14,144],[2,7,17,144],[2,8,12,144],[3,9,12,144],[3,10,13,144],[4,11,14,144]],"Atlas - Gulf of Finland":[[15,17,50,144],[16,18,50,144],[17,18,50,144],[50,144],[16,19,50,144],[15,20,50,144],[13,25,51,144],[14,27,44,47,51,144],[14,28,42,47,51,144],[14,29,40,144],[14,31,39,144],[14,33,39,144],[19,32,39,144],[19,30,38,144],[22,24,26,28,31,34,37,144],[31,33,37,144],[37,144],[22,24,38,144],[22,25,38,144],[21,27,37,144],[21,28,36,144],[20,29,36,144],[18,28,36,144],[22,27,36,144],[22,25,36,144],[23,24,36,144],[37,144],[37,144],[37,144],[38,144],[41,144],[45,144],[45,144],[47,144],[48,86,100,144],[54,83,101,144],[56,82,102,144],[65,76,102,144],[65,72,102,144],[102,144],[102,105,106,144],[101,103,107,144],[107,144],[108,109,114,144],[29,31,115,144],[30,32,116,128,132,144],[31,33,116,125,132,144],[32,35,117,120,131,144],[32,44,130,144],[21,25,30,51,129,144],[21,26,29,51,128,144],[11,12,22,26,29,54,127,144],[18,19,22,26,28,58,126,144],[18,19,23,61,116,144],[17,19,23,64,114,144],[17,20,23,65,68,69,113,144],[17,18,23,71,112,144],[20,72,110,144],[17,72,74,77,109,144],[15,78,80,85,109,144],[4,6,13,79,80,87,91,96,110,144],[4,5,9,10,12,79,81,99,110,144],[7,104,110,144],[7,106,110,144],[6,144],[6,144],[6,144],[6,144],[6,144],[6,144],[6,144],[6,144],[6,144],[6,144],[7,144],[7,144],[8,144],[8,144],[8,144],[8,144],[8,144],[8,144],[8,144],[8,144],[8,144],[9,144],[9,144],[9,144],[8,144],[8,144],[8,144],[7,144],[7,144],[6,144],[6,144],[4,144]],"Atlas - Adriatic Sea":[[65,83,108,116,141,144],[59,83,108,116,140,144],[57,84,107,116,137,144],[55,85,106,116,135,144],[53,86,105,115,133,144],[53,87,98,115,133,144],[53,88,95,113,132,144],[53,89,94,112,134,144],[53,110,133,144],[52,108,132,144],[43,47,50,107,132,144],[34,35,44,105,132,144],[43,102,133,144],[37,99,133,144],[37,97,134,144],[36,95,134,144],[35,93,134,144],[34,91,134,144],[33,87,134,144],[32,84,134,144],[19,21,25,80,134,144],[17,77,134,144],[16,74,134,144],[12,72,134,144],[10,70,134,144],[9,70,135,144],[7,71,136,144],[6,73,136,144],[5,75,136,144],[3,75,134,144],[2,75,131,144],[1,56,129,144],[0,53,128,144],[0,51,127,144],[0,49,126,144],[0,47,124,144],[0,45,123,144],[0,44,121,144],[0,42,119,144],[0,40,116,144],[0,39,114,144],[0,38,112,144],[0,37,110,144],[0,36,108,144],[0,36,105,144],[0,35,101,144],[0,34,97,144],[0,34,85,86,91,92,95,96,99,144],[0,34,98,144],[0,33,96,144],[0,33,81,85,94,144],[0,32,81,83,92,144],[0,32,81,87,91,144],[0,31,80,87,89,144],[0,30,86,144],[0,30,83,144],[0,29,72,144],[0,28,71,144],[0,25,70,144],[0,23,69,144],[0,21,67,144],[0,19,65,144],[0,17,63,144],[0,14,61,144],[0,12,60,144],[0,10,59,144],[0,8,57,144],[0,7,57,144],[0,7,57,58,60,144],[0,6,56,58,60,144],[0,6,54,57,58,144],[0,6,53,144],[0,5,52,144],[0,5,51,144],[0,5,53,144],[0,5,43,45,52,144],[0,5,43,45,48,50,52,144],[0,9,34,36,42,45,52,144],[0,9,32,37,42,45,52,144],[0,9,32,38,42,44,48,50,52,144],[0,7,31,38,42,43,45,50,52,144],[0,7,30,39,42,43,45,49,51,144],[0,6,29,40,46,48,49,144],[0,5,29,41,47,144],[0,5,29,41,46,144],[0,5,28,144],[0,5,28,144],[0,6,9,10,28,144],[0,14,30,144],[0,16,32,144],[0,20,31,144],[0,21,25,27,30,144],[0,144],[0,144],[0,144],[0,144]],"Atlas - Sicily and Malta":[[0,8],[0,9],[0,9],[0,9],[0,10],[0,10],[0,10],[0,10],[0,9],[0,9],[0,9],[0,8],[0,8,81,86],[0,7,78,89],[0,7,77,90],[0,7,76,91],[0,6,75,92],[0,5,74,92],[0,2,73,92],[72,93],[71,93],[71,93],[71,92],[70,92],[70,92],[70,91],[70,90],[71,89],[71,88],[71,87],[72,84],[73,83],[76,80],[94,100],[88,103],[22,27,83,104],[0,2,19,30,80,105],[0,5,18,31,79,105],[0,7,17,32,78,105],[0,8,16,32,77,106],[0,9,16,32,77,106],[0,9,16,33,76,106],[0,9,15,33,74,107],[0,10,15,33,67,108],[0,10,15,32,64,109],[0,10,16,32,62,109],[0,10,16,32,60,109],[0,10,16,31,58,110],[0,9,17,30,56,110],[0,9,18,29,54,110],[0,9,19,28,52,110],[0,8,22,25,50,110],[0,8,49,109],[0,8,46,109],[0,7,39,109],[0,6,36,108],[0,3,34,107],[33,107],[32,107],[31,107],[30,107],[29,108],[29,108],[28,109,112,123],[28,126],[28,127],[27,128],[27,128],[27,129],[27,129],[28,130],[28,131],[28,133],[29,134],[29,136],[30,137],[30,138],[31,139],[32,140],[33,66,68,140],[35,64,83,140],[36,62,85,141],[37,46,47,60,88,141],[40,43,50,57,98,141],[101,141],[105,141],[110,142],[110,144],[110,144],[111,144],[111,144],[111,144],[112,144],[113,144],[114,144],[116,144]],"Atlas - Corsica and Sardinia":[[],[],[],[],[],[],[],[],[],[61,71],[49,54,55,73],[47,75],[46,76],[45,77,83,94],[44,95],[44,96],[44,97],[44,98],[44,99],[44,99],[45,100],[45,100],[45,100],[45,101],[45,101],[45,101],[45,101],[46,102],[46,102],[45,102],[45,103],[45,103],[45,103],[45,103],[45,103],[45,104],[42,105],[40,106],[39,106],[38,106],[37,106],[37,106],[37,106],[37,105],[37,105],[37,104],[37,103],[37,102],[38,101],[39,100],[39,99],[40,54,58,98],[41,53,63,97],[42,52,62,96],[43,51,61,94],[60,91],[59,91],[58,92],[57,92],[56,92],[55,94],[54,95],[54,96],[53,97],[52,98],[52,98],[52,98],[51,98],[51,98],[51,98],[51,97,111,125,138,144],[51,97,110,126,135,144],[52,97,109,127,133,144],[53,97,108,128,130,144],[54,96,107,144],[55,95,107,144],[57,94,107,144],[59,94,107,144],[61,94,107,144],[69,94,108,144],[73,94,109,144],[79,94,110,144],[80,93,118,144],[0,4,81,92,117,144],[0,7,82,91,116,144],[0,12,84,90,115,144],[0,20,114,144],[0,31,113,144],[0,39,113,144],[0,42,112,144],[0,44,110,144],[0,45,109,144],[0,46,108,144],[0,47,107,144],[0,47,107,144],[0,47,107,144]],"Atlas - Iceland":[[],[],[],[],[],[],[],[],[],[],[73,78],[66,81],[64,84],[61,85],[56,85],[55,85],[54,86],[54,87],[51,54,55,90],[50,94],[28,43,48,99],[28,44,47,101],[28,103],[27,104],[27,30,32,105],[28,29,35,106],[36,107],[37,108],[38,110],[38,113],[39,115],[39,120],[36,39,40,122],[37,40,41,123],[36,125],[36,126],[37,126],[33,127],[33,39,40,127],[33,127],[33,127],[32,131],[13,17,31,132],[12,133],[12,133],[12,134],[18,134],[21,23,24,134],[26,136],[35,137],[38,137],[33,37,39,137],[31,135],[31,136],[32,136],[33,46,47,135],[35,46,47,134],[37,46,47,136],[12,16,38,45,48,136],[10,18,37,44,48,136],[7,22,31,44,49,136],[7,44,49,134],[9,10,12,43,50,53,55,133],[12,42,51,52,55,128],[12,17,18,41,56,128],[11,15,20,43,56,127],[11,13,17,44,56,82,83,122,124,127],[15,44,56,64,67,81,83,123],[15,44,56,63,67,81,83,123],[17,44,56,62,67,80,82,124],[17,29,31,43,56,62,67,79,82,124],[15,29,31,43,56,61,67,78,81,124],[15,24,31,43,56,60,67,78,81,88,91,123],[17,24,31,42,56,59,67,77,80,87,92,120],[17,23,29,40,70,76,80,86,92,119],[18,21,27,39,72,75,81,85,93,97,99,119],[25,38,94,95,102,120],[25,37,102,113,115,120],[29,36,103,112,117,121],[25,26,28,34,102,111,119,122],[23,33,102,111,120,123],[24,32,102,111],[102,110],[102,109],[105,108],[],[],[],[],[],[],[],[],[],[],[]],"Atlas - Caspian Sea":[[0,144],[0,144],[0,144],[0,144],[0,144],[0,95,105,144],[0,87,113,144],[0,83,122,126,130,144],[0,80,129,144],[0,77,129,144],[0,76,128,144],[0,74,128,144],[0,63,128,144],[0,59,127,144],[0,58,127,144],[0,57,127,144],[0,57,127,144],[0,56,127,144],[0,56,127,144],[0,56,127,144],[0,56,127,144],[0,56,127,144],[0,56,128,144],[0,56,127,144],[0,57,126,144],[0,61,125,144],[0,62,122,144],[0,63,117,144],[0,62,118,120,122,144],[0,63,122,144],[0,63,122,144],[0,64,114,115,121,144],[0,64,112,144],[0,65,112,144],[0,70,111,144],[0,76,111,144],[0,73,112,144],[0,66,113,126,129,144],[0,64,113,119,121,124,134,144],[0,63,114,115,140,144],[0,61,139,144],[0,60,138,144],[0,59,112,113,135,144],[0,58,111,113,132,144],[0,56,109,113,130,144],[0,54,108,113,130,144],[0,52,108,113,129,144],[0,49,107,114,128,144],[0,48,107,117,127,144],[0,47,108,144],[0,45,109,144],[0,43,109,144],[0,41,110,144],[0,40,109,144],[0,39,105,144],[0,37,98,144],[0,36,97,144],[0,36,91,144],[0,36,91,144],[0,36,91,144],[0,37,90,144],[0,35,88,144],[0,35,87,144],[0,34,86,144],[0,34,85,144],[0,32,84,144],[0,29,77,144],[0,25,76,144],[0,25,76,86,91,144],[0,27,89,144],[0,29,87,144],[0,31,87,144],[0,33,89,144],[0,34,91,144],[0,35,92,113,116,144],[0,36,109,110,114,144],[0,37,112,144],[0,45,113,144],[0,49,114,144],[0,53,116,144],[0,55,116,144],[0,59,117,144],[0,61,117,144],[0,63,116,144],[0,71,117,144],[0,75,117,144],[0,78,102,104,116,144],[0,84,96,107,108,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144]],"Atlas - Red Sea":[[0,119],[0,116],[0,115],[0,112],[0,111],[0,110],[0,107],[0,105],[0,103],[0,102,132,134],[0,100,130,139,140,143],[0,97,130,144],[0,94,129,144],[0,90,129,144],[0,85,129,144],[0,82,128,144],[0,81,127,144],[0,80,126,144],[0,79,126,144],[0,78,126,144],[0,77,125,144],[0,76,125,144],[0,76,124,144],[0,75,125,144],[0,75,125,144],[0,75,125,144],[0,74,125,144],[0,73,124,144],[0,73,124,144],[0,72,124,144],[0,71,123,144],[0,70,123,144],[0,68,122,144],[0,65,121,144],[0,64,119,144],[0,61,118,144],[0,58,117,144],[0,57,116,144],[0,56,114,144],[0,55,112,144],[0,55,110,144],[0,54,109,144],[0,54,108,144],[0,54,107,144],[0,53,106,144],[0,53,105,144],[0,53,104,144],[0,53,104,144],[0,52,103,144],[0,52,101,144],[0,52,100,144],[0,52,98,144],[0,52,96,144],[0,51,94,144],[0,50,91,144],[0,50,87,144],[0,50,86,144],[0,47,85,144],[0,45,83,144],[0,42,83,144],[0,39,83,144],[0,38,84,144],[0,37,84,144],[0,36,83,144],[0,35,83,144],[0,35,83,144],[0,35,82,144],[0,34,82,144],[0,34,81,144],[0,34,80,144],[0,32,79,144],[0,31,78,144],[0,30,77,144],[0,29,76,144],[0,28,75,144],[0,27,73,144],[0,26,71,144],[0,25,68,144],[0,24,64,144],[0,23,63,144],[0,22,63,144],[0,21,62,144],[0,20,62,144],[0,19,61,144],[0,18,59,144],[0,17,58,144],[0,17,56,144],[0,16,55,144],[0,15,54,144],[0,14,52,144],[0,13,51,144],[0,13,50,144],[0,13,49,144],[0,12,48,144],[0,12,46,144],[0,12,45,144]],"Atlas - Persian Gulf":[[0,70,76,144],[0,69,79,96,99,144],[0,69,96,99,102,143],[0,69,97,99,105,142],[0,64,90,92,107,141],[0,63,107,140],[0,63,108,139],[0,63,108,138],[0,62,109,137],[0,64,110,137],[0,64,111,136],[0,65,112,136],[0,54,55,65,113,136],[0,53,55,66,115,135],[0,52,55,66,116,135],[0,51,55,66,117,135],[0,51,54,66,119,135],[0,51,54,66,119,135],[0,50,54,65,120,135],[0,50,54,65,121,135],[0,49,55,65,122,135],[0,48,55,65,124,135],[0,47,56,65,125,134],[0,46,56,65,127,134],[0,46,56,66,128,134],[0,45,57,66,129,135],[0,45,50,52,57,65,130,135],[0,44,50,52,58,64,130,135],[0,44,50,52,59,63,131,135],[0,46,50,52,131,135],[0,46,50,51,132,135],[0,46,134,136],[0,46],[0,45],[0,44,110,112],[0,44,108,114],[0,44,106,116,120,124],[0,45,96,118,123,129],[0,44,95,122,125,131],[0,42,93,123,126,132],[0,39,93,124,129,133,143,144],[0,38,90,128,142,144],[0,37,88,130,141,144],[0,35,85,133,137,144],[0,34,84,144],[0,33,82,144],[0,32,81,144],[0,32,81,144],[0,31,80,144],[0,28,79,144],[0,27,76,144],[0,26,74,144],[0,26,72,144],[0,26,65,144],[0,25,64,144],[0,25,63,144],[0,24,62,144],[0,23,62,144],[0,23,61,144],[0,22,60,144],[0,22,60,144],[0,21,59,144],[0,21,59,144],[0,20,59,144],[0,20,58,144],[0,19,58,144],[0,19,56,144],[0,18,55,144],[0,17,56,144],[0,17,55,144],[0,16,53,144],[0,16,53,144],[0,16,53,144],[0,15,53,144],[0,11,52,144],[0,12,51,144],[0,14,15,16,50,144],[0,19,49,144],[0,20,48,144],[0,15,16,19,47,144],[0,15,16,18,46,144],[0,14,17,18,20,22,46,144],[0,26,45,144],[0,27,36,40,45,144],[0,28,34,42,44,144],[0,28,32,144],[0,28,30,144],[0,28,30,31,32,144],[0,30,32,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144]],"Atlas - Horn of Africa":[[0,41],[0,42],[0,44],[0,46],[0,48],[0,51],[0,54],[0,57],[0,59],[0,62],[0,64],[0,65],[0,67],[0,68],[0,70],[0,72],[0,73],[0,75],[0,76],[0,78],[0,79],[0,80],[0,82],[0,83],[0,84],[0,85],[0,86],[0,87],[0,88],[0,89],[0,90],[0,91],[0,92],[0,93],[0,93],[0,94],[0,95],[0,95],[0,96],[0,97],[0,98],[0,99],[0,100],[0,101],[0,101],[0,103],[0,104],[0,105],[0,106],[0,107],[0,108],[0,109],[0,110],[0,111],[0,111],[0,111],[0,112],[0,112],[0,112],[0,112],[0,44,51,114],[0,42,54,114],[0,40,58,64,68,114],[0,38,72,114],[0,37,74,114],[0,36,86,114],[0,35,98,114],[0,32,105,115],[0,29,107,115],[0,33,109,114],[0,35],[0,35],[0,35,139,144],[0,34,137,144],[0,32,39,45,138,141],[0,32,36,52],[0,28,35,53],[0,27,34,56],[0,25,34,58],[0,24,34,70],[0,23,34,75],[0,20,34,78],[0,18,33,80],[0,17,32,90],[0,15,32,92],[0,14,31,93],[0,13,31,95],[0,9,31,98],[0,7,30,105],[0,2,30,108],[0,1,29,115],[29,120],[29,123],[0,2,28,125],[0,1,29,125],[29,125]],"Atlas - Gulf of Guinea":[[140,142,143,144],[139,144],[138,144],[139,144],[138,144],[138,144],[137,144],[136,144],[136,144],[135,144],[134,144],[133,144],[132,144],[131,144],[131,144],[129,144],[129,144],[128,144],[127,144],[125,144],[124,144],[124,144],[122,144],[122,144],[121,144],[120,144],[120,144],[120,144],[119,144],[118,144],[118,144],[117,144],[119,144],[120,144],[121,144],[121,144],[121,144],[103,105,123,144],[121,144],[121,144],[122,144],[122,144],[122,144],[121,144],[122,144],[122,144],[123,144],[124,144],[124,144],[124,144],[124,144],[124,144],[124,144],[124,144],[124,144],[116,117,124,144],[115,118,124,144],[116,118,123,144],[122,144],[123,144],[119,144],[118,144],[14,17,99,107,118,144],[11,19,98,114,116,144],[9,22,97,144],[7,25,47,52,97,144],[5,29,43,55,96,144],[4,36,38,58,96,144],[3,60,96,144],[2,63,95,144],[0,68,94,144],[0,69,93,144],[0,71,92,144],[0,75,91,144],[0,84,85,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144]],"Atlas - Mozambique Channel":[[0,7],[0,7],[0,7],[0,7],[0,7],[0,6],[0,5],[0,6],[0,7],[0,8,98,104],[0,10,96,106],[0,13,93,112],[0,17,91,114],[0,20,91,115],[0,23,90,115],[0,25,89,116],[0,26,88,116],[0,26,88,117],[0,27,88,117],[0,26,88,118],[0,26,88,118],[0,26,89,119],[0,27,88,119],[0,27,88,119],[0,27,87,120],[0,27,86,120],[0,27,86,120],[0,27,85,120],[0,27,85,121],[0,25,85,121],[0,25,85,122],[0,25,86,123],[0,25,87,123],[0,24,87,123],[0,24,88,124],[0,24,90,124],[0,23,90,125],[0,23,91,125],[0,22,92,125],[0,21,92,126],[0,21,93,126],[0,21,94,127],[0,21,94,127],[0,23,94,127],[0,25,94,128],[0,26,94,128],[0,27,93,129],[0,29,93,129],[0,30,93,130],[0,33,93,130],[0,34,92,131],[0,35,91,131],[0,37,91,131],[0,37,91,132],[0,38,91,132],[0,40,91,132],[0,42,91,132],[0,44,91,132],[0,47,91,132],[0,51,92,133],[0,54,93,133],[0,56,94,134],[0,58,94,135],[0,59,94,135],[0,60,95,135],[0,61,99,134],[0,62,103,134,137,138],[0,63,109,134,136,139],[0,64,109,134,135,139],[0,65,111,140],[0,66,114,139],[0,66,115,139],[0,66,116,117,118,138],[0,67,119,138],[0,67,120,138],[0,66,119,138],[0,66,120,138],[0,65,121,137],[0,65,120,137],[0,65,120,137],[0,65,124,137],[0,65,126,136],[0,65,127,136],[0,65,128,135],[0,65,99,100,128,135],[0,65,128,134],[0,65,127,133],[0,65,128,132],[0,65,94,95,129,131],[0,65],[0,64],[0,64,85,86],[0,64,85,86],[0,64],[0,64],[0,65]],"Atlas - Southern Africa":[[],[],[],[],[],[],[],[],[],[],[46,49],[44,50],[44,52],[42,59],[41,60],[38,61,74,77],[38,82],[39,82],[39,87],[38,89],[38,91],[37,92],[37,93],[36,95],[36,96],[35,97],[37,98],[38,99],[38,100],[38,101],[38,101],[38,102],[38,103],[38,104],[37,105],[37,106],[36,107],[36,108],[35,108],[34,109],[34,110],[34,110],[33,111],[33,111],[32,112],[32,112],[32,113],[31,113],[31,114],[31,114],[30,115],[30,115],[30,116],[30,116],[29,117],[29,118],[28,119],[28,120],[27,121],[26,122],[26,122],[25,123],[24,123],[23,123],[22,123],[22,123],[21,124],[21,124],[20,124],[20,124],[20,125],[20,125],[19,125],[19,125],[19,125],[19,125],[19,125],[18,125],[18,124],[18,123],[18,124],[18,124],[17,125],[17,125],[17,126],[17,128],[17,129],[17,132],[17,134],[17,136],[16,138],[16,139],[16,139],[15,140],[15,140],[15,141]],"Atlas - Arabian Sea":[[0,10],[0,10,140,143],[0,11,139,144],[0,11,138,144],[0,12,137,144],[0,12,137,144],[0,13,136,144],[0,14,136,144],[0,14,136,144],[0,14,136,144],[0,14,135,144],[0,14,135,144],[0,14,135,144],[0,15,134,144],[0,15,134,144],[0,15,134,144],[0,15,133,144],[2,15,133,144],[8,15,132,144],[11,16,132,144],[12,16,131,144],[131,144],[130,144],[27,30,129,144],[26,31,129,144],[129,144],[128,144],[128,144],[128,144],[128,144],[128,144],[127,144],[0,4,127,144],[0,5,127,144],[0,6,126,144],[0,7,126,144],[0,10,125,144],[0,12,124,144],[0,16,124,144],[0,18,124,144],[0,20,123,144],[0,21,123,144],[0,20,122,144],[0,21,122,144],[0,21,122,144],[0,23,121,144],[0,26,121,144],[0,29,121,144],[0,34,121,144],[0,35,121,144],[0,35,120,144],[0,35,120,144],[0,36,120,144],[0,41,120,144],[0,41,120,144],[0,42,119,144],[0,42,119,144],[0,43,119,144],[0,47,119,144],[0,47,119,144],[0,47,119,144],[0,47,118,144],[0,47,118,144],[0,47,118,144],[0,47,118,144],[0,48,119,144],[0,51,119,144],[0,51,119,144],[0,52,107,112,119,144],[0,52,106,114,119,144],[0,53,105,115,118,144],[0,54,104,116,118,144],[0,55,103,116,118,144],[0,56,103,116,118,144],[0,56,101,116,118,144],[0,57,101,117,118,144],[0,57,103,144],[0,56,106,144],[0,55,107,144],[0,54,101,144],[0,53,99,144],[0,52,98,144],[0,52,98,144],[0,49,97,144],[0,45,94,144],[0,19,22,43,93,144],[0,18,31,43,93,144],[0,17,31,42,92,144],[0,17,32,41,92,144],[0,17,33,41,90,144],[0,13,14,18,34,40,90,144],[0,13,14,17,35,40,62,70,73,74,89,144],[0,12,14,17,36,40,56,86,89,144],[0,11,14,17,37,40,49,144],[0,11,14,17,38,40,45,144],[0,10,15,17,39,40,45,144]],"Atlas - Bay of Bengal":[[12,24,139,140,142,144],[13,24,142,144],[13,23,139,144],[0,1,13,23,138,144],[0,1,14,22,138,144],[0,2,14,21,139,144],[0,3,14,20,139,144],[0,5,15,20,139,144],[0,7,15,19,139,144],[0,7,15,18,140,144],[0,7,14,16,140,144],[0,8,141,144],[0,9,141,144],[0,9,140,144],[0,13,140,144],[0,13,140,144],[0,13,98,100,140,144],[0,13,141,144],[0,13,141,144],[0,13,142,144],[0,13,142,144],[0,12,142,144],[0,13,100,101,142,144],[0,13,100,101,141,144],[0,13,100,101,141,144],[0,14,101,102,141,144],[0,15,101,102,141,144],[0,15,101,103,139,140,141,144],[0,16,101,103,141,144],[0,16,101,102,141,144],[0,16,101,102,141,144],[0,16,102,103,140,144],[0,16,102,103,140,144],[0,15,139,144],[0,16,138,144],[0,15,137,144],[0,15,137,144],[0,15,137,144],[0,15,137,144],[0,15,136,144],[0,15,136,144],[0,15,136,144],[0,15,135,144],[0,15,135,144],[0,15,135,144],[0,16,135,144],[0,16,135,144],[0,21,116,121,134,144],[0,22,111,121,134,144],[0,23,111,123,134,144],[0,28,111,125,133,144],[0,30,112,127,132,144],[0,30,112,129,132,144],[0,30,112,129,131,144],[0,30,113,129,131,144],[0,32,113,129,130,144],[0,34,113,144],[0,36,113,144],[0,37,113,144],[0,38,113,144],[0,39,113,144],[0,42,112,144],[0,43,112,144],[0,44,111,144],[0,45,111,144],[0,46,110,144],[0,47,107,144],[0,48,107,144],[0,49,107,144],[0,50,108,144],[0,50,52,54,107,144],[0,57,103,104,106,144],[0,58,103,144],[0,60,102,144],[0,60,100,144],[0,61,99,144],[0,61,98,144],[0,61,97,144],[0,61,97,144],[0,61,96,144],[0,62,96,144],[0,66,95,144],[0,68,69,78,95,144],[0,81,83,84,95,144],[0,88,95,144],[0,88,95,144],[0,88,94,144],[0,87,88,90,93,144],[0,144],[0,86,87,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144]],"Atlas - Sri Lanka and Tamil Nadu":[[],[],[],[],[],[],[],[],[],[69,77],[65,81],[63,86],[62,91],[61,93],[60,95],[60,97],[59,98],[59,99],[58,100],[57,101],[57,102],[56,102],[56,103],[56,103],[56,103],[56,103],[56,103],[56,103],[55,103],[55,102],[55,102],[55,101],[54,100],[54,99],[54,98],[5,15,54,97],[3,18,54,96],[1,21,54,95],[0,23,54,94],[0,24,54,93],[0,25,55,93],[0,26,56,93],[0,26,56,92],[0,26,57,91],[0,27,58,89],[0,28,58,88],[0,29,56,87],[0,34,55,86],[0,40,46,50,55,85],[0,51,55,84],[0,51,56,60,61,82],[0,51,61,81],[0,50,62,80],[0,49,59,79],[0,43,57,78],[0,44,56,76],[0,46,56,74],[0,47,56,72],[0,48,57,70],[0,49,60,69],[0,49],[0,59],[0,60],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,61],[0,60],[0,60],[0,60],[0,60],[0,60],[0,61],[0,61],[0,62],[0,63],[0,64],[0,66],[0,67],[0,67],[0,68],[0,69],[0,69],[0,69],[0,70],[0,70],[0,70]],"Atlas - Strait of Malacca":[[43,47,69,127],[69,124],[69,122],[68,120],[67,120],[66,119,133,136],[38,40,64,120,132,137],[38,40,63,120,133,136],[38,41,62,123],[39,40,61,119,120,122,136,138,140,143],[38,40,60,120,136,140],[38,39,60,122,136,138],[59,124],[57,124],[54,124],[52,123],[51,111,112,121],[50,112,115,120],[50,113,115,116],[27,30,49,112,114,116],[27,30,49,111,118,119],[26,30,48,104,106,112,117,119],[25,31,48,102,104,112,113,114,130,131,136,137],[23,31,48,101,103,109,111,114,135,138],[22,30,47,100,101,103,104,113,127,129,132,133,134,138],[21,29,47,99,100,103,107,110,127,130,132,138],[21,27,46,99,100,103],[19,26,46,98,99,102,124,125],[18,25,45,97,100,102,119,121,122,127],[20,24,45,96,100,104,118,127,129,132],[45,94,97,102,118,128,129,132],[44,93,116,132],[43,89,113,131],[42,91,110,131],[41,86,87,92,107,130],[40,85,86,92,106,130],[38,76,78,85,87,92,104,129],[35,75,77,83,102,128],[33,72,77,82,99,128],[29,71,97,127],[6,7,27,70,96,126],[4,7,27,69,94,126],[2,6,27,68,93,125],[0,4,27,66,90,124],[0,3,26,65,88,122],[26,64,87,120,130,131],[25,64,85,119],[23,63,85,119],[22,62,85,119],[21,61,85,119],[20,59,85,119],[19,57,84,119],[18,55,83,119],[17,53,82,119],[16,51,81,119],[15,49,80,118],[13,46,79,118],[8,44,77,118],[6,43,76,118],[5,42,76,118],[4,39,76,119],[3,37,76,119],[1,36,75,119],[0,36,74,119],[0,36,74,119],[0,35,74,119],[0,34,74,119],[0,33,74,119],[0,32,73,119],[0,31,73,119],[0,30,72,118],[0,29,72,118],[0,27,71,117],[0,26,71,116],[0,8,10,18,22,24,71,115],[0,2,67,69,71,115],[67,69,70,114],[70,113],[70,111],[70,108],[70,107],[70,106],[70,104],[69,103],[69,102],[68,102],[68,98],[60,62,67,96],[59,62,66,94],[65,93],[58,59,64,92],[63,91],[62,90],[60,89],[59,79,84,87],[59,78]],"Atlas - Java Sea":[[115,123],[108,113,115,126],[100,101,108,113,115,128,129,133,142,144],[92,95,100,102,108,113,115,124,127,135,142,144],[88,94,99,104,108,114,116,123,127,135,142,144],[86,93,97,105,109,114,118,120,125,135],[67,82,83,93,95,104,110,114,121,122,124,128,130,131],[60,97,98,103,124,127],[58,94],[55,94],[53,94],[35,41,48,83,87,92],[33,80],[30,79],[23,79],[22,78],[22,78,79,87],[22,77,79,90],[19,56,58,76,80,90,101,103],[12,43,59,71],[14,42,60,65,67,68],[15,41,60,64],[16,41,61,63],[17,40],[17,34],[17,31],[18,21,27,30],[5,6],[4,6,15,16],[3,6,8,11,13,17,140,142],[2,17,139,144],[1,17,138,144],[0,17,138,144],[0,17,138,144],[0,17,139,144],[0,17,139,144],[0,17,139,144],[0,17,139,144],[0,17,140,144],[0,17,140,144],[0,17,140,144],[0,17,140,144],[0,17,96,97,140,144],[0,17,95,99,140,144],[0,18,95,101,108,110,140,144],[0,17,95,104,108,111,139,144],[0,17,95,106,108,111,139,144],[0,17,95,111,139,144],[0,17,71,73,87,88,93,110,134,144],[0,18,71,79,87,90,91,110,133,144],[0,19,71,80,84,85,86,109,133,144],[0,19,33,38,70,81,83,110,133,144],[0,18,22,24,32,38,60,65,70,110,133,144],[0,17,19,24,32,39,56,111,133,144],[0,16,18,24,33,38,56,111,133,144],[0,16,17,25,33,37,56,111,134,144],[0,6,7,15,18,24,56,112,135,144],[0,6,8,13,17,21,56,113,136,144],[0,7,17,21,55,113,136,144],[0,8,16,20,55,112,136,144],[0,8,11,20,55,112,137,144],[0,6,11,20,54,112,137,144],[0,5,12,20,54,112,138,144],[0,5,13,19,54,111,138,144],[0,5,13,15,16,18,54,112,137,144],[0,5,54,113,137,144],[0,4,54,114,138,144],[0,4,49,50,54,115,138,144],[0,4,49,52,53,117,138,144],[0,1,49,118,139,144],[50,119,139,144],[48,121,140,144],[48,122,142,144],[3,5,47,122,142,144],[3,5,46,121,142,144],[46,121,141,144],[5,8,46,121,141,144],[5,7,47,121,141,144],[47,121,142,144],[47,121,142,144],[46,122,142,144],[45,122,142,144],[44,122],[44,123],[44,123],[44,125,129,132],[4,6,44,126,127,134],[0,1,3,6,45,134],[4,5,45,133],[45,132],[2,3,46,130],[1,3,46,62,63,129],[0,3,47,59,64,127],[0,2,48,53,64,126],[0,2,48,52,64,125],[0,1,49,51,65,125]],"Atlas - Philippine Islands":[[0,34,39,47],[0,35,39,48],[0,35,40,49,119,121],[0,34,41,48,118,123],[0,33,44,47,56,63,111,124],[0,32,55,64,107,125],[0,25,54,65,104,126],[0,22,54,65,102,127],[0,16,55,64,70,75,101,127,131,133],[0,12,13,15,56,63,69,76,100,127,130,134],[0,12,68,77,99,126,129,135],[0,11,67,78,99,126,128,135],[0,10,68,77,98,127,128,137],[0,7,69,77,98,138],[0,5,68,78,83,85,99,139],[0,6,69,79,82,87,89,93,100,140],[0,6,70,80,81,94,98,140],[0,5,71,140],[0,4,71,140],[0,3,72,139],[0,5,73,138],[0,6,74,138],[0,8,75,138],[0,12,78,137],[2,15,85,100,102,136],[2,16,86,99,104,135],[3,19,85,98,105,136],[4,22,84,91,92,97,109,136],[6,23,80,98,108,135],[8,25,78,98,100,105,109,115,117,134],[11,26,77,97,98,109,110,112,119,133],[13,27,76,96,97,110,119,132],[17,32,76,111,118,133],[18,33,76,111,112,134],[20,35,77,127,128,133],[22,39,40,42,71,73,78,127,129,132],[24,43,70,77,78,127,130,131],[26,44,69,107,109,120,121,127],[28,45,69,104,107,120,122,126],[31,44,69,104,106,119,124,125],[31,39,40,43,69,96,97,104,105,125],[31,39,70,95,96,126],[32,39,40,42,70,94,95,127],[33,43,71,91,96,126],[34,44,71,91,97,98,100,102,103,125],[36,37,39,45,70,90,97,103,104,125],[40,48,69,92,95,104,105,124],[39,49,59,62,69,84,88,104,106,124],[40,50,58,64,70,77,79,82,87,103,105,125],[39,49,56,65,69,75,78,83,87,102,104,125],[40,48,55,66,69,76,77,84,87,102,103,124],[41,45,46,47,54,67,70,76,77,83,88,123],[53,67,71,76,78,82,87,120],[52,67,72,75,79,81,86,119],[50,67,70,74,79,82,85,105],[48,67,69,74,78,83,84,104],[47,66,68,75,76,84,85,106],[46,65,67,107],[45,66,67,99,100,108],[44,109],[43,109],[44,48,50,99,100,108],[45,47,49,98,101,107],[48,88,90,94,102,106],[47,70,71,73,75,87],[44,69,70,73,77,85],[43,74],[42,74],[41,74],[41,67,69,73],[40,66,70,72],[40,67],[40,68],[39,70],[39,75],[38,76],[38,77],[38,77],[39,44,45,78],[40,42,45,79],[46,80],[46,81],[47,81],[47,81],[47,80],[46,79],[46,77],[47,77],[47,77],[48,78],[49,79],[49,79],[50,78],[51,67,69,77],[52,63,68,73],[68,74]],"Atlas - South China Sea":[[0,7,38,121,132,144],[0,7,38,121,132,144],[0,6,39,119,133,140],[0,4,39,117],[0,3,41,53,56,114],[0,3,42,47,56,113],[56,113],[13,16,57,113],[13,16,58,112],[13,16,61,110],[32,36,70,111],[31,37,72,111],[31,37,74,113],[31,37,75,117],[32,36,77,117],[78,118],[79,123,126,130],[84,123,126,130],[90,123,126,130],[90,123,134,138],[91,119,134,139],[94,116,134,139],[96,111,134,139,141,144],[97,111,141,144],[98,110,141,144],[100,107,142,144],[103,107,142,144],[103,107,142,144],[103,106],[103,106],[103,109],[6,12,105,112],[5,14,105,114],[5,17,105,117],[5,19,107,118],[5,22,109,119],[6,23,112,122],[0,2,4,24,114,124],[0,30,115,128,142,144],[0,33,117,128,142,144],[0,36,119,128,142,144],[0,39,121,126,142,144],[0,42,121,126],[0,43,122,125,126,129],[0,43,126,130,142,144],[0,43,126,131,142,144],[0,43,126,131,134,140,142,144],[0,44,126,131,133,141,142,144],[0,45,132,141,142,144],[0,45,131,141],[0,45,130,144],[0,44,130,144],[0,44,130,144],[0,44,130,144],[0,44,131,144],[0,43,129,144],[0,43,127,144],[0,42,127,144],[0,42,126,144],[0,41,126,144],[0,40,125,142],[0,39,125,143],[0,37,125,144],[0,36,125,144],[0,35,125,144],[0,32,129,144],[0,30,129,144],[0,27,129,144],[0,26,129,144],[0,23,129,144],[0,22,42,47,129,144],[0,21,37,50,130,144],[0,20,36,53,130,144],[0,18,36,54,131,142],[0,16,36,54,133,138],[0,16,36,55],[0,17,36,57],[0,18,37,57],[0,21,39,57],[0,22,41,57],[0,23,45,56],[0,26,44,53],[0,30,44,53],[0,31,44,56],[0,63],[0,72],[0,76,132,136],[0,83,131,136],[0,86,129,137],[0,97,128,139],[0,101,127,140],[0,103,127,140],[0,104,127,141],[0,109,127,141],[0,111,127,142],[0,111,128,142]],"Atlas - Taiwan Strait":[[],[],[],[],[],[],[],[],[],[],[],[],[],[83,89],[82,90],[82,90],[82,90],[81,90],[81,90],[80,90],[79,91],[77,91],[76,92],[75,92],[74,93],[74,94],[73,95],[73,96],[0,6,73,97],[0,11,72,98],[0,12,72,98],[0,12,71,99],[0,12,71,99],[0,15,71,100],[0,15,71,100],[0,15,71,101],[0,17,71,101],[0,18,71,101],[0,18,71,101],[0,28,72,101],[0,28,72,102],[0,29,72,102],[0,29,72,102],[0,32,72,103],[0,32,72,103],[0,34,73,103],[0,36,73,103],[0,37,74,104],[0,38,75,104],[0,39,75,105],[0,40,76,106,136,144],[0,40,77,106,136,144],[0,46,77,106,136,144],[0,46,78,107,136,144],[0,46,79,107,136,144],[0,50,79,107,136,144],[0,51,80,107,137,143],[0,51,81,107],[0,51,82,107],[0,52,82,107],[0,54,83,108],[0,55,84,109],[0,55,85,109],[0,55,86,109],[0,56,87,109],[0,61,87,109],[0,61,88,109],[0,61,90,108],[0,70,93,106],[0,71,95,104],[0,71,97,103],[0,71],[0,71],[0,71],[0,71],[0,71],[0,70],[0,68],[0,68],[0,68],[0,68],[0,69],[0,71],[0,72],[0,72],[0,72],[0,72],[0,75],[0,76],[0,76],[0,76],[0,77],[0,77],[0,78],[0,78],[0,78]],"Atlas - Yellow Sea":[[0,56],[0,55],[0,54],[0,54,132,139],[0,53,132,142],[0,53,134,143],[0,52,137,142],[0,51],[0,51],[0,50],[0,50],[0,49],[0,49],[0,48],[0,48],[0,47],[0,45,137,138,139,140],[0,43,131,134,136,139],[0,39,133,143],[0,37,134,144],[0,35,134,135,136,144],[0,32,131,132,137,144],[0,32,130,131,135,144],[0,32,135,144],[0,32,134,144],[0,34,134,144],[0,34,134,144],[0,35,135,144],[0,37,135,144],[0,37,136,144],[0,39,137,144],[0,41,137,144],[0,42,138,144],[0,44,140,144],[0,45,140,144],[0,47,139,144],[0,46,139,144],[0,45,48,52,138,144],[0,46,48,53,137,144],[0,53,137,144],[0,53,137,144],[0,56,137,144],[0,56,134,135,137,144],[0,59,136,144],[0,62,132,144],[0,66,132,144],[0,68,75,78,133,144],[0,71,74,79,134,140,143,144],[0,79,141,144],[0,79,141,144],[0,30,41,80,140,144],[0,29,42,80,140,144],[0,28,42,81,140,144],[0,29,44,70,72,75,139,144],[0,29,46,64,139,144],[0,29,47,60,136,137,138,144],[0,30,49,59,135,144],[0,30,53,56,120,123,131,132,135,144],[0,29,117,124,128,144],[0,29,116,144],[0,28,118,144],[0,19,112,144],[0,14,113,144],[0,12,113,144],[0,10,114,144],[0,10,115,144],[0,9,116,144],[0,8,118,144],[0,8,121,144],[0,9,60,63,118,144],[0,9,60,67,117,144],[0,10,62,67,118,144],[0,11,65,72,119,144],[0,12,18,22,67,73,120,144],[0,30,67,75,120,144],[0,31,68,76,121,144],[0,32,62,77,121,144],[0,33,62,80,120,144],[0,33,62,83,118,144],[0,33,65,86,110,111,115,144],[0,34,65,90,109,144],[0,36,65,95,108,144],[0,37,67,104,106,144],[0,41,69,144],[0,44,70,144],[0,47,72,144],[0,50,73,144],[0,51,74,144],[0,52,75,144],[0,53,76,144],[0,54,75,144],[0,56,74,144],[0,58,73,144],[0,59,71,144],[0,61,62,69,70,144],[0,144]],"Atlas - Sea of Japan":[[35,47,53,54,59,69,73,83],[35,47,60,69,73,84],[20,21,35,48,50,53,61,66,69,71,73,86],[21,22,36,57,70,71,74,89],[2,4,21,22,40,63,75,88],[0,1,2,4,42,64,72,73,75,86,98,101,106,107],[0,4,5,7,8,10,44,86,90,102,106,108],[0,6,8,9,12,13,14,16,46,87,89,103,106,109],[0,13,47,104,106,109,115,117],[0,20,49,109,115,119],[0,21,50,110,112,114,115,120],[0,22,51,114,116,121],[0,22,54,57,64,77,78,115,117,121],[0,23,69,74,81,123],[0,23,81,124],[0,23,81,123],[0,23,81,123],[0,22,82,122],[0,22,56,57,83,122],[0,22,84,122],[0,22,86,123],[0,22,87,123],[0,22,87,91,93,124],[0,22,88,90,94,125],[0,22,88,90,97,125],[0,22,87,90,100,126],[0,21,88,91,103,126],[0,20,90,93,104,126],[0,20,105,126],[0,19,106,126],[0,18,106,125],[0,17,101,103,108,125],[0,16,101,104,110,125],[0,15,102,103,111,126],[0,14,112,126],[0,14,112,130],[0,13,113,130],[0,12,114,131],[0,11,114,131],[0,9,115,132],[0,8,115,133],[0,5,116,134],[0,4,116,134],[0,5,117,134],[0,5,117,135],[0,5,117,135],[0,6,117,135],[0,9,115,134],[0,12,116,134],[0,15,117,133],[0,16,117,133],[0,18,116,132],[0,20,116,130],[0,21,117,130],[0,24,119,129],[0,25,120,123,127,129],[0,25,120,123,128,129],[0,25,120,122,124,126,128,129],[0,25,124,130],[0,25,118,119,125,127],[0,25,117,121],[0,25,117,122],[0,26,118,126],[0,27,118,125],[0,28,117,124],[0,30,116,121,140,144],[0,34,115,120,138,144],[0,34,115,120,124,128,136,144],[0,34,116,144],[0,38,55,56,117,144],[0,40,52,60,119,144],[0,41,48,63,121,144],[0,42,48,65,121,144],[0,43,44,47,48,68,120,124,128,144],[0,70,129,144],[0,72,129,144],[0,74,129,144],[0,75,130,144],[0,76,130,144],[0,77,131,144],[0,78,132,144],[0,79,132,144],[0,80,132,144],[0,82,132,144],[0,83,133,144],[0,84,133,142],[0,85,132,141],[0,87,132,140],[0,88,131,139],[0,89,131,137],[0,91,132,136],[0,92],[0,93],[0,95],[0,96],[0,97]],"Atlas - Seto Inland Sea":[[0,5,12,56,71,88],[0,5,12,56,70,90],[0,4,11,56,70,90],[0,4,11,55,70,91],[0,4,10,54,71,91],[0,4,10,54,71,91],[0,5,9,53,71,92],[0,6,8,53,71,92],[0,53,71,92],[0,54,72,93],[0,54,72,93],[0,54,72,93],[0,46,72,94],[0,45,72,94,119,121],[0,45,72,94,119,121],[0,45,69,94,118,121],[0,46,60,61,69,95,117,121],[0,46,60,61,69,95,117,121],[0,47,60,64,69,96,116,121],[0,47,62,66,69,99,115,122],[0,48,63,67,69,99,115,122],[0,48,65,101,113,122],[0,48,66,102,112,123],[0,49,67,103,111,123],[2,49,68,124],[2,50,69,124],[3,50,69,124],[4,37,40,50,71,125],[8,34,42,49,72,126],[9,33,42,48,72,126],[11,33,45,47,74,128],[11,31,74,128],[12,31,75,129],[12,30,76,130],[12,30,76,131],[13,30,77,132],[13,29,77,133],[13,29,77,134],[14,29,77,135],[14,28,78,136],[14,28,78,135],[15,28,60,62,66,69,78,135],[18,26,59,62,64,70,79,135],[19,25,57,62,63,70,79,135],[20,22,57,62,63,66,79,135],[35,36,56,62,80,89,93,135],[33,39,55,63,80,89,95,135],[26,27,32,40,54,63,80,88,101,134],[26,30,32,42,52,63,82,87,103,134],[26,47,51,63,82,87,103,134],[26,49,50,64,83,87,104,133],[26,64,73,74,84,87,104,133],[26,64,72,74,104,133],[26,64,71,74,104,133],[26,64,72,74,105,133],[26,64,105,133],[26,64,104,133],[26,64,104,133],[26,64,104,132],[26,65,104,105,106,128,135,140],[26,66,75,81,108,125,135,141],[26,66,74,82,109,125,135,142],[26,66,73,84,110,123,134,142],[27,66,71,86,87,92,111,121,136,142],[27,68,70,93,112,120,136,142],[28,94,137,141],[29,96,137,141],[29,97,138,141],[40,98,138,141],[40,102,138,142],[41,102,122,124,139,143],[41,105,121,125,139,143],[42,113,121,126,141,144],[43,114,121,126,142,144],[43,115],[45,117],[45,117],[46,118],[47,119],[48,119],[50,121,141,144],[52,121,141,144],[53,122,140,144],[54,127,138,144],[55,131,136,144],[55,132,135,144],[56,144],[56,144],[57,144],[58,144],[59,144],[60,144],[60,144],[61,144],[61,144],[63,144]],"Atlas - Hokkaido":[[25,37,43,52],[25,52],[25,52],[25,52],[25,52],[26,53],[21,34,35,53],[20,29,35,53],[19,30,36,52],[18,31,36,51],[18,32,37,46],[18,33,38,44],[18,34,36,44],[18,45],[19,46],[19,46],[20,46],[20,46,84,89],[8,11,20,45,81,90],[7,12,19,43,78,91],[6,13,17,42,75,91],[6,13,16,40,72,92],[6,13,16,39,70,92],[6,13,15,38,68,92],[7,13,15,32,38,44,66,92],[8,12,15,30,37,47,63,93],[15,30,36,49,61,94],[15,32,34,51,59,95],[15,96],[15,97],[15,98],[15,99],[16,101],[17,103],[18,105],[22,119],[23,124],[25,126],[26,129],[27,132],[27,136],[26,137],[26,139],[26,141],[26,40,46,142],[27,37,47,142],[28,35,47,132,133,142],[47,132,135,141],[47,131,137,140],[47,131,132,136],[47,130,131,137],[47,129,130,137],[47,128,130,138],[48,128,130,139],[49,129,130,141],[50,129,130,142],[50,130,131,143],[51,130,132,144],[52,131,133,144],[52,113,119,132,135,144],[52,110,120,133,136,144],[52,107,122,133,137,144],[52,99,123,133,138,144],[52,98,125,133,139,144],[53,96,126,133,140,144],[53,93,128,132,142,144],[54,91],[54,90],[54,88],[55,86],[55,84],[54,83],[54,81],[54,80],[53,79],[53,77],[52,76],[43,49,52,76],[42,50,51,75],[42,50,51,74],[40,50,51,73],[39,50,51,72],[39,49,51,70],[38,48,51,69],[38,45,52,68],[38,45,53,66],[38,44,54,65],[39,43,57,63],[59,62],[],[],[],[61,65],[60,66],[59,67],[59,67]],"Atlas - Sea of Okhotsk":[[23,51],[23,40,41,52,53,55],[23,39,42,56],[23,37,43,45,47,58],[23,35,48,51,52,60],[23,33,53,63],[0,2,23,32,54,64],[0,3,23,31,55,65,67,68],[0,4,23,30,56,65,66,70],[0,5,24,29,58,64,65,71],[0,6,25,29,34,35,61,63,65,72],[0,7,25,30,33,36,66,73],[0,8,24,31,32,37,67,74],[0,9,24,38,68,73],[0,10,24,38,70,72,79,80],[0,10,24,37,78,81],[0,11,24,36,77,82],[0,12,25,35,78,83],[0,13,25,35,79,82],[0,14,24,34,80,81],[0,14,24,33],[0,15,25,32],[0,17,25,32],[0,18,25,33],[0,19,25,33],[0,19,25,33,40,41],[0,20,24,34,39,42],[0,20,24,34,37,43],[0,20,24,43,94,95],[0,21,25,42,93,96],[0,21,25,41,92,97],[0,21,25,41,92,97],[0,21,25,41,93,96,97,99],[0,21,25,40,94,95,96,101],[0,22,25,40,95,102],[0,21,25,39,95,103],[0,21,25,39,96,104],[0,21,25,38,97,106],[0,22,25,38,99,108],[0,22,26,38,100,109],[0,22,26,38,102,111],[0,23,25,37,102,112],[0,37,101,113],[0,36,101,114],[0,36,101,115],[0,36,101,116],[0,35,101,116],[0,36,101,117],[0,36,100,117],[0,36,100,119,121,122],[0,36,99,123],[0,36,99,124],[0,36,99,125],[0,35,99,124],[0,24,25,35,99,124],[0,22,26,34,98,124],[0,20,28,34,98,125],[0,6,7,19,27,34,98,132],[0,6,8,18,28,33,97,134],[0,7,9,17,29,32,97,135],[0,8,30,31,97,136],[0,8,97,136],[0,8,97,135],[0,7,96,134],[0,1,3,6,97,134],[0,3,97,134],[0,5,97,135,136,140],[0,6,97,141],[0,7,97,142],[0,8,98,142],[0,9,98,142],[0,11,99,142],[0,13,100,141],[0,15,101,140],[0,16,102,139],[0,19,104,140],[0,20,104,141],[0,21,103,142],[0,22,104,141],[0,24,105,140],[0,26,109,138,141,144],[0,27,76,80,113,137,140,144],[0,28,75,86,115,144],[0,31,47,50,62,63,74,97,117,144],[0,64,73,98,119,144],[0,65,71,99,120,144],[0,99,121,144],[0,98,122,142],[0,97,123,144],[0,96,125,144],[0,98,127,144],[0,100,129,144],[0,101,123,127,130,144],[0,102,122,128,132,144],[0,103,121,129,133,144],[0,104,122,130,135,144]],"Atlas - Bering Strait":[[0,8,12,14,27,28,113,119,124,130,132,144],[0,9,12,14,27,29,112,118,123,130,131,144],[0,10,13,15,26,29,113,118,123,130,131,144],[0,11,13,16,26,29,115,118,122,144],[0,17,25,29,121,144],[0,19,24,31,120,144],[0,32,120,144],[0,33,121,124,127,144],[2,34,121,123,126,144],[3,35,121,144],[3,36,121,144],[3,36,119,144],[4,37,118,144],[4,38,118,144],[4,39,118,144],[4,40,117,144],[0,1,4,41,117,144],[4,43,117,144],[4,44,118,144],[0,1,4,46,118,144],[0,1,5,47,118,144],[0,1,5,49,119,144],[0,1,5,50,119,144],[0,1,6,51,59,61,120,144],[0,2,8,53,57,62,121,144],[0,4,7,53,54,63,122,144],[0,63,122,144],[0,63,122,144],[0,62,122,144],[0,62,103,104,123,144],[0,62,102,105,123,126,129,144],[0,61,101,107,130,144],[0,60,96,97,100,104,130,144],[0,60,95,103,131,133,134,144],[0,59,95,102,136,144],[0,60,136,144],[0,60,137,144],[0,59,137,144],[0,59,136,144],[0,59,136,144],[0,59,136,144],[0,56,90,91,136,144],[0,55,87,91,92,93,135,144],[0,55,87,93,119,122,127,128,129,130,135,144],[0,55,86,91,116,131,136,144],[0,51,54,55,56,61,84,91,115,133,137,144],[0,51,52,54,55,63,82,91,116,135,136,144],[0,63,81,93,115,144],[0,64,80,94,114,144],[0,65,80,94,115,144],[0,66,80,93,116,144],[0,66,80,94,114,144],[0,67,79,93,111,144],[0,67,70,75,77,93,94,98,110,144],[0,67,70,100,110,144],[0,66,70,100,111,144],[0,65,69,100,113,144],[0,65,69,102,114,144],[0,66,69,103,115,126,133,144],[0,67,68,101,118,125,134,144],[0,100,118,125,135,144],[0,87,88,100,120,125,133,137,138,144],[0,85,87,99,122,125,139,144],[0,84,86,98,134,136,137,144],[0,84,87,97,131,132,133,144],[0,84,87,96,130,132,133,144],[0,84,87,95,133,144],[0,84,86,90,128,144],[0,84,126,144],[0,84,126,144],[0,84,125,144],[0,82,125,144],[0,82,124,144],[0,82,123,144],[0,81,122,144],[0,79,121,144],[0,78,120,144],[0,76,118,144],[0,75,117,144],[0,74,116,144],[0,72,116,144],[0,70,116,144],[0,69,116,144],[0,69,116,144],[0,25,29,67,117,144],[0,25,30,65,123,144],[0,24,30,64,125,144],[0,23,30,63,126,144],[0,21,30,62,127,144],[0,20,30,60,128,144],[0,20,29,58,128,144],[0,11,16,20,29,56,128,144],[0,5,17,19,20,24,28,53,128,144],[19,24,28,51,129,144],[19,24,29,38,39,42,47,49,129,144],[19,22,29,36,130,144]],"Atlas - New Guinea":[[7,15,20,34,38,44,75,87],[6,16,20,33,39,43,75,86],[5,17,18,32,40,42,76,85],[5,31,76,85],[5,27,46,47,76,85],[6,26,45,48,76,85],[7,25,44,49,76,85],[8,10,11,15,17,24,45,48,77,85],[20,23,46,47,77,84,126,129],[21,22,78,84,125,130],[79,83,122,131],[79,82,116,132],[78,81,112,134],[77,82,111,135],[78,81,110,136],[79,80,109,135],[108,134],[107,133],[76,77,80,83,106,133],[71,85,106,132,141,144],[70,86,105,131,140,144],[69,87,104,124,125,130,139,144],[68,88,103,123,126,128,139,144],[68,89,103,122,132,133,140,144],[52,53,54,56,58,59,67,88,102,119,131,134,141,143],[51,60,66,89,102,118,130,135],[12,13,50,90,101,117,131,134],[4,5,11,14,50,89,100,117,132,133],[3,6,10,15,50,90,97,117],[2,7,11,16,50,92,95,116],[2,8,11,17,51,115],[3,7,11,18,51,114],[4,6,11,18,52,113],[12,19,53,112],[12,19,54,111],[13,19,55,111],[14,18,30,33,56,110],[15,17,29,34,56,113],[28,35,56,114],[28,35,56,115],[28,36,55,115,123,129],[29,37,55,115,120,131],[29,37,54,115,119,133],[22,24,29,37,54,114,117,134],[21,25,29,37,54,114,116,135],[20,26,30,37,53,138],[20,26,30,37,52,139],[21,27,30,37,52,140],[22,27,31,36,51,141],[23,26,32,35,49,104,106,111,112,114,116,141],[24,25,33,34,46,103,107,110,123,129,130,140],[44,103,108,109,124,128,131,141,142,144],[42,103,125,127,132,144],[37,104,133,144],[36,104,133,144],[34,103,133,144],[23,26,33,100,101,102,133,144],[22,27,31,99,133,144],[10,12,21,28,30,98,134,144],[8,13,21,96,135,137,138,144],[6,14,21,95,138,144],[0,4,5,14,21,94,136,143],[0,14,21,93,135,142],[0,13,21,89,134,142],[0,12,19,88,133,143],[0,12,18,87,131,144],[0,11,17,38,39,83,127,128,130,138,140,143],[0,10,16,37,39,81,126,137,141,142],[0,9,17,37,40,79,125,135],[0,1,2,5,18,36,41,77,124,134],[19,35,42,75,105,110,124,132],[6,9,18,34,42,72,104,111,125,129],[5,10,17,34,43,70,103,112,126,128],[4,11,16,34,40,65,103,112],[3,11,16,33,39,63,104,111],[4,11,13,33,38,61,105,110,123,124],[5,10,11,34,37,59,122,125],[6,9,10,34,38,47,49,58,121,126],[9,34,35,36,39,45,51,56,122,125],[8,37,40,46,52,54,123,124],[8,38,39,46],[7,33,34,37,38,45],[8,33,35,36,37,44],[8,32,37,43],[7,31,38,42],[7,16,17,27,39,40],[6,17,18,25],[6,16,19,24],[7,15],[8,14],[11,12],[],[],[],[],[]],"Atlas - Torres Strait":[[44,87],[43,86],[43,84],[43,83],[43,81],[42,80],[43,69,74,79],[43,69],[43,68],[43,68],[42,68],[42,67],[42,67],[42,67],[43,67],[43,67],[44,67],[44,66],[44,66],[44,66],[44,66],[46,65],[47,65],[46,64],[44,63],[44,62],[45,61],[45,61],[46,62],[48,61],[48,59],[48,58],[49,58],[49,58],[49,58],[50,58],[50,58],[50,57],[50,56],[52,55],[53,55],[50,51],[],[143,144],[141,144],[132,144],[123,144],[117,143],[115,142],[114,141],[113,144],[112,142],[110,136],[109,134],[108,134],[38,39,44,47,52,58,107,135],[36,61,107,135],[34,63,104,127],[33,65,103,126],[32,65,102,126],[31,64,102,125],[29,63,65,66,101,123],[28,61,100,123],[0,5,8,11,27,59,99,122],[0,11,25,63,98,122],[0,9,11,13,16,19,24,67,97,122],[0,10,11,67,96,121],[0,71,92,118],[0,71,87,116],[0,70,73,75,83,115],[0,12,13,77,82,113],[2,112],[4,10,11,111],[10,110],[10,109],[10,109],[8,108],[8,107],[10,108],[9,117],[8,118],[7,118],[6,118],[5,117,139,144],[5,116,138,144],[4,115,132,144],[4,113,130,144],[4,107,128,144],[3,104,118,120,125,144],[1,102,117,120,124,144],[1,98,117,119,124,134,139,144],[0,94,143,144],[0,93,108,110],[0,93,109,110],[0,93],[0,93]],"Atlas - Gulf of Carpentaria":[[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,85,92,144],[0,83,95,144],[0,80,97,144],[0,79,98,144],[0,75,99,144],[0,75,99,144],[0,74,100,144],[0,74,79,80,100,144],[0,73,101,144],[0,71,101,144],[0,67,102,144],[0,62,75,76,103,144],[0,59,74,78,104,144],[0,58,75,80,104,144],[0,56,77,81,105,144],[0,55,105,144],[0,54,105,144],[0,53,106,144],[0,50,106,144],[0,47,106,144],[0,45,106,144],[0,40,106,144],[0,39,107,144],[0,39,43,44,107,144],[0,35,107,144],[0,33,107,144],[0,33,108,144],[0,31,108,144],[0,29,109,144],[0,27,109,144],[0,26,109,144],[0,24,110,144],[0,21,110,144],[0,21,109,144],[0,21,109,144],[0,21,109,144],[0,22,109,144],[0,23,108,144],[0,24,108,144],[0,25,109,141],[0,26,109,140],[0,27,35,42,109,140],[0,27,35,40,109,139],[0,28,35,40,108,139],[0,28,35,40,108,138],[0,29,35,41,107,138],[0,29,31,33,37,39,107,138],[0,28,108,137],[0,28,108,137],[0,28,108,138],[0,28,109,138],[0,28,109,137],[0,29,110,137],[0,31,34,36,110,137],[0,37,110,137],[0,37,110,137],[0,37,110,136],[0,37,111,136],[0,37,113,135],[0,38,114,135],[0,39,113,135],[0,40,111,134],[0,41,111,133],[0,30,33,42,111,132],[0,29,33,42,111,131],[0,16,18,25,27,29,33,39,112,131],[0,13,21,25,33,38,112,131],[0,5,9,12,23,27,34,37,113,132],[0,2,25,27,115,131],[115,128],[115,128],[115,127],[116,127],[116,127],[116,127],[117,127],[38,39,117,127],[117,126],[117,126],[117,126]],"Atlas - Bass Strait":[[],[],[],[],[],[81,85],[72,86,89,91],[72,86,89,91],[73,87,90,91],[69,87,88,89,91,92],[68,90,91,92,97,100],[67,90,96,100],[66,91,93,94,97,100],[64,91,92,94,97,100],[64,99],[63,99],[62,99,101,102],[62,100],[61,101],[61,64,65,101],[61,62,64,101],[63,101],[61,102,105,106],[61,103,104,105],[61,105],[59,105],[58,105],[57,105],[56,105],[56,105],[55,105],[54,105],[54,105],[54,105],[53,75,81,105],[53,70,85,105],[53,68,93,105],[53,66,95,104],[53,62,100,102],[54,55],[],[],[103,104,105,107],[102,107],[],[101,104],[100,105],[42,44,99,105],[41,45,99,104],[41,45,98,102],[41,45,99,101],[42,45],[42,44],[],[],[],[],[],[77,78],[76,79],[76,79],[71,72,74,79],[35,38,70,75],[31,41,69,79],[28,42,65,85],[25,44,64,87],[23,45,56,59,64,88],[6,9,16,48,55,61,62,64,65,89],[5,51,57,62,65,91],[4,52,59,92],[2,50,59,94],[0,52,59,96],[0,55,57,99],[0,103],[0,122],[0,124],[0,125],[0,128],[0,129],[0,129],[0,129],[0,129],[0,129],[0,129],[0,129],[0,129],[0,129],[0,129],[0,130],[0,130],[0,131],[0,131],[0,131],[0,131],[0,131],[0,132]],"Atlas - New Zealand":[[22,35],[21,37],[21,38],[20,38,39,48],[20,51],[20,53],[16,55],[14,57],[13,61],[11,63],[10,64],[10,65],[9,65],[9,66],[9,66],[9,67],[9,68],[10,69],[10,69],[11,70],[11,71],[12,74],[14,85],[15,87],[16,88],[18,89],[19,89],[21,90],[24,90],[26,90],[27,90],[29,91],[31,92],[33,94],[39,95],[41,97],[45,98],[48,99],[50,100,102,111],[52,113],[54,115],[57,117],[59,118],[60,120],[60,121],[61,122],[61,123],[62,124],[64,126],[67,127],[67,128],[68,128],[68,129],[69,129],[70,135],[72,137],[74,138],[76,82,84,138],[84,139],[84,140],[84,141],[84,142],[84,142],[85,143],[85,143],[86,144],[88,144],[90,144],[93,144],[94,144],[93,144],[92,144],[91,144],[90,144],[89,144],[88,123,126,143],[86,119,128,141],[85,118,131,139],[84,117],[83,117],[81,116],[80,115],[79,114],[79,113],[78,113],[77,112],[76,111],[75,109],[74,103],[74,103],[73,102],[73,101],[73,99],[73,97],[73,95],[74,90]],"Atlas - Gulf of Alaska":[[134,138,139,140],[135,136],[],[],[],[],[],[135,136],[135,136,138,139],[134,135,137,139],[0,2,134,135,136,139,141,142],[0,5,133,139,141,142],[1,5,10,11,133,138,140,141,142,144],[2,6,132,133,134,138,140,144],[3,6,7,10,132,133,134,137,140,144],[3,12,134,137,141,144],[4,13,132,137,138,140,141,144],[5,14,15,16,132,137,138,140,141,144],[6,10,12,18,133,136,139,144],[12,19,132,135,137,144],[12,20,132,134,136,139,140,144],[12,21,129,131,132,134,136,139,140,144],[13,21,126,127,129,131,135,144],[14,21,126,127,129,131,135,136,137,144],[15,23,126,127,129,131,132,134,135,136,138,144],[16,24,126,127,129,136,137,144],[17,25,125,127,128,135,137,144],[20,27,124,127,129,130,131,135,136,144],[20,28,41,42,124,127,131,134,135,144],[20,29,38,42,124,127,135,144],[20,30,38,45,122,129,133,144],[21,30,38,45,122,126,128,130,133,144],[22,30,38,46,123,126,128,130,133,144],[23,31,38,48,122,125,128,130,132,144],[24,33,39,48,121,123,124,126,127,130,132,144],[24,33,42,48,121,126,127,130,132,144],[24,35,41,48,120,125,127,130,132,144],[24,36,44,46,119,126,127,129,131,144],[24,36,45,46,119,126,127,144],[25,38,44,47,119,123,127,144],[25,40,44,49,121,123,130,144],[25,40,46,49,117,119,124,125,128,144],[25,40,46,47,116,121,122,125,127,144],[18,19,25,41,115,121,122,125,126,144],[5,7,9,10,17,19,26,42,114,120,122,125,126,144],[6,8,17,19,21,24,27,43,113,119,121,125,126,144],[6,9,16,19,21,26,27,44,113,118,119,144],[6,11,13,20,21,43,112,117,118,124,125,144],[6,42,111,144],[5,40,110,144],[5,40,50,54,108,144],[5,41,50,55,106,144],[5,41,51,56,105,144],[6,42,53,57,105,144],[5,43,51,59,105,144],[5,45,50,59,99,103,105,144],[5,46,51,61,68,70,97,144],[0,2,4,47,51,61,63,65,69,70,95,96,97,144],[0,3,4,47,51,67,70,71,85,144],[0,3,4,46,52,67,71,72,83,144],[0,2,3,48,52,67,68,69,71,72,82,144],[0,48,53,67,74,75,79,80,81,144],[0,49,53,67,77,144],[0,49,53,66,77,144],[0,50,53,66,75,144],[0,51,54,66,74,144],[0,51,55,66,68,69,74,144],[0,53,60,66,68,73,74,144],[0,54,59,144],[0,55,59,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[2,144],[3,144],[3,144],[9,144],[10,144],[10,144],[10,144],[10,144]],"Atlas - Salish Sea":[[53,54,57,144],[53,144],[53,144],[52,86,97,144],[52,86,98,144],[52,87,99,144],[51,88,99,144],[50,89,92,99,103,144],[50,83,86,99,104,144],[49,83,87,99,101,103,105,144],[49,83,85,99,101,103,105,144],[48,83,85,99,105,144],[48,84,86,98,105,144],[48,85,87,97,105,144],[47,86,89,96,104,144],[47,87,91,97,99,101,104,144],[47,88,93,97,104,144],[46,89,94,98,104,144],[45,91,92,94,95,100,104,144],[44,95,97,100,104,144],[42,95,98,100,105,144],[41,96,98,100,106,144],[40,95,106,144],[39,94,101,104,107,144],[38,93,98,103,108,144],[38,87,89,93,98,100,107,144],[38,84,98,99,106,144],[38,69,81,82,97,99,101,103,105,144],[38,55,96,98,100,144],[38,53,94,96,101,144],[38,49,95,97,103,144],[38,43,95,100,103,144],[38,40,66,71,96,99,102,144],[60,72,101,144],[56,73,75,77,99,144],[51,77,89,91,97,144],[47,77,82,85,89,90,101,144],[43,76,82,85,101,144],[38,72,73,76,101,144],[34,71,73,75,87,89,91,92,101,144],[31,70,88,90,101,144],[28,69,100,144],[26,69,71,74,99,144],[25,68,71,73,95,144],[26,67,71,73,95,144],[28,66,71,72,94,144],[30,65,72,73,93,144],[12,17,32,64,70,71,93,144],[11,30,33,63,84,85,92,144],[8,32,34,63,83,86,90,144],[6,33,34,62,84,144],[9,33,34,61,81,144],[9,59,81,144],[7,57,81,144],[1,3,6,54,81,144],[1,50,89,144],[2,46,79,88,89,144],[0,1,2,41,79,144],[0,38,68,73,79,144],[0,36,62,76,79,144],[0,34,60,77,80,144],[0,32,58,77,80,144],[0,31,46,50,57,62,66,78,80,144],[0,31,44,49,57,62,67,79,81,144],[0,31,43,47,57,60,64,144],[0,30,40,45,62,144],[0,29,61,144],[0,28,44,54,61,144],[0,27,42,56,60,144],[0,25,41,58,60,144],[0,23,39,58,60,144],[0,22,36,58,61,144],[0,21,35,59,62,144],[0,21,29,31,35,60,64,144],[0,20,22,24,28,31,35,61,64,144],[0,18,22,25,29,30,33,60,63,144],[0,18,21,26,33,144],[0,17,20,26,32,144],[0,16,19,26,31,144],[0,14,19,25,30,144],[0,11,19,24,29,144],[27,144],[28,144],[8,10,20,23,29,144],[0,11,15,27,30,144],[0,12,14,28,32,144],[0,12,14,29,33,144],[0,30,33,144],[2,30,33,144],[0,30,33,144],[0,30,33,144],[0,31,33,144],[0,144],[0,144],[0,144],[0,144]],"Atlas - Gulf of California":[[135,144],[135,144],[135,144],[135,144],[135,144],[134,144],[133,144],[132,144],[130,144],[78,82,129,144],[77,83,128,144],[77,85,126,144],[76,86,125,144],[76,86,124,144],[75,86,123,144],[74,85,122,144],[71,83,120,144],[69,82,119,144],[68,81,118,144],[66,80,116,144],[65,79,115,144],[62,72,74,78,112,144],[60,70,111,144],[55,56,58,70,111,144],[57,69,107,144],[54,69,105,144],[53,69,104,144],[49,50,51,70,103,144],[51,69,102,144],[50,68,103,144],[51,67,101,144],[51,66,98,144],[52,66,96,144],[52,65,94,144],[51,64,91,144],[51,63,87,144],[51,62,86,144],[50,61,86,144],[49,61,86,144],[48,61,87,144],[47,61,88,144],[44,60,89,144],[42,60,88,144],[40,59,88,144],[39,58,86,144],[31,32,38,54,55,58,81,144],[30,36,37,54,80,144],[28,53,80,144],[25,52,79,144],[22,51,75,144],[20,49,73,144],[20,49,72,144],[18,48,71,144],[16,47,71,144],[15,45,71,144],[13,18,20,23,24,44,71,144],[24,43,70,144],[24,43,63,144],[9,11,24,42,62,144],[10,11,25,42,61,144],[10,11,25,41,60,144],[25,41,58,144],[25,38,56,144],[24,38,55,144],[22,37,54,144],[21,35,46,49,53,144],[20,34,46,50,51,144],[18,32,46,144],[17,32,35,37,46,144],[15,31,34,37,49,144],[14,30,32,35,48,144],[10,28,32,34,47,144],[8,26,47,144],[6,25,45,144],[4,23,44,144],[4,21,44,144],[3,20,43,144],[3,19,43,144],[3,18,42,144],[2,18,42,144],[0,18,41,144],[0,18,40,144],[0,18,39,144],[0,17,38,144],[0,17,38,144],[0,17,38,144],[0,16,38,144],[0,15,39,144],[0,15,36,144],[0,15,32,144],[0,15,31,144],[0,16,23,27,29,144],[0,16,21,144],[0,144],[0,144],[0,144]],"Atlas - Gulf of Mexico":[[0,84],[0,86],[0,86],[0,35,37,87],[0,34,39,87],[0,33,46,87],[0,31,48,55,56,88],[0,26,56,88],[0,25,57,88],[0,24,59,88],[0,23,60,89],[0,22,61,89],[0,22,61,89],[0,21,62,89],[0,21,62,89],[0,21,63,89],[0,20,63,93],[0,19,63,94],[0,18,63,94],[0,17,63,94],[0,16,63,93],[0,15,63,94],[0,15,64,94],[0,15,64,94],[0,14,66,94,120,124],[0,14,68,94,119,125],[0,14,74,93,119,125],[0,14,78,92,106,113,119,125,141,144],[0,13,106,115,119,125,140,144],[0,12,106,115,119,125,132,144],[0,12,107,123,128,144],[0,11,109,121,127,144],[0,11,109,123,127,144],[0,11,109,144],[0,11,110,144],[0,11,111,144],[0,11,114,144],[0,11,116,144],[0,11,121,141],[0,11,125,131],[0,11],[0,11],[0,11],[0,11],[0,12],[0,12],[0,12],[0,12],[0,12],[0,13],[0,13],[0,13,134,142],[0,14,134,142],[0,14,134,143],[0,15,133,143],[0,15,132,143],[0,16,132,144],[0,16,130,144],[0,16,129,144],[0,16,128,144],[0,15,128,144],[0,15,127,144],[0,15,126,144],[0,15,126,144],[0,14,125,144],[0,14,124,144],[0,14,123,144],[0,14,123,144],[0,14,122,144],[0,15,122,143],[0,15,122,143],[0,15,121,143],[0,17,121,142],[0,18,121,141],[0,19,121,141],[0,21,121,141],[0,21,122,141],[0,26,122,141],[0,28,122,141],[0,30,122,140],[0,31,71,76,121,140],[0,32,58,69,70,77,120,139],[0,33,58,77,118,138],[0,36,53,56,57,77,117,138],[0,38,46,76,116,137],[0,74,102,109,115,137],[0,74,101,112,114,136],[0,74,100,136],[0,74,98,135],[0,76,77,90,96,135],[0,135],[0,135],[0,134],[0,134],[0,134],[0,134]],"Atlas - Greater Antilles":[[],[],[],[],[],[102,107],[61,66,101,108],[58,67,100,109],[57,72,99,110],[56,73,99,110,133,144],[55,74,99,111,132,144],[54,75,84,90,98,111,131,144],[54,75,83,111,131,144],[53,75,82,116,121,127,131,144],[52,75,81,117,120,128,131,144],[51,75,80,129,131,144],[51,74,79,144],[51,74,79,144],[51,73,79,144],[51,72,79,144],[51,71,79,144],[51,70,79,144],[52,69,79,144],[53,68,79,131,132,144],[55,65,79,131,133,144],[80,131],[81,130],[31,37,87,129],[30,38,87,129],[29,39,88,128],[29,39,89,127],[29,39,91,125],[29,39,88,124],[29,39,87,124],[29,39,86,123],[30,38,58,66,86,122],[31,37,57,82,86,120],[56,84,86,120],[56,120],[56,119],[56,118],[56,115],[56,113],[56,100,101,112],[57,99],[57,90,91,98],[57,90,92,97],[54,89],[53,88],[52,87],[52,95],[51,96],[50,97],[50,83,84,97],[50,82,84,97],[50,79,84,98],[49,79,84,98],[19,26,49,79,84,98],[18,27,46,78,85,98],[17,28,44,77,86,98],[16,29,42,76,87,98],[9,14,16,29,41,73,88,105],[6,15,16,29,39,72,89,106],[5,29,38,70,89,107],[4,29,37,69,90,107],[4,29,33,68,91,107],[4,29,31,67,94,107],[4,67,94,107],[4,66,83,88,95,107],[5,65,82,89,90,106],[6,65,81,98,99,105],[7,64,81,99],[8,63,81,99],[8,63,81,99],[8,62,81,99],[8,61,81,99],[8,61,80,98],[9,60,80,97],[9,59,77,96],[10,58,76,92],[11,51,75,91],[12,50,74,90],[13,49,73,88],[14,47,73,87],[16,46,73,84],[17,45,70,84],[20,42,69,83],[23,41,68,83],[25,33,57,63,68,83],[56,64,68,82],[55,65,68,82],[55,65,68,82],[55,65,68,81],[55,65,69,80],[55,65,70,75],[55,65]],"Atlas - Isthmus of Panama":[[110,144],[109,144],[109,144],[108,144],[108,144],[109,144],[110,144],[110,144],[110,144],[110,144],[110,144],[110,144],[109,144],[108,144],[107,144],[107,144],[106,144],[106,144],[105,144],[105,144],[104,144],[104,144],[103,144],[60,62,102,144],[59,65,101,144],[59,67,101,144],[47,49,59,67,100,144],[46,48,59,68,100,144],[46,48,59,71,99,144],[46,48,58,72,98,144],[46,47,58,72,98,144],[53,54,58,71,97,144],[52,55,57,70,97,144],[50,55,57,70,97,144],[50,55,57,69,96,144],[49,56,57,68,96,144],[49,68,95,144],[49,67,95,116,118,144],[48,67,95,116,119,144],[48,66,95,117,119,144],[47,65,97,117,119,144],[30,31,46,65,97,116,119,144],[29,31,44,66,97,116,119,144],[28,31,40,66,97,115,118,144],[28,69,87,88,98,100,101,114,118,144],[27,71,87,89,100,114,118,144],[23,25,27,72,87,88,94,95,100,113,118,144],[21,25,27,73,94,112,117,144],[20,24,27,74,94,111,117,144],[19,24,27,75,93,111,116,144],[19,23,26,75,93,110,117,144],[19,23,24,75,92,109,119,144],[20,76,91,108,120,144],[20,52,55,76,90,107,121,144],[20,50,58,77,89,106,122,144],[20,49,60,78,88,105,123,144],[20,42,44,48,61,79,87,104,125,144],[20,41,46,48,62,80,85,104,125,144],[19,40,46,47,63,103,126,144],[19,40,65,102,126,144],[18,40,68,101,127,144],[17,39,70,100,127,144],[16,38,71,99,127,144],[15,38,72,97,128,144],[14,38,73,95,129,144],[12,38,75,92,130,144],[11,37,76,87,135,144],[8,36,77,86,135,144],[6,35,77,80,135,144],[5,34,135,144],[5,32,134,144],[5,32,134,144],[0,1,5,31,134,144],[0,2,5,30,135,144],[0,2,4,30,135,144],[4,29,135,144],[2,28,135,144],[1,27,135,144],[0,27,135,144],[0,26,135,144],[0,25,135,144],[0,25,135,144],[0,24,135,144],[0,24,136,144],[0,23,136,144],[0,23,136,144],[0,22,137,144],[0,22,137,144],[0,21,138,144],[0,21,139,144],[0,21,139,144],[0,21,140,144],[0,20,141,144],[0,20,142,144],[0,19,143,144],[0,18]],"Atlas - Gulf of Saint Lawrence":[[0,10,32,67],[0,10,13,15,34,69],[0,19,36,41,43,72],[0,21,23,24,39,41,44,75],[0,21,22,27,47,77],[0,28,35,37,45,48,49,74],[0,30,35,74],[0,32,36,74,77,78],[0,34,38,82],[0,36,39,59,62,69,71,85],[0,37,40,58,64,68,72,77,79,86],[0,38,39,51,66,67,72,77,82,87],[0,47,72,78,83,89],[0,46,58,60,72,78,81,90],[0,45,56,61,72,79,82,90],[0,46,56,61,73,81,82,90],[0,44,50,53,56,61,73,89],[0,39,48,63,74,83,84,86],[0,38,47,64,75,83],[0,37,44,66,76,83],[0,37,43,52,64,65,76,84],[0,37,43,46,48,49,77,84],[0,37,41,46,78,84],[0,36,40,45,78,85],[0,35,41,44,79,85],[0,35,42,44,80,84],[0,35,42,45,81,84,133,140],[0,35,43,44,82,83,133,141],[0,31,32,35,135,142],[0,31,137,143],[0,32,139,143],[0,33,67,68,140,144],[0,34,67,68,141,144],[0,35,68,69,141,144],[0,35,69,70,135,139],[0,35,71,72,98,100,121,125,134,139],[0,36,97,105,108,109,112,130,134,144],[0,26,29,36,96,131,134,144],[0,25,30,33,37,38,96,144],[0,25,96,144],[0,22,96,144],[0,19,29,30,97,144],[0,19,26,33,99,144],[0,23,24,34,100,144],[0,36,101,144],[0,37,103,144],[0,39,104,144],[0,41,105,144],[0,42,99,144],[0,42,99,101,103,144],[0,42,103,144],[2,41,104,144],[4,42,104,144],[7,42,105,144],[10,41,105,144],[13,39,106,144],[16,37,61,69,110,144],[20,34,56,69,110,144],[54,69,109,141,142,144],[0,6,51,67,108,141],[0,8,49,65,108,141],[0,9,48,63,109,135],[0,9,47,61,112,134],[0,9,46,59,112,134],[0,10,44,57,111,124,125,133],[0,10,41,54,112,124,126,134],[0,11,39,49,113,124,127,136],[0,11,41,44,113,124,128,138],[0,13,114,125,129,131,133,134],[0,14,114,125,130,131],[0,16,69,72,115,126],[0,21,67,79,81,83,115,127],[0,28,32,38,40,44,47,57,59,89,115,127],[0,90,116,128],[0,91,116,129],[0,93,117,130],[0,94,118,130],[0,95,119,131],[0,97,119,131,137,138],[0,98,120,133],[0,99,121,134],[0,100,121,134],[0,101,122,135],[0,103,123,135],[0,104,124,135],[0,104,124,132],[0,110,125,133],[0,112,127,137],[0,122,130,138],[0,124,132,134,136,138],[0,125],[0,127],[0,129],[0,130],[0,132],[0,133]],"Atlas - Hudson Bay":[[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,144],[0,110,111,144],[0,107,112,144],[0,106,112,116,118,144],[0,106,117,144],[0,105,117,144],[0,103,117,144],[0,101,119,144],[0,99,119,144],[0,99,120,144],[0,98,119,144],[0,97,118,144],[0,96,101,104,118,144],[0,94,97,104,118,144],[0,94,96,103,117,144],[0,95,117,144],[0,95,116,144],[0,95,116,144],[0,95,116,144],[0,95,116,144],[0,94,116,144],[0,94,115,144],[0,93,114,144],[0,93,113,144],[0,94,112,144],[0,94,113,144],[0,94,116,144],[0,94,120,144],[0,91,122,144],[0,74,82,83,125,144],[0,72,127,144],[0,71,128,144],[0,67,129,144],[0,63,112,113,131,144],[0,58,110,114,132,144],[0,57,112,116,133,144],[0,56,114,117,118,119,133,144],[0,54,114,116,133,144],[0,52,133,144],[0,50,133,144],[0,46,133,144],[0,24,28,40,133,144],[0,24,33,37,133,144],[0,25,132,144],[0,24,132,144],[0,23,131,144],[0,23,130,144],[0,22,129,144],[0,22,128,144],[0,21,126,144],[0,21,123,144],[0,20,121,144],[0,12,13,20,120,144],[0,10,120,144],[0,9,121,144],[0,8,122,144],[0,9,124,144],[0,9,124,144],[0,9,125,144],[0,9,127,144],[0,9,128,144],[0,9,127,144],[0,9,127,144],[0,9,126,144],[0,10,126,144],[0,11,125,144],[0,11,125,144],[0,12,123,144],[0,13,124,144],[0,14,125,144],[0,14,125,144],[0,15,126,144],[0,17,110,112,125,144],[0,18,108,113,123,144],[0,18,108,113,123,144],[0,20,108,114,122,144],[0,21,84,86,87,89,108,114,122,144],[0,23,83,92,110,113,123,136],[0,24,83,93,125,131],[0,26,85,95],[0,26,86,96],[0,36,93,96],[0,37],[0,36,72,77,121,126],[0,36,71,79,120,125,131,132],[0,32,71,80,100,104,128,132],[0,26,28,30,32,40,61,83,94,106],[0,41,62,84,93,107],[0,17,20,41,63,85,92,106]],"Atlas - Tierra del Fuego":[[],[90,94],[89,95],[90,97],[91,98],[86,88,92,97],[85,89,93,97],[74,75,82,89,95,96],[72,76,78,89],[71,76,77,88],[70,76,77,87,95,97,104,105],[68,75,76,87,88,93,94,98,103,106],[60,63,67,86,87,99,102,107],[58,64,66,85,86,100,103,107],[55,65,66,84,85,100,104,106],[54,65,66,100,101,110],[51,64,66,117],[50,63,66,84,85,119,124,128],[50,57,59,63,64,120,123,134],[51,120,123,135],[51,121,124,136],[45,121,126,135],[44,120],[44,112,117,118],[44,109],[45,107],[45,47,50,106],[44,105],[43,65,68,103],[34,37,43,64,66,102],[33,40,42,62,65,100],[30,54,56,62,64,98],[29,52,56,63,64,97],[29,55,56,63,64,96],[29,95],[27,43,45,94],[26,57,58,62,64,93],[26,57,58,62,65,92],[24,57,59,61,67,91],[23,57,69,90],[24,57,63,67,71,89],[25,57,62,89],[26,57,61,89],[25,57,60,88],[25,31,32,57,60,85],[19,30,32,43,47,58,60,84],[18,45,49,58,60,86],[17,27,28,47,51,58,61,87],[16,25,27,49,51,59,62,87],[15,23,26,50,52,59,63,86],[14,19,25,59,62,86],[13,18,26,60,61,85],[14,17,22,38,39,84],[21,37,38,66,69,83],[21,68,69,82],[21,75,79,81],[21,74],[20,73,81,84],[13,15,19,73,77,85],[12,16,19,85],[11,16,18,85],[11,17,18,84],[10,17,19,23,25,83],[10,18,26,83],[10,21,26,82],[9,22,25,81],[9,81],[9,15,16,80],[10,15,17,80],[8,9,11,15,19,79],[7,10,12,14,20,78],[7,11,21,78],[7,16,22,79],[8,17,22,78],[8,18,22,78],[9,17,19,78],[12,78],[13,78],[12,77],[12,77],[11,76],[10,77],[7,8,10,77],[6,77],[5,78],[5,78],[5,11,13,78],[5,11,13,78],[6,10,13,79],[6,11,13,80],[5,12,14,81],[5,13,15,84],[6,85],[6,14,15,88],[6,13,16,89],[6,12,17,90]]};
+function sourceLinks(id,key,title){
+ const box=$(id);box.replaceChildren();
+ const items=Object.hasOwn(verifiedLinks,key)?verifiedLinks[key]:[];
+ for(const [label,url] of items){
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=label+' ↗';a.setAttribute('aria-label',label+' for '+title+' (opens a new tab)');
+  a.title=label==='View on Steam'?'Original Workshop listing. The bundled version may differ.':label+' for '+title;
+  box.append(a)
+ }
+}
+function mapPreview(m){
+ const canvas=$('coast');
+ canvas.hidden=m.Tier!==1||!Object.hasOwn(coastlines,m.Title);
+ if(canvas.hidden)return;
+ const c=canvas.getContext('2d');c.fillStyle='#0a3040';c.fillRect(0,0,432,288);
+ for(const [y,row] of coastlines[m.Title].entries()){
+  for(let j=0;j<row.length;j+=2){
+   c.fillStyle='#72a487';c.fillRect(3*row[j],285-3*y,3*(row[j+1]-row[j]),3);
+  }
+ }
+}
+function detailsForMap(m){
+ if(m.Tier<2 && Object.hasOwn(mapNotes,m.Title))return mapNotes[m.Title];
+ return [m.Script?'This imported Lua script generates a map when you start a game. Check the creator’s instructions for supported settings.':'This imported map has a fixed layout. Check the creator’s instructions for starting positions and player limits.','',''];
+}
+function showMapDetails(m){
+ const [blurb,style,author]=detailsForMap(m);
+ sourceLinks('mapLinks',m.Tier<2?'map.'+m.Title:'',m.Title);
+ mapPreview(m);
+ set('mapKind',m.Script?'Generated map · Lua':'Fixed map · Civ5Map');
+ set('mapTitle',m.Title);set('mapBlurb',blurb);
+ const list=$('mapFacts');list.replaceChildren();
+ const fact=(label,value,cls='')=>{
+  if(!value)return;
+  const row=document.createElement('div'),key=document.createElement('dt'),data=document.createElement('dd');
+  key.textContent=label;data.textContent=value;data.className=cls;row.append(key,data);list.append(row)
+ };
+ fact('Good for',style);
+ if(!m.Script)fact('Map size',m.Width+' × '+m.Height+' tiles');
+ else if(m.Tier===1)fact('Map size','Uses the world size you choose in Civ V');
+ fact('Creator',author);
+ fact('Source',m.Pack);
+ fact('Map file',m.MainFile);
+ fact('Helpers',(m.Helpers||[]).join(', '));
+ fact('Total size',(m.Bytes/1024).toLocaleString('en-GB',{maximumFractionDigits:1})+' KiB');
+ fact('Match code',m.Code,'code');
+ $('mapInfo').showModal();$('mapInfo').scrollTop=0;
+}
+function mapInfoButton(m){
+ const button=document.createElement('button');
+ button.type='button';button.setAttribute('aria-label','About '+m.Title);
+ button.title=detailsForMap(m)[0];
+ button.innerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.info+'"/></svg>';
+ button.onclick=()=>showMapDetails(m);
+ return button;
+}
+function filterMaps(){
+ const q=$('mapFind').value.trim().toLowerCase();
+ for(const m of mapRows)m.line.hidden=!m.Title.toLowerCase().includes(q);
+ for(const h of $('mapList').querySelectorAll('.group')){
+  const n=mapRows.filter(m=>m.heading===h&&!m.line.hidden).length;
+  h.hidden=!n;h.querySelector('small').textContent=n;
+  const action=h.querySelector('button');if(action)action.hidden=!!q;
+ }
+ $('mapList').scrollTop=0
+}
+$('mapFind').oninput=filterMaps;
+function commitMaps(){
+ const selected=mapRows.filter(m=>m.box.checked);
+ if(selected.some(m=>m.Script&&!mapIDs.includes(m.ID))&&!confirm('Lua maps contain game code. Only add maps and helpers you trust. Include the selected scripts?')){
+  for(const m of mapRows)m.box.checked=mapIDs.includes(m.ID)
+ }else mapIDs=selected.map(m=>m.ID);
+ render()
+}
+function toggleMaps(group,on){
+ for(const r of group)r.box.checked=on;
+ commitMaps()
+}
+$('suggestMaps').onclick=()=>{const group=mapRows.filter(m=>m.Tier===0);toggleMaps(group,group.some(m=>!m.box.checked))};
+$('mapAll').onclick=()=>toggleMaps(mapRows,true);
+$('mapNone').onclick=()=>toggleMaps(mapRows,false);
+async function mapScan(browse=false,confirmed=false,initial=false){
+ if(loadingMaps||(busy&&!initial)||active)return;
+ loadingMaps=true;render();set('mapError','');set('importNote','');
+ try{
+  if(browse){const v=await api('browse');if(!v.path)return;$('mapSource').value=v.path}
+  const next=$('mapSource').value.trim()||defaults.libraryRoot;
+  if(next!==mapRoot&&mapIDs.length&&!confirmed&&!confirm('Switching map folders clears your selected maps. Continue?'))return;
+  const data=await api('maps',undefined,{MapRoot:next});
+  const rows=data.maps||[];
+  const community=m=>m.Tier===0&&m.Script&&m.Title!=='Six Corners';
+  rows.sort((a,b)=>a.Tier-b.Tier||Number(community(a))-Number(community(b)));
+  if(initial){
+   // Tier zero is assigned by the catalogue only to the hash-verified original ZIP.
+   const originals=rows.filter(m=>m.Tier===0&&m.Pack==='Original-Maps.zip');
+   if(originals.length===10)mapIDs=originals.map(m=>m.ID);
+   else set('mapError','The ten suggested maps were not found. Choose other maps or restore Original-Maps.zip.');
+  }
+  if(next!==mapRoot)mapIDs=[];
+  else if(mapIDs.some(id=>!rows.some(m=>m.ID===id)))set('mapError','Some selected maps are no longer available. Check your selection.');
+  mapRoot=cachedRoot=next;
+  mapIDs=mapIDs.filter(id=>rows.some(m=>m.ID===id));
+  mapRows=rows;$('mapList').replaceChildren();
+  let prev=null,title;
+  const groups=new Set(rows.map(m=>m.Pack));
+  for(const r of rows){
+   const section=r.Pack;
+   if(prev!==section){
+    title=document.createElement('div');title.className='group';
+    title.textContent=r.Tier===0?'Recommend Maps':r.Tier===1?(Object.hasOwn(coastlines,r.Title)?'Atlas · Real-world regions':'More maps to try'):r.Pack.startsWith('Imported-')?'Your imports · '+r.Pack.slice(9,15):r.Pack;
+    title.append(document.createElement('small'));
+    if(groups.size>1&&r.Tier!==0){
+     const choose=document.createElement('button');choose.dataset.pack=r.Pack;
+     choose.onclick=()=>{const group=mapRows.filter(m=>m.Pack===r.Pack);toggleMaps(group,group.some(m=>!m.box.checked))};
+     title.append(choose)
+    }
+    $('mapList').append(title);prev=section;
+   }
+   r.heading=title;
+   const row=r.line=document.createElement('div');row.className='mod';
+   const line=document.createElement('label'),kind=document.createElement('span');kind.className='ver';kind.textContent=r.Script?'Lua map':'Fixed map';
+   r.box=document.createElement('input');r.box.type='checkbox';r.box.checked=mapIDs.includes(r.ID);r.box.onchange=commitMaps;
+   line.append(r.box,document.createTextNode(r.Tier===1?r.Title.replace(/^Atlas - /,''):r.Title),kind);row.append(line,mapInfoButton(r));$('mapList').append(row)
+  }
+  if(!rows.length)set('importNote','No maps found. Import maps or browse to a folder.');
+  filterMaps();return true
+ }catch(e){set('mapError',e.message)}finally{$('mapSource').value=mapRoot;loadingMaps=false;render()}
+}
+$('mapSource').onkeydown=e=>{if(e.key==='Enter')mapScan()};
+$('mapBrowse').onclick=()=>mapScan(true);$('mapScan').onclick=()=>mapScan();
+$('mapImport').onclick=()=>$('mapFiles').click();
+$('mapFiles').onchange=async()=>{
+ const files=[...$('mapFiles').files];$('mapFiles').value='';
+ if(!files.length||loadingMaps)return;
+ if(mapRoot!==defaults.libraryRoot&&mapIDs.length&&!confirm('Importing returns to your map library and clears the current folder selection. Continue?'))return;
+ set('mapError','');set('importNote','');loadingMaps=true;render();
+ try{
+  const form=new FormData();for(const f of files)form.append('maps',f);
+  const resp=await fetch('/api',{method:'POST',headers:{'X-Panel':key},body:form});
+  if(!resp.ok)throw Error('Reopen Ultimate Civ5 Builder.');
+  const v=await resp.json();if(v.error)throw Error(v.error);
+  $('mapSource').value=defaults.libraryRoot;$('mapFind').value='';loadingMaps=false;if(!await mapScan(false,true))return;
+  set('importNote',v.notice);
+  mapRows.find(m=>m.Pack===v.pack)?.box.scrollIntoView({block:'center'});
+ }catch(e){set('mapError',e.message)}finally{loadingMaps=false;render()}
+};
+let coverIDs=new Set(),coverTitle='';
+function preview(){
+ const name=$('dlcName').value.trim();
+ const automatic='Multiplayer pack';
+ const title=name||automatic;
+ $('preview').classList.toggle('unnamed',!name);
+ set('editionPreview',name||'Make it your Ultimate Edition');set('edition',title);
+ const full=coverIDs.size>0 && sel().length===coverIDs.size && sel().every(m=>coverIDs.has(m.ID.toLowerCase()));
+ $('edition').closest('.art').classList.toggle('custom',!full);
+ $('edition').className=full&&(!name||title.toLowerCase()===coverTitle)?'standard':title.length>23?'long':'';
+ $('dlcName').placeholder='Automatic · '+automatic;
+ set('length',$('dlcName').value.length+' / 48')
+}
+function selectionKey(){
+ return JSON.stringify([live,$('loggingDefault').checked,rev,sel().map(m=>m.Token),mapRoot,mapIDs,...['dlcName','out','input','game'].map(id=>$(id).value)]);
+}
+let suggestedBefore=null,autoSuggestedName=false;
+const suggestedTitle='Civ5 Ultimate · Test 6E';
+const suggestedRows=()=>available().filter(m=>m.Group==='Ultimate');
+const fullSuggestion=rows=>rows.length===20&&rows.every(m=>m.box.checked);
+function forgetSuggestion(){
+ suggestedBefore=null;
+ if(autoSuggestedName&&$('dlcName').value===suggestedTitle)$('dlcName').value='';
+ autoSuggestedName=false;
+}
+$('dlcName').oninput=()=>{autoSuggestedName=false;render()};$('loggingDefault').onchange=render;
+const coreID='d1b6328c-ff44-4b0d-aad7-c657f83610cd';
+const bundledDLL=m=>m.Group==='Ultimate'&&m.ID===coreID&&m.GameDLL;
+
+function renderDLLs(list){
+ const candidates=mods.filter(m=>m.GameDLL),chosen=list.filter(m=>m.GameDLL);
+ const conflict=chosen.length>1;
+ const warn=$('dllWarning');
+ warn.hidden=candidates.length<2;
+ warn.classList.toggle('conflict',conflict);
+ const names=(conflict?chosen:candidates).map(m=>m.Name).join(' · ');
+ warn.textContent=conflict?'DLL conflict — '+names+'. Untick all but one before building.':
+  candidates.length>1?'Competing game DLLs — '+names+'. Only one can be included. '+(chosen.length?'Selected — '+chosen[0].Name+'.':'None selected.'):'';
+ for(const m of candidates)m.box.closest('.mod').classList.toggle('conflict',conflict&&m.box.checked);
+ return conflict;
+}
+function render(){
+ // Enforce this before calculating counts, validation, and the build key.
+ for(const m of mods)if(bundledDLL(m)&&!m.Issue)m.box.checked=true;
+ if(!lastCheck||lastCheck!==selectionKey())set('checkResult','');
+ if(lastCheck && lastCheck!==selectionKey()){lastCheck='';$('loadNote').textContent=presetLabel}
+ if(completed && latest && latest.key!==selectionKey())completed=null;
+ const locked=busy||loadingMaps||!!active,needGame=live&&!$('game').value.trim();
+ $('recommended').title='Select the 20 recommended Civ5 Ultimate mods';
+ $('gameLabel').hidden=$('gamePath').hidden=$('liveTools').hidden=!live;
+ $('leaveLive').disabled=locked;
+ $('switchMode').disabled=locked;
+ $('switchMode').hidden=live;
+ for(const id of ['game','out','input'])$(id).title=$(id).value;
+ const list=sel(),n=list.length;
+ const used=new Map();
+ let issue='';
+ for(const m of list)for(const k of m.Claims||[]){
+   if(used.has(k))issue='Conflict on '+k+' between '+used.get(k)+' and '+m.Name+'. Untick one to continue.';
+   used.set(k,m.Name)
+ }
+ for(const m of list)for(const id of m.Needs||[])if(!list.some(x=>x.ID===id))issue=m.Name+' requires '+(mods.find(x=>x.ID===id)?.Name||id)+'.';
+ for(const m of list){
+   if(list.filter(x=>x.ID===m.ID).length>1)issue='Choose only one version of '+m.Name+'.';
+   const compatible=r=>list.find(x=>x.ID===r.ID.toLowerCase()&&x.Version>=r.Min&&(!r.Max||x.Version<=r.Max));
+   for(const r of m.Requires||[])if(!compatible(r))issue=m.Name+' needs a compatible version of '+(r.Name||mods.find(x=>x.ID===r.ID.toLowerCase())?.Name||r.ID)+'.';
+   for(const r of m.Blocks||[])if(compatible(r))issue=m.Name+' conflicts with '+compatible(r).Name+'.';
+ }
+ if(list.some(m=>m.Group==='Core option')&&!list.some(bundledDLL))issue='These options need the bundled DLL v92. Choose it above or clear those options.';
+ set('modWarning',issue);$('modWarning').hidden=!issue;
+ const conflict=renderDLLs(list)||!!issue;
+ for(const id of ['import','recommended','chooseUltimate','viewAll','startImport','startBrowse','startScan','fresh','review'])$(id).disabled=locked;
+ $('review').disabled=locked||!n||conflict;
+ $('copyCodes').disabled=busy;
+ const starter=!mods.length && !active && !busy && !!defaults.input && !!rev && $('input').value===defaults.input && !extra && !scanNotes.length;
+ $('intro').hidden=!starter;$('list').hidden=starter;$('find').hidden=starter;
+ $('import').closest('.tools').hidden=starter;
+ $('viewAll').hidden=$('suggest').hidden=!defaults.hasRecommendation;
+ $('chooseUltimate').hidden=starter||!defaults.hasRecommendation;
+ const suggestedOn=fullSuggestion(suggestedRows());
+ if($('toggleGroup')){
+  const checked=suggestedOn;
+  set('toggleGroup',checked?'Deselect all':'Select all');
+  $('toggleGroup').disabled=locked;
+  $('toggleGroup').title=checked?'Untick just the suggested mods and keep the DLL':'Tick the suggested mods including the DLL';
+  $('toggleGroup').hidden=suggestedRows().length!==20
+ }
+ $('chooseUltimate').setAttribute('aria-pressed',String(suggestedOn));
+ $('chooseUltimate').title=suggestedOn?'Click again to undo Suggested Mods':'Select the 20 suggested mods';
+ $('fresh').hidden=starter&&!mapIDs.length&&!$('dlcName').value&&!live;
+ set('count',!mods.length?'':n+' of '+mods.length+' selected');
+ for(const m of mods){
+   const required=bundledDLL(m);
+   m.box.disabled=locked||!!m.Issue||required;
+   if(required)m.box.title='Mandatory DLL · Always included in this catalogue';
+ }
+ for(const a of document.querySelectorAll('[data-browse],.path input,#scan'))a.disabled=locked;
+ $('state').classList.toggle('idle',!n||needGame||!$('out').value.trim());
+ $('maps').disabled=locked;$('modsTab').disabled=busy||loadingMaps;
+ set('modBadge',n);set('mapBadge',mapIDs.length);mapStatus();
+ preview();$('loggingDefault').disabled=$('dlcName').disabled=busy||!!(active&&completed);
+ $('build').disabled=busy||loadingMaps||conflict||!n||needGame||!$('out').value.trim()||!!(active&&completed);
+ $('build').hidden=!!(active&&completed);
+ $('build').querySelector('span').textContent=active?'Build player installer':live?'Prepare game export':busy?'Working…':'Build player installer';
+ $('clear').hidden=!active;$('guide').hidden=!active||!!completed;$('liveHint').hidden=!live||!!active;
+ $('clear').disabled=$('quit').disabled=$('file').disabled=$('open').disabled=busy;
+ set('guide','In Civ V, enable only “'+active+'” in MODS. Start a new single-player game. Wait for the export to finish, then exit to desktop.'+(temporaryLog?' Logging enabled temporarily. Use Exit panel to restore it.':''));
+ set('state',busy?'Working…':conflict?($('modPanel').hidden?'Resolve the conflict under Mods':'Resolve the conflict above'):completed?'Build checked in '+elapsed+' s':active?'Waiting for your game export':!n?'Select at least one mod to build':needGame?'Choose your Civ V folder':!$('out').value.trim()?'Choose an output folder':(live?'Ready to prepare ':'Ready to build ')+n+(n===1?' mod':' mods')+(mapIDs.length?' · '+mapIDs.length+(mapIDs.length===1?' map':' maps'):''));
+ $('result').hidden=!latest||latest.key!==selectionKey();
+ if(!$('list').querySelector('.mod')){
+  $('list').textContent=busy?'Scanning…':!rev?'Choose a mod folder and click Rescan.':'No mods found. Choose another folder and click Rescan.';
+  $('list').classList.add('muted');
+ }else $('list').classList.remove('muted');
+}
+async function task(f){
+ if(busy)return;
+ $('error').hidden=true;busy=true;render();
+ try{await f()}catch(e){set('error',e.message);$('error').hidden=false;$('error').scrollIntoView({block:'nearest'})}
+ finally{busy=false;render()}
+}
+async function scan(keep=null,verified=null){
+ if(!keep)keep=new Set(sel().map(m=>m.Content));
+ lastCheck='';set('loadNote',presetLabel);$('diag').hidden=true;$('find').value='';
+ mods=[];rev='';completed=null;$('list').replaceChildren();
+ const r=verified||await api('scan');matchesRecommended=r.recommended;mods=r.mods;rev=r.revision;
+ scanNotes=r.warnings||[];$('diag').hidden=!scanNotes.length;set('issues',scanNotes.join('\n'));set('issueCount',scanNotes.length+(scanNotes.length===1?' import notice':' import notices'));
+ const imported=mods.filter(m=>m.Origin.startsWith('Imported')).length;
+ set('loadNote',[presetLabel,extra?imported+' imported from '+extra:''].filter(Boolean).join(' · '));$('list').replaceChildren();
+ const rank=m=>bundledDLL(m)?0:m.Group==='Ultimate'?1:m.Group?2:3;
+ for(const m of mods.slice().sort((a,b)=>rank(a)-rank(b))){
+  const idx=rank(m);
+  let header=$('group'+idx);
+  if(!header){
+    header=document.createElement('div');header.id='group'+idx;header.className='group';
+    header.textContent=['MANDATORY MODS','Civ5 Ultimate · Build tested','Likely to work · Awaiting playtesting','Your mods · Check compatibility'][idx];
+    if(idx===1){
+     const action=document.createElement('button');action.id='toggleGroup';
+     action.onclick=()=>{
+       const group=suggestedRows().filter(x=>!bundledDLL(x));
+       if(fullSuggestion(suggestedRows())){
+        for(const x of group)x.box.checked=false;
+        forgetSuggestion();render()
+       }else toggleSuggested()
+     };
+     header.append(action)
+    }
+    const ct=document.createElement('small');ct.textContent=mods.filter(x=>rank(x)===idx).length;header.append(ct);$('list').append(header)
+  }
+  m.header=header;
+  const row=document.createElement('div');row.className='mod';
+  const label=document.createElement('label');
+  m.box=document.createElement('input');m.box.type='checkbox';m.box.onchange=()=>{
+  if(m.Group==='Ultimate'&&!m.box.checked)forgetSuggestion();
+  render()
+ };
+  const title=document.createElement('div');title.textContent=bundledDLL(m)?m.Name.replace(/^DLL\s*-\s*/i,''):m.Name;row.title=m.Origin;
+  m.box.checked=!m.Issue&&(bundledDLL(m)||keep.has(m.Content));
+  if(bundledDLL(m)){
+   row.classList.add('mandatory');m.box.disabled=true;
+   const mark=document.createElement('span');mark.className='requiredTag';mark.textContent='Required';title.append(mark);
+  }
+  if(m.Group==='Core option'){const b=document.createElement('span');b.className='src';b.textContent='DLL v92';b.title='Requires the recommended DLL';title.prepend(b)}
+  if(m.Origin.startsWith('Imported')){const b=document.createElement('span');b.className='src';b.textContent='IMPORTED';title.prepend(b)}
+  const dllNames=m.DLLs?.join(', ')||'SetDllPath';
+  const dllText=m.GameDLL?'Game DLL — '+dllNames+'. Only one game DLL mod can be included.':m.DLLs?.length?'Library — '+dllNames:'';
+  if(dllText){
+   const badge=document.createElement('span');badge.className='dllBadge';badge.textContent='[DLL]';badge.title=dllText;
+   title.prepend(badge,' ');row.title=dllText;
+  }
+  if(m.Issue){const desc=document.createElement('small');desc.textContent=m.Issue;title.append(desc)}
+  const info=document.createElement('button');
+  info.setAttribute('aria-label','About '+m.Name);
+  info.title=m.Feature.Short||'View mod details';
+  info.innerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons.info+'"/></svg>';
+  info.onclick=()=>{
+   sourceLinks('modLinks',m.Group?m.Content:'',m.Name);
+   const f=m.Feature;set('dllInfo',dllText);$('dllInfo').hidden=!dllText;
+   set('modName',f.Title||m.Name);set('modVersion','v'+m.Version+' · '+m.Content.slice(0,10)+' · '+m.Origin);
+   set('shortText',f.Short);
+   $('shortText').hidden=!f.Short||!f.Full||f.Full.startsWith(f.Short);
+   set('description',f.Full||f.Short||'No description supplied.');
+   $('info').showModal();$('description').scrollTop=0;
+  };
+  const v=document.createElement('span');v.className='ver';v.textContent='v'+m.Version;
+  label.append(m.box,title,v);row.append(label,info);$('list').append(row);
+ }
+}
+$('scan').onclick=()=>task(scan);
+$('find').oninput=()=>{const str=$('find').value.toLowerCase().trim();for(const m of mods)m.box.closest('.mod').hidden=!(m.Name+' '+m.Origin+' '+m.Feature.Short+' '+m.Group).toLowerCase().includes(str);
+ for(const h of $('list').querySelectorAll('.group')){const count=mods.filter(m=>m.header===h&&!m.box.closest('.mod').hidden).length;h.hidden=!count;h.lastChild.textContent=count}
+ $('list').scrollTop=0};
+$('fresh').onclick=()=>task(async()=>{
+ forgetSuggestion();
+ showCatalogue(false);cachedRoot=null;mapRows=[];$('mapList').replaceChildren();$('mapFind').value='';set('mapError','');set('importNote','');
+ const wasPreset=!!lock||$('input').value===defaults.bundled;
+ lock=presetLabel=lastCheck=matchCodes='';mapIDs=[];mapRoot=defaults.mapRoot;live=false;
+ latest=completed=null;$('dlcName').value=$('find').value='';
+ $('loggingDefault').checked=false;
+ if(wasPreset){extra='';$('input').value=defaults.input;await openStartList()}
+ else {for(const m of mods)m.box.checked=false;$('find').oninput();set('loadNote',extra?'Imported mods available':'')}
+});
+$('startScan').onclick=()=>task(scan);
+$('startImport').onclick=()=>$('import').click();
+$('startBrowse').onclick=()=>document.querySelector('[data-browse=input]').click();
+function toggleSuggested(){
+ const rows=suggestedRows();
+ if(rows.length!==20){
+  // Switching away from a custom folder can discard selections. An in-place toggle never does.
+  if((sel().length||lock||extra)&&!confirm('Open the suggested catalogue instead of the current mod folder? Your maps and pack name will stay.'))return;
+  return loadLibrary(true)
+ }
+ if(fullSuggestion(rows)){
+  for(const m of rows)m.box.checked=suggestedBefore?suggestedBefore.has(m.Content):bundledDLL(m);
+
+  forgetSuggestion()
+ }else{
+  suggestedBefore=new Set(rows.filter(m=>m.box.checked).map(m=>m.Content));
+  for(const m of rows)m.box.checked=true;
+  if(!$('dlcName').value.trim()&&sel().length===20){
+   $('dlcName').value=suggestedTitle;autoSuggestedName=true
+  }
+ }
+ render()
+}
+$('chooseUltimate').onclick=toggleSuggested;
+$('viewAll').onclick=()=>loadLibrary(false);
+$('recommended').onclick=()=>loadLibrary(true);
+async function openStartList(startSuggested=false){
+ await scan(new Set());
+ // Keep existing local mods, explicit imports and live sessions intact.
+ if(defaults.hasRecommendation&&!active&&!lock&&!extra&&!mods.length&&!scanNotes.length&&$('input').value===defaults.input){
+  await openLibrary(startSuggested)
+ }
+}
+function loadLibrary(enable){return task(()=>openLibrary(enable))}
+async function openLibrary(enable){
+ const result=await api('scan',undefined,{Input:defaults.bundled,Import:'',Lock:''});
+ if(!result.recommended||result.warnings?.length||result.mods.some(m=>m.Group==='Ultimate'&&m.Issue))throw Error('The recommended pack has changed. Extract a fresh copy of Recommended from the Builder ZIP.');
+ if(result.mods.filter(m=>m.Group==='Ultimate').length!==20)throw Error('The suggested set is incomplete.');
+ forgetSuggestion();
+ extra=lock=presetLabel=matchCodes='';latest=null;$('input').value=defaults.bundled;
+ await scan(new Set(),result);
+ for(const m of available())m.box.checked=bundledDLL(m);
+ $('list').scrollTop=0;
+ if(enable)toggleSuggested()
+}
+$('import').onclick=()=>{$('importRoot').value=extra||defaults.workshop||'';$('resetImport').disabled=!extra;$('importBox').showModal()};
+$('importBrowse').onclick=async()=>{const v=await api('browse');if(v.path)$('importRoot').value=v.path};
+function changeImport(path){$('importBox').close();task(async()=>{const prev=extra,keep=new Set(sel().map(m=>m.Content));extra=path;try{await scan(keep)}catch(e){extra=prev;await scan(keep);throw e}})}
+$('importGo').onclick=()=>{if(!$('importRoot').value.trim()){$('importRoot').focus();return}changeImport($('importRoot').value.trim())};
+$('resetImport').onclick=()=>changeImport('');
+$('review').onclick=()=>task(async()=>{const v=await api('check');lastCheck=selectionKey();set('checkResult','Checks passed · '+sel().length+' mods · '+(v.maps||[]).length+' maps. Multiplayer testing still required.')});
+$('copyCodes').onclick=async()=>{try{await navigator.clipboard.writeText(matchCodes);set('feedback','Match codes copied.')}catch(e){set('feedback','Select the codes above to copy them.')}};
+$('input').oninput=()=>{forgetSuggestion();lock=presetLabel='';set('loadNote','');mods=[];rev='';$('list').replaceChildren();render()};
+$('input').onkeydown=e=>{if(e.key==='Enter')task(scan)};
+$('out').oninput=$('game').oninput=render;
+for(const a of document.querySelectorAll('[data-browse]'))a.onclick=()=>task(async()=>{
+ const v=await api('browse');if(v.path){$(a.dataset.browse).value=v.path;if(a.dataset.browse==='input'){forgetSuggestion();lock=presetLabel='';await scan()}}
+});
+$('switchMode').onclick=()=>{ $('helpBox').close();live=true;$('error').hidden=true;render();$('game').focus() };
+$('leaveLive').onclick=()=>{live=false;$('error').hidden=true;render()};
+$('build').onclick=()=>task(async()=>{
+ if(live&&!active){const r=await api('prepare');active=r.name;temporaryLog=r.temporaryLog;return}
+ const start=performance.now();const v=await api(live?'build':'offline');elapsed=((performance.now()-start)/1000).toFixed(1);completed=true;
+ $('dlcName').value=v.edition||'';latest={key:selectionKey(),path:v.path,folder:v.path.slice(0,Math.max(v.path.lastIndexOf('/'),v.path.lastIndexOf('\\')))};
+ $('result').querySelector('details').open=false;set('feedback','');$('folderText').hidden=true;$('folderText').value=latest.folder;
+ set('lastTitle','Last build · '+sel().length+(sel().length===1?' mod':' mods')+' · '+elapsed+' s');
+ $('file').title='Show '+v.path+' in File Explorer';
+ set('summary',v.files+' DLC files · '+(v.maps?.length?v.maps.length+' custom map'+(v.maps.length===1?'':'s')+'. ':'')+(v.size/1048576).toFixed(1)+' MB installer. Test before sharing.');
+ matchCodes=v.codes;set('codes',matchCodes);set('location',v.path);set('sha',v.sha);
+});
+function showFolder(message){
+ set('feedback',message);
+ $('folderText').hidden=false;$('folderText').focus();$('folderText').select();
+}
+async function revealBuild(){
+ const target=latest;
+ set('feedback','Opening File Explorer…');
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+ try{
+  await api('open',ctrl.signal);
+  if(latest===target) set('feedback','Explorer requested. If it stays hidden, copy the folder path and paste it into Win + R.');
+ }catch(e){
+  if(latest===target)showFolder('Could not open Explorer. Copy this path and paste it into Win + R.');
+ }finally{clearTimeout(timer)}
+}
+$('open').onclick=$('file').onclick=revealBuild;
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(latest.folder);set('feedback','Path copied. Press Win + R, paste and press Enter.')}
+ catch(e){showFolder('Press Ctrl + C to copy, then paste into Win + R.')}
+};
+$('clear').onclick=()=>task(async()=>{if(active)await api('clear');active='';completed=null});
+const timer=setInterval(()=>api('ping').catch(()=>{set('error','Connection lost. Reopen the admin EXE.');$('error').hidden=false}),30000);
+$('quit').onclick=()=>task(async()=>{if(active)await api('clear');await api('quit');clearInterval(timer);document.querySelector('main').hidden=document.querySelector('header').hidden=true;$('quitPage').hidden=false});
+task(async()=>{const r=await api('hello');defaults=r;extra=r.extra||'';lock=r.lock||'';coverIDs=new Set(r.cover.ids);coverTitle=r.cover.title.toLowerCase();mapRoot=r.mapRoot;mapIDs=r.mapIDs||[];for(const f of ['input','out','game'])$(f).value=r[f];if(r.name){active=r.name;live=true;}temporaryLog=r.temporaryLog;if(r.edition)$('dlcName').value=r.edition;await openStartList(true);
+ if(active){
+  for(const m of mods)m.box.checked=r.selected.includes(m.Token);
+ }else if(!lock&&r.mapIDs==null&&mapRoot===r.libraryRoot){
+  $('mapSource').value=mapRoot;
+  await mapScan(false,false,true);
+ }
+});
+</script>
+<!--support-->
+<script>
+const exportOption=document.createElement('div');
+exportOption.id='exportOption';
+exportOption.append($('switchMode'));
+$('hbText').after(exportOption);
+</script>
+</html>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+  <GridButton ID="Action" Anchor="C,B" Offset="-32,4" Size="140,34" Style="SmallButton" Hidden="1" String="War Economy" />
+  <Grid ID="Panel" Anchor="C,C" Offset="0,-22" Style="Grid9DetailFive140" Size="536,352" ConsumeMouse="1" Hidden="1">
+    <Label ID="Heading" Anchor="C,T" Offset="0,13" Font="TwCenMT24" WrapWidth="480" />
+    <Image Anchor="C,T" Offset="0,49" Texture="HorizontalTrim.dds" Size="476,5" />
+    <Label ID="Sub" Anchor="C,T" Offset="0,62" Font="TwCenMT20" WrapWidth="476" />
+    <Label ID="Body" Anchor="C,T" Offset="0,101" WrapWidth="476" />
+    <Image Anchor="C,T" Offset="0,204" Texture="HorizontalTrim.dds" Size="476,5" />
+    <Label ID="Footer" Anchor="C,T" Offset="0,221" WrapWidth="478" />
+  </Grid>
+  <GridButton ID="Confirm" Anchor="C,C" Offset="-120,109" Size="230,38" Hidden="1" Style="SmallButton" String="Confirm" />
+  <GridButton ID="Cancel" Anchor="C,C" Offset="120,109" Size="230,38" Hidden="1" Style="SmallButton" String="Cancel" />
+</Context>

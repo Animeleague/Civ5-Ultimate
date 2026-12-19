@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="00ee29e1-81f8-5f25-aa2d-00b2b4d3bc47" version="1">
+ <Properties><Name>Granary bison stores</Name><Teaser>Granaries add one food to worked Bison.</Teaser><Description>Granaries add one food to worked Bison.[NEWLINE][NEWLINE]An independent Builder rule for Brave New World. Fixed help text may still show old values. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies></Dependencies>
+ <Files><File import="0" md5="D2BBA16B6D16014CF07ACDB2ACF7112C">CB_00ee29e1.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_00ee29e1.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

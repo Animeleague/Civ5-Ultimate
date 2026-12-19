@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+  <Grid ID="Panel" Anchor="C,C" Style="Grid9DetailFive140" Size="502,356" ConsumeMouse="1" Hidden="1">
+    <Label ID="Heading" Anchor="C,T" Offset="0,16" Font="TwCenMT24" String="Arms Trading" />
+    <Image Anchor="C,T" Offset="0,59" Texture="HorizontalTrim.dds" Size="434,5" />
+    <Label ID="Parties" Anchor="C,T" Offset="0,74" Font="TwCenMT20" WrapWidth="432" />
+    <Label ID="Unit" Anchor="C,T" Offset="0,108" Font="TwCenMT18" WrapWidth="432" />
+    <Container ID="Edit" Anchor="C,T" Offset="0,141" Size="258,33">
+      <Label Anchor="L,C" Offset="0,0" String="Asking price" Font="TwCenMT20" />
+      <Box Anchor="R,C" Offset="36,0" Size="106,31" Color="218,191,125,255">
+        <Box Anchor="C,C" Size="104,29" Color="10,22,30,255">
+          <EditBox ID="Price" EditMode="1" NumberInput="1" MaxLength="5" Size="94,23" Anchor="C,C" Font="TwCenMT20" />
+        </Box>
+      </Box>
+      <Label Anchor="R,C" Offset="2,0" String="[ICON_GOLD]" />
+    </Container>
+    <Label ID="Cost" Anchor="C,T" Offset="0,145" Font="TwCenMT20" />
+    <Label ID="Hint" Anchor="C,T" Offset="0,188" WrapWidth="426" Font="TwCenMT18" />
+    <GridButton ID="Confirm" Anchor="L,B" Offset="40,48" Size="200,40" Style="SmallButton" String="Send Offer" />
+    <GridButton ID="Reject" Anchor="R,B" Offset="40,48" Size="200,40" Style="SmallButton" String="Close" />
+  </Grid>
+</Context>

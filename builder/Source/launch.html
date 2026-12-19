@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB" data-c5u-launcher="v1" data-native-art="11">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civilization 5 Ultimate · Launcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23092431'/%3E%3Cpath fill='%23f0cd87' d='M2 5H14V7H11L17 21L22 7H19V5H30V7H27L17 29H14L5 7H2Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#ffda8a;--muted:#c2d9d6;--line:#acc6bf38;--book:Georgia,'Times New Roman',serif;font:15px/1.45 'Segoe UI',Arial,sans-serif;color:#fff7e5}
+body{margin:0;background:#021115;min-height:100vh;display:grid;place-items:center}
+main{display:grid;grid-template-columns:min(43%,74vh) 1fr;width:min(100%,1010px);background:linear-gradient(145deg,#103b41 10%,#04171e 89%);box-shadow:0 24px 80px #0009}
+figure{margin:0;background:#021519 url(/cover.png) center/contain no-repeat;aspect-ratio:4/5;align-self:center;width:100%}
+section,dialog{padding:clamp(24px,4vw,45px);position:relative;border:1px solid #c9974b;outline:1px solid #bc915a7d;outline-offset:-7px}
+section{display:flex;flex-direction:column;justify-content:center;min-width:0;margin:9px}
+section::before,section::after{content:'';position:absolute;top:5px;left:5px;width:19px;height:19px;border:solid #e9ba64;border-width:3px 0 0 3px;box-shadow:inset 4px 4px #0b2e32,inset 5px 5px #d8b46a}
+section::after{inset:auto 5px 5px auto;transform:rotate(180deg)}
+header{display:flex;align-items:center;gap:12px;font:600 11px 'Segoe UI',Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}
+header:after{content:'';flex:1;height:1px;background:linear-gradient(to right,#c7984e,transparent)}
+h1,h2{font:normal clamp(32px,4.4vw,44px)/1.1 var(--book);margin:14px 0}
+h2{font-size:31px}p{color:var(--muted);margin:10px 0 16px}
+#status{margin:0 0 18px;color:#a0e9c6;min-height:21px;font-size:14px}
+#status.bad{color:#ffbf9d}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;padding:6px 0;background:none;color:var(--gold)}
+button:hover{color:#fff}button:disabled{opacity:.53;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #ffecb8;outline-offset:3px}
+.choice{display:flex;width:100%;align-items:center;text-align:left;gap:14px;background:#07272b;border:1px solid #ba975e;padding:15px;margin-bottom:12px;color:#fff5e0;box-shadow:inset 0 0 0 3px #041b2199}
+.choice:not(:disabled):hover{filter:brightness(1.16);border-color:#fff4c0}
+.primary{background:linear-gradient(110deg,#dca34f,#ffe5a6 52%,#e4b464);color:#241c0c;border-color:#ffe7b2;box-shadow:inset 0 0 0 3px #f7d58e,inset 0 0 0 4px #735221a6}
+strong{font:normal clamp(18px,2.4vw,24px)/1.15 var(--book)}
+small{display:block;margin-top:5px;font-size:13px;opacity:.86}
+svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;flex-shrink:0}
+.choice:after{content:'→';font-size:22px;margin-left:auto}
+footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:12px;font-size:14px}
+#remove{color:var(--muted)}#remove:hover{color:#ffc69e}
+dialog{background:#08262b;color:inherit;max-width:min(510px,95vw);margin:auto}
+dialog::backdrop{background:#010b10df}
+input{width:100%;background:#031419;padding:10px;border:1px solid #ab8a56}
+.solid{color:#142326;background:#ffda90;padding:9px 15px;font-weight:600}
+.solid:hover{color:black;background:#ffedbe}
+#warning{color:#ffcb9b}
+#integration{width:min(510px,95vw);max-height:94vh;overflow:auto;padding:28px 32px}
+#integration details{margin:16px 0;color:var(--muted);font-size:14px}
+#integration summary{cursor:pointer;color:var(--gold)}
+#integration h2{margin:10px 0}
+#integration p{font-size:14px}
+#linkStatus{min-height:42px}
+@media(max-width:680px){main{display:block}figure{display:block;width:min(100%,540px);margin:auto;aspect-ratio:100/42;background-position:top center;background-size:100% auto;mask-image:linear-gradient(black 80%,transparent);overflow:hidden}section{min-height:370px}strong{font-size:20px}}
+@media(max-height:470px){section{padding:23px}h1{font-size:31px;margin:10px 0}.choice{padding:10px}}
+figure{position:relative;container-type:inline-size}
+figure.custom:after{position:absolute;left:2%;width:96%;display:grid;place-items:center;color:#ffe5ae;letter-spacing:.16em;text-transform:uppercase}
+figure.custom:after{content:"Multiplayer pack";top:111cqw;height:5.5cqw;background:#031b22;font:normal 2.5cqw var(--book)}
+</style>
+<main>
+<figure aria-label="Civilization V Ultimate artwork"></figure>
+<section>
+<header>Civilization V</header>
+<h1 id="title">Choose your game</h1>
+<div id="status" role="status" aria-live="polite">Checking the installed pack…</div>
+<button id="ultimate" class="choice primary" disabled><svg viewBox="0 0 28 28"><path d="M3 7l5 5 6-9 6 9 5-5-3 13H6ZM6 24h16M14 11l-2 3 2 3 2-3Z"/></svg><span><strong>Play Civilization V Ultimate</strong><small>Use the multiplayer pack</small></span></button>
+<button id="standard" class="choice" disabled><svg viewBox="0 0 28 28"><path d="M2 10l12-7 12 7H2ZM4 22h20M2 25h24M6 12v8m5-8v8m6-8v8m5-8v8"/></svg><span><strong>Play Standard Civilization V</strong><small>One session only. Ultimate returns when you exit.</small></span></button>
+<button id="retry" hidden>Check again</button>
+<footer><button id="settings">Steam &amp; shortcuts</button><button data-help="about">About &amp; help</button><button id="remove" disabled>Uninstall Ultimate</button></footer>
+</section></main>
+<dialog id="integration"><header>Steam &amp; shortcuts</header><h2>Use your usual shortcut</h2>
+<p id="linkStatus" role="status" aria-live="polite"></p>
+<button class="solid" id="connectSteam" disabled>Connect Steam</button>
+<details id="manual"><summary>Manual Steam setup</summary>
+<p>In Steam, right-click Civilization V and open <b>Properties → General → Launch Options</b>. Save any existing text before pasting this line. To disconnect, restore your previous setting.</p>
+<input readonly aria-label="Steam launch option" id="option">
+<button id="copy">Copy launch option</button></details>
+<p>Search Start for <b>Civilization 5 Ultimate</b>. To add the chooser to your taskbar, open the launcher folder and pin <b>Play Civ V.exe</b>.</p>
+<footer><button id="folder">Open launcher folder</button><button class="solid" id="back">Done</button></footer></dialog>
+<dialog id="confirm"><header>Manage your pack</header><h2>Uninstall Ultimate?</h2>
+<p>Want to play without Ultimate? Choose Standard instead to keep the pack ready to use.</p>
+<p>Uninstall restores your original desktop and Start menu shortcuts, removes the pack from play and turns off automatic recording. Your saves, logs, other DLC and a recovery copy in Civ5PackBackups stay on this PC. You’ll need setup to reinstall.</p>
+<p id="warning">If Steam is open, clear the Ultimate line in Launch Options before deleting the launcher files.</p>
+<footer><button id="cancel" autofocus>Cancel</button><button class="solid" id="agree">Uninstall Ultimate</button></footer></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), key=location.hash.slice(1);
+let stamp='',busy=false,finished=false;
+async function call(Action){
+ const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Setup':key},body:JSON.stringify({Action,Stamp:stamp})});
+ if(!r.ok)throw Error('Reopen the launcher to continue.');
+ const s=await r.json();if(s.Error)throw Error(s.Error);return s
+}
+function note(t,error=false){el('status').textContent=t;el('status').classList.toggle('bad',error)}
+async function act(a){
+ if(busy||finished)return;busy=true;
+ for(const id of ['ultimate','standard','settings','remove','retry'])el(id).disabled=true;
+ el('retry').hidden=true;
+ note(a==='start'?'Checking the installed pack…':a==='uninstall'?'Removing Ultimate…':'Verifying files and starting Civilization V…');
+ try{
+ const s=await call(a);stamp=s.Stamp;
+ if(a==='ultimate'||a==='standard'){
+  finished=true;el('title').textContent='Starting Civilization V';note('You can close this window.');
+  window.close();return
+ }
+ document.querySelector('figure').classList.toggle('custom',!s.FoundationCover);
+ el('option').value=s.Edition;el('settings').disabled=false;
+ el('standard').disabled=false;if(!s.Match)el('standard').querySelector('small').textContent='Ultimate is uninstalled.';el('ultimate').hidden=el('remove').hidden=!s.Match;
+ el('ultimate').disabled=el('remove').disabled=!s.Match;
+ note(a==='uninstall'?'Ultimate removed. '+s.LaunchNote:s.Match?(s.Parked?'Standard is active':'Ultimate is active')+'  ·  Pack '+s.MatchCode:'Standard only. Run setup to reinstall Ultimate.');
+ }catch(e){note(e.message,true);el('retry').hidden=false;el('retry').disabled=false}
+ finally{busy=false}
+}
+el('ultimate').onclick=()=>act('ultimate');el('standard').onclick=()=>act('standard');
+async function linkSteam(action){
+ const btn=el('connectSteam'),msg=el('linkStatus');
+ btn.disabled=true;el('back').disabled=true;
+ msg.textContent=action==='steam-status'?'Checking Steam…':'Connecting Steam…';
+ try{
+ const s=await call(action);
+ msg.textContent=s.LaunchNote;btn.hidden=!!s.SteamReady;
+ }catch(e){msg.textContent=e.message;btn.hidden=true}
+ finally{btn.disabled=false;el('back').disabled=false}
+}
+el('settings').onclick=()=>{
+ el('manual').open=false;
+ el('integration').showModal();
+ if(el('ultimate').hidden){el('linkStatus').textContent='Ultimate is uninstalled. Clear the Ultimate launch option in Steam before removing the launcher.';el('manual').hidden=el('connectSteam').hidden=true;return}
+ linkSteam('steam-status')
+};
+el('connectSteam').onclick=()=>linkSteam('connect-steam');
+el('back').onclick=()=>el('integration').close();
+el('folder').onclick=()=>call('folder').catch(e=>{el('integration').close();note(e.message,true)});
+el('option').onclick=()=>el('option').select();
+el('copy').onclick=async()=>{el('option').select();try{await navigator.clipboard.writeText(el('option').value);el('copy').textContent='Copied'}catch{el('copy').textContent='Selected — press Ctrl+C'}};
+el('remove').onclick=()=>el('confirm').showModal();el('cancel').onclick=()=>el('confirm').close();
+el('agree').onclick=()=>{el('confirm').close();act('uninstall')};
+el('retry').onclick=()=>act('start');
+setInterval(()=>{if(!finished)call('ping').catch(()=>{})},30000);
+addEventListener('pagehide',()=>{if(!finished&&!busy)fetch('/action',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Setup':key},body:'{"Action":"exit"}'}).catch(()=>{})});
+act('start')
+</script>
+<!--support--></html>

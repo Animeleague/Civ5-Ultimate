@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="e516bc61-361d-4a93-a117-24544ac524bb" version="3">
+  <Properties>
+    <Name>Ultimate - Forced March</Name>
+    <Teaser>Spend 20 HP to double a land unit’s movement for one turn.</Teaser>
+    <Description>Give a land combat unit double movement for this turn at a cost of 20 HP. You can still attack. Your next turn starts at no more than your post-march HP, even if you stop early.[NEWLINE][NEWLINE]Select the unit and choose Forced March or press Ctrl+Shift+M. Use once per turn before moving or attacking. The unit must be on land and have at least 21 HP.[NEWLINE][NEWLINE]Multiplayer test 3. All players need this version. Wait for the HP change before moving.</Description>
+    <Authors>Civ V Ultimate</Authors>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies/><References/><Blocks/>
+  <Files><File import="0" md5="3CA245A4D0C1E219E5D50D0E2A52D987">C5UForcedMarch.lua</File></Files>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5UForcedMarch.lua">
+    <Name>Forced March</Name>
+    <Description>Unit action for land forces</Description>
+  </EntryPoint></EntryPoints>
+</Mod>

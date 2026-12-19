@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="c04c41ff-fb62-5c8a-be73-20da0f44ad55" version="1">
+ <Properties><Name>City-state preservation</Name><Teaser>City-states only raze captured cities when very unhappy.</Teaser><Description>City-states only raze captured cities when very unhappy.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="4385C35BB8BD4963197969C2BD226973">CB_c04c41ff.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_c04c41ff.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

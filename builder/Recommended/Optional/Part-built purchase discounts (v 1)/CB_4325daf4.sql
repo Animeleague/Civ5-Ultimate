@@ -1,0 +1,1 @@
+UPDATE CustomModOptions SET Value=1 WHERE Name IN ('BUILDINGS_PRO_RATA_PURCHASE');

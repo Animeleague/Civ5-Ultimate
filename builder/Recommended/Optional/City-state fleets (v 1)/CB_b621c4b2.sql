@@ -1,0 +1,1 @@
+UPDATE CustomModOptions SET Value=1 WHERE Name IN ('GLOBAL_CS_GIFT_SHIPS');

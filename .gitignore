@@ -6,6 +6,9 @@
 *.c5sync.txt
 *.log
 !studio/Source/Tests/Sync/*.log
+!builder/Source/Tests/*/*.log
+builder/Source/civ5compiler
+builder/MapPacks/Imported-*.zip
 *.tmp
 *.bak
 *.pem

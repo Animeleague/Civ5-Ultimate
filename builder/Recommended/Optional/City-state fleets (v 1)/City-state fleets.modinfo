@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="b621c4b2-7cc0-52cb-8693-2d71b5c6f9c6" version="1">
+ <Properties><Name>City-state fleets</Name><Teaser>City-states can occasionally send ships as military gifts.</Teaser><Description>City-states can occasionally send ships as military gifts.[NEWLINE][NEWLINE]Uses the bundled DLL v92 by William Howard and contributors. This switch needs the matching DLL. Awaiting multiplayer playtesting.</Description><Authors>Civ5 Builder / William Howard and DLL contributors</Authors><AffectsSavedGames>1</AffectsSavedGames><SupportsSinglePlayer>1</SupportsSinglePlayer><SupportsMultiplayer>1</SupportsMultiplayer></Properties>
+ <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components v92"/></Dependencies>
+ <Files><File import="0" md5="88A71AA00B1EA1DFD72DD1947E6DB3B3">CB_b621c4b2.sql</File></Files>
+ <Actions><OnModActivated><UpdateDatabase>CB_b621c4b2.sql</UpdateDatabase></OnModActivated></Actions>
+</Mod>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+  <Container ID="ReserveLayer" />
+  <Instance Name="C5UReserveBadge">
+    <WorldAnchor ID="MapAnchor">
+      <Grid ID="Badge" Anchor="C,C" Size="24,23" Style="Grid9FrameTurns" ConsumeMouse="0">
+        <Label ID="Grey" Anchor="C,C" Font="TwCenMT18" FontStyle="Stroke" Color="190,197,205,255" String="R" ConsumeMouse="0" />
+        <Label ID="Amber" Anchor="C,C" Font="TwCenMT18" FontStyle="Stroke" Color="255,182,51,255" String="M" ConsumeMouse="0" Hidden="1" />
+        <Button ID="Recall" Anchor="C,C" Size="24,23" Hidden="1" ConsumeMouse="1" ToolTip="Review mobilisation options" />
+      </Grid>
+    </WorldAnchor>
+  </Instance>
+  <Grid ID="Panel" Anchor="C,C" Size="554,396" Style="Grid9DetailFive140" ConsumeMouse="1" Hidden="1">
+    <Label Anchor="C,T" Offset="0,16" Font="TwCenMT24" String="Military Reserves" />
+    <Label ID="Name" Anchor="C,T" Offset="0,62" Font="TwCenMT22" WrapWidth="472" />
+    <Label ID="Status" Anchor="C,T" Offset="0,102" WrapWidth="488" />
+    <Image Anchor="C,T" Offset="0,139" Texture="HorizontalTrim.dds" Size="486,5" />
+    <Label ID="Details" Anchor="C,T" Offset="0,158" WrapWidth="482" />
+    <Label Anchor="C,T" Offset="0,183" Font="TwCenMT18" String="Immobile. No attacks or outpost duty. Double damage taken." />
+    <Label ID="Hint" Anchor="C,T" Offset="0,217" WrapWidth="482" />
+    <GridButton ID="Standard" Anchor="C,C" Offset="0,79" Size="238,40" Style="SmallButton" Hidden="1" String="Place in reserve" />
+    <GridButton ID="Rush" Anchor="C,C" Offset="123,79" Size="238,40" Style="SmallButton" Hidden="1" String="Emergency" />
+    <GridButton ID="Cancel" Anchor="C,C" Offset="0,125" Size="238,36" Style="SmallButton" Hidden="1" String="Cancel" />
+  </Grid>
+</Context>

@@ -1,0 +1,7 @@
+{
+  "Replace": {
+    "support.go": "testdata/player/support.go",
+    "support.html": "testdata/player/support.html",
+    "Credits.txt": "testdata/player/Credits.txt"
+  }
+}

@@ -1,35 +1,32 @@
-# Civilization V Ultimate — Foundation Edition
+# Ultimate Civ5 Builder
 
-*Claim the frontier. Shape an empire.*
+Build a custom Civilization V multiplayer pack and give your group one Windows installer. Start with **Civ5 Ultimate**, our recommended pack, or choose your own combination.
 
-An unofficial multiplayer expansion for Civilization V on Windows with Gods & Kings and Brave New World. This private repository holds the thirteen gameplay inputs, Admin Studio R6.4.2, player setup, Sync Check, artwork and test fixtures.
+**100 mods and 50 maps**, plus a separate Atlas collection of geographical map scripts. You can also import local maps and mods downloaded through Steam Workshop.
 
-![Foundation Edition box concept](docs/Civ5-Foundation-3D.png)
+## Host a game
 
-The original box mock-up shows an earlier Forced March cost. The current cost is **20 HP**.
+1. [Build Ultimate Civ5 Builder](builder/Source/Build.txt) and run `Ultimate Civ5 Builder.exe` on Windows. This repository contains the source for **7.0 Test 14**. Compiled installers stay out of Git.
+2. Start with the **20 trusted mods and 10 recommended maps** selected on a fresh launch. The recommended group controls affect only those mods. The required DLL stays ticked. Extras are individual choices.
+3. On **Maps**, use **Select all** or **Deselect all** for the entire map list, including entries hidden by a search. Review any Lua scripts you import.
+4. Click **Check selection**, then **Build player installer**. Keep the Admin folder with your build records. Give each player the same `Civ5-Pack-Setup.exe` once you have checked compatibility and sharing permissions.
+
+Players need Civilization V on Windows with Gods & Kings and Brave New World for the recommended pack. Check any additional requirements for your chosen mods. Compare the pack and map codes before starting a new game. Keep the original installer for existing saves.
+
+## Guides and development
+
+- [Builder quick start](builder/START-HERE.txt) and [Civ5 Ultimate gameplay guide](builder/Guides/Player-Guide.txt)
+- [Optional mod settings](builder/Guides/Options.txt) and [map descriptions and credits](builder/Guides/Worlds.txt)
+- [Source, build instructions and tests](builder/Source/Build.txt)
+
+Pull requests are welcome. Include the change, the reason for it and the checks you ran. Keep real logs, player data, save files and installers out of commits.
 
 ## Playtest status
 
-- **main** preserves the Outposts v3 playtest with the original diplomacy screen. Some test builds were labelled Growth & Empire or Multiplayer pack. A display label does not identify a build.
-- **experiment/trade-fix-1** isolates an attempt to stop completed human trades reappearing as pending offers. Keep this separate until two players have tested the fix.
-- **Distribution is on hold.** Windows Defender blocked a player installer during a download. The detection is unresolved. Keep blocked files removed and investigate before distributing any executable. No compiled installers are tracked.
+Test 14 is a development build. Automated checks cover pack generation, map selection and simulated installation and restoration. Windows gameplay and live multiplayer still need testing. The earlier Foundation playtest recorded an unresolved Defender alert on a player download. Investigate blocked files before distributing builds.
 
-## Gameplay
+## Earlier releases
 
-| Area | Included features |
-| --- | --- |
-| Opening | Convenient Start, Starting Scout and Starting Gold. The default grant is 500 extra gold when a major civilisation founds its first city. |
-| Growth | More Luxuries, Strategic Buildings, Unique Policy Buildings, Colonists and Pioneers, and Extended City Radius. Civil Service unlocks ring four and Railroad unlocks ring five. |
-| Frontiers | Fortress Borders v3 gives garrisoned outposts territorial claims. Forced March v3 doubles eligible land-unit movement for one turn at a cost of 20 HP. |
-| Diplomacy | Arms Trading lets human players agree a price for a unit in the buyer’s territory. Civilisation IV Diplomatic Features v11 adds technology and map trading, vassalage and capitulation. |
-| Shared core | Various Mod Components v92 supplies the single game DLL. Manual tile selection is excluded. |
+The [original Foundation Edition](docs/Foundation-README.md) and Admin Studio R6.4.2 are preserved under [studio](studio/). The older [playtest notes](docs/Playtesting.md) and scripts under `tools/` apply to that version. The experimental trade fix remains separate.
 
-## Development
-
-1. Start with [the playtest notes](docs/Playtesting.md) and [the bundled licences](studio/Licences.txt). Treat the repository as private pending an attribution and redistribution review of the included third-party components.
-2. Run `python3 tools/verify.py` from the project root to validate all thirteen inputs. Run `bash tools/test-gameplay.sh` with Lua 5.1 and texlua on PATH. Set LUA51 or LUA_GOLD to absolute interpreter paths if needed.
-3. Read [the build instructions](studio/Source/Build.txt). Run the build from `studio/Source`. The recorder and player stubs are generated in that order before compiling Admin Studio. The admin Go tests also require the generated player stub.
-4. For a local developer build, use `studio/Mods` as the input directory. Nine mods are editable folders, including all three new unit and outpost features. Four bundled dependencies are individual ZIP inputs that Studio reads directly. Avoid keeping an extracted duplicate beside its ZIP. The optional historical profile generator assumes unpacked reference sources and a separate original archive.
-5. For acceptance testing see [the player and admin guide](studio/Start%20here.txt). Keep real session logs, saved games, local builds and crash dumps outside Git.
-
-The Lua tests simulate game events. A passing run does not establish live multiplayer compatibility. Retain original author credits and licence terms. No blanket licence is granted for the combined pack.
+An unofficial fan project by Mike Towers and Animeleague. See [credits](builder/Credits.txt), [third-party notices](builder/Notices) and [the original licences](studio/Licences.txt). Each component retains its own terms. Check rights before redistributing third-party files or publishing a pack.

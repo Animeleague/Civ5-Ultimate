@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="0739a3e8-cf45-43d1-8f33-78b68e5009c6" version="2">
+  <Properties>
+    <Name>Ultimate - Scorched Earth</Name>
+    <Authors>Civ V Ultimate</Authors>
+    <Teaser>Decide the fate of captured capitals and city-states.</Teaser>
+    <Description>Raze a captured city-state or a rival's original capital, even if it is a Holy City. Stop the razing before the city disappears if you change your mind. Once the city is gone, you can no longer liberate it.[NEWLINE][NEWLINE]Only major civilisations' original capitals count towards Domination. A burning capital counts until it falls. With Domination enabled, the last standing major capital is protected. You cannot raze cities you founded. No City Razing still applies.</Description>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+  </Properties>
+  <Dependencies><Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="92" maxversion="92" title="DLL - Various Mod Components" /></Dependencies>
+  <Files>
+    <File import="0" md5="87D399775B3042632EB0E609C34AA0D4">C5URaze.lua</File>
+    <File import="0" md5="F0488748BDF327FF2DF6A693015E5509">C5URaze.sql</File>
+  </Files>
+  <Actions><OnModActivated><UpdateDatabase>C5URaze.sql</UpdateDatabase></OnModActivated></Actions>
+  <EntryPoints><EntryPoint type="InGameUIAddin" file="C5URaze.lua"><Name>Scorched Earth</Name><Description>Capture and Domination rules</Description></EntryPoint></EntryPoints>
+</Mod>

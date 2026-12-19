@@ -1,0 +1,71 @@
+Ultimate Civ5 Builder   •   7.0 Test 2  •  Windows x64
+
+An independent fan project by Mike Towers and Animeleague. Unofficial and unaffiliated with Firaxis Games or 2K.
+
+Civ5 Ultimate   •   Recommended pack credits
+These credits come from the 20 bundled mod manifests. Custom selections may differ. Hosts should include credits and licences for their own additions.
+
+Civilization IV Diplomatic Features (v 11)
+Michael "Putmalk"
+With thanks to The Community Patch Project for preserving this mod for three years. Tino (Chinese translation),
+
+Convenient start (v 2)
+manekk
+With thanks to SushiSquid/Joe Danger - initial concept, Nutty(Nutzzz) sql and lua coding, Serp - creative discussion
+
+DLL - Various Mod Components (v 92)
+William Howard
+With thanks to Translation: German - Serps; Chinese - CCWB; Japanese - Sub6; Russian - Tomahawk.nsk
+
+Extended City Radius (v 1)
+Civ V Ultimate
+
+More Luxuries (v 155)
+Barathor
+
+Strategic Buildings Pack (v 2)
+thecrazyscotsman
+
+Ultimate - Abandon City (v 1)
+Civ V Ultimate
+
+Ultimate - Arms Trading (v 1)
+Civ V Ultimate
+
+Ultimate - Emergency Powers (v 1)
+Civ V Ultimate
+
+Ultimate - Forced March (v 3)
+Civ V Ultimate
+
+Ultimate - Fortress Borders (v 3)
+Civ V Ultimate
+
+Ultimate - Frontier Development (v 1)
+Civ V Ultimate
+
+Ultimate - Military Reserves (v 1)
+Civ V Ultimate
+
+Ultimate - Scorched Earth (v 2)
+Civ V Ultimate
+
+Ultimate - Starting Gold (v 2)
+Civ V Ultimate
+
+Ultimate - Territorial Expansion (v 1)
+Civ V Ultimate
+
+Ultimate - War Economy (v 1)
+Civ V Ultimate
+
+Unique Policy Buildings (v 4)
+thecrazyscotsman
+
+Units - Colonists and Pioneers (v 2)
+OrgadEyal
+
+Units - Starting Scout (v 1)
+Bloublou
+
+With thanks to the Civ V modding community and the MPMPM project.
